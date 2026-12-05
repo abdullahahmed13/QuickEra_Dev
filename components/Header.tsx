@@ -1,0 +1,116 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { config } from "@/lib/config";
+import type { Dictionary } from "@/lib/dictionary";
+import type { Locale } from "@/lib/locale";
+import { projects } from "@/lib/projects";
+import CTAButton from "./CTAButton";
+import LanguageSwitcher from "./LanguageSwitcher";
+
+export default function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const base = `/${locale}`;
+  const items = [
+    { label: dict.nav.home, href: "" },
+    { label: dict.nav.story, href: "/our-story" },
+    { label: dict.nav.experience, href: "/experience" },
+    { label: dict.nav.eservices, href: "/e-services" },
+    { label: dict.nav.brokers, href: "/brokers" },
+    { label: dict.nav.media, href: "/media" },
+    { label: dict.nav.contact, href: "/contact" },
+  ];
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const isActive = (href: string) => href === "" ? pathname === base : pathname.startsWith(`${base}${href}`);
+
+  return (
+    <>
+      <header className="sticky top-0 z-50 border-b border-ink/10 bg-beige/95 shadow-[0_16px_50px_-40px_rgba(72,9,2,0.55)] backdrop-blur-xl supports-[backdrop-filter]:bg-beige/80">
+        <div className="wrap flex h-[76px] items-center justify-between gap-6">
+          <Link href={base} className="flex items-center" aria-label={`${config.brand.short.en} — ${dict.nav.home}`}>
+            <Image
+              src="/images/brand/quick-era-logo-dark.png"
+              alt={`${config.brand.short.en} ${config.brand.descriptor}`}
+              width={1406}
+              height={385}
+              priority
+              className="h-9 w-auto sm:h-10"
+            />
+          </Link>
+
+          <nav aria-label={dict.nav.home} className="hidden items-center gap-6 xl:flex">
+            {items.map((item) => (
+              <Link key={item.href} href={`${base}${item.href}`} className={`link-underline py-2 text-[0.8125rem] font-medium transition-colors ${isActive(item.href) ? "text-ink underline decoration-copper/70 decoration-2 underline-offset-4" : "text-ink/80 hover:text-ink"}`}>
+                {item.label}
+              </Link>
+            ))}
+            <div className="relative">
+              <details className="group">
+                <summary className={`flex cursor-pointer list-none items-center gap-1.5 py-2 text-[0.8125rem] font-medium ${pathname.startsWith(`${base}/projects`) ? "text-ink underline decoration-copper/70 decoration-2 underline-offset-4" : "text-ink/80"}`}>
+                  {dict.nav.projects}
+                  <span aria-hidden className="text-[0.6rem] transition-transform group-open:rotate-180">▾</span>
+                </summary>
+                <div className="absolute start-0 top-full z-50 mt-2 w-64 border border-ink/15 bg-beige/90 p-2 shadow-2xl backdrop-blur-xl">
+                  <Link href={`${base}/projects`} className="block px-3 py-2.5 text-[0.8125rem] hover:bg-ink hover:text-beige">{dict.nav.projects}</Link>
+                  {projects.map((p) => (
+                    <Link key={p.slug} href={`${base}/projects/${p.slug}`} className="block px-3 py-2.5 text-[0.8125rem] hover:bg-ink hover:text-beige">
+                      {p.name[locale]}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            </div>
+          </nav>
+
+          <div className="flex items-center gap-3 sm:gap-5">
+            <div className="hidden sm:block"><LanguageSwitcher locale={locale} label={dict.common.language} /></div>
+            <CTAButton href={`${base}/register`} arrow={false} className="!min-h-10 !px-4 !text-[0.75rem] lg:!px-5">{dict.common.register}</CTAButton>
+            <button type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="mobile-menu" className="flex items-center gap-2 py-2 text-[0.75rem] font-medium uppercase tracking-[0.08em] xl:hidden">
+              <span aria-hidden className="flex w-5 flex-col gap-1"><span className="h-px w-full bg-ink" /><span className="h-px w-full bg-ink" /><span className="h-px w-full bg-ink" /></span>
+              <span className="sr-only">{dict.common.menu}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div id="mobile-menu" inert={!open} className={`section-dark fixed inset-0 z-[80] bg-ink/95 text-beige backdrop-blur-2xl transition-opacity duration-300 xl:hidden ${open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={!open}>
+        <div className="wrap flex h-[76px] items-center justify-between">
+          <Image src="/images/brand/quick-era-logo-light.png" alt={`${config.brand.short.en} ${config.brand.descriptor}`} width={1406} height={385} className="h-9 w-auto" />
+          <button type="button" onClick={() => setOpen(false)} className="px-2 py-3 text-[0.75rem] uppercase tracking-[0.08em]">{dict.common.close} ✕</button>
+        </div>
+        <nav aria-label={dict.common.menu} className="wrap mt-6 flex h-[calc(100svh-110px)] flex-col overflow-y-auto pb-16">
+          {items.map((item) => (
+            <Link key={item.href} href={`${base}${item.href}`} onClick={() => setOpen(false)} className="border-b border-beige/15 py-4 font-display text-[1.6rem] leading-tight">
+              {item.label}
+            </Link>
+          ))}
+          <Link href={`${base}/projects`} onClick={() => setOpen(false)} className="border-b border-beige/15 py-4 font-display text-[1.6rem] leading-tight">{dict.nav.projects}</Link>
+          {projects.map((p) => (
+            <Link key={p.slug} href={`${base}/projects/${p.slug}`} onClick={() => setOpen(false)} className="border-b border-beige/10 py-3 ps-5 text-[0.9rem] text-beige/75">
+              {p.name[locale]}
+            </Link>
+          ))}
+          <div className="mt-8 flex items-center justify-between gap-4">
+            <LanguageSwitcher locale={locale} label={dict.common.language} />
+            <CTAButton href={`${base}/register`} arrow={false} className="!bg-gold !text-ink hover:!bg-ink hover:!text-beige">{dict.common.register}</CTAButton>
+          </div>
+        </nav>
+      </div>
+    </>
+  );
+}

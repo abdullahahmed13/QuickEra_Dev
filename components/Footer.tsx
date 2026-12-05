@@ -1,0 +1,94 @@
+import Image from "next/image";
+import Link from "next/link";
+import { config } from "@/lib/config";
+import type { Dictionary } from "@/lib/dictionary";
+import type { Locale } from "@/lib/locale";
+import { projects } from "@/lib/projects";
+import Icon from "./Icon";
+import SocialIcon from "./SocialIcon";
+import { ltrIsolate } from "@/lib/bidi";
+import TrackedLink from "./TrackedLink";
+
+export default function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const base = `/${locale}`;
+  const quick = [
+    { label: dict.nav.story, href: "/our-story" },
+    { label: dict.nav.experience, href: "/experience" },
+    { label: dict.nav.foundation, href: "/foundation" },
+    { label: dict.nav.eservices, href: "/e-services" },
+    { label: dict.nav.brokers, href: "/brokers" },
+    { label: dict.nav.media, href: "/media" },
+    { label: dict.nav.contact, href: "/contact" },
+  ];
+  return (
+    <footer className="section-dark bg-ink pt-16 text-beige sm:pt-20">
+      <div className="wrap">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1fr]">
+          <div>
+            <Link href={base} className="inline-flex" aria-label={`${config.brand.short.en} — ${dict.nav.home}`}>
+              <Image
+                src="/images/brand/quick-era-logo-light.png"
+                alt={`${config.brand.short.en} ${config.brand.descriptor}`}
+                width={1406}
+                height={385}
+                className="h-11 w-auto"
+              />
+            </Link>
+            <p className="body-copy mt-6 max-w-sm text-beige/70">{dict.common.footer.about}</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {config.social.map((s) => (
+                <a key={s.id} href={s.href} aria-label={s.label} className="flex h-10 w-10 items-center justify-center border border-beige/25 text-beige/70 transition-colors hover:border-gold hover:text-beige">
+                  <SocialIcon name={s.id} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <nav aria-label={dict.common.footer.quickLinks}>
+            <h2 className="eyebrow text-beige/55">{dict.common.footer.quickLinks}</h2>
+            <ul className="mt-5 space-y-2.5 text-[0.9rem] text-beige/75">
+              <li><Link className="hover:text-beige" href={base}>{dict.nav.home}</Link></li>
+              {quick.map((q) => <li key={q.href}><Link className="hover:text-beige" href={`${base}${q.href}`}>{q.label}</Link></li>)}
+              <li><Link className="hover:text-beige" href={`${base}/register`}>{dict.common.register}</Link></li>
+            </ul>
+          </nav>
+
+          <nav aria-label={dict.common.footer.ourProjects}>
+            <h2 className="eyebrow text-beige/55">{dict.common.footer.ourProjects}</h2>
+            <ul className="mt-5 space-y-2.5 text-[0.9rem] text-beige/75">
+              {projects.map((p) => (
+                <li key={p.slug}><Link className="hover:text-beige" href={`${base}/projects/${p.slug}`}>{p.name[locale]}</Link></li>
+              ))}
+              <li><Link className="hover:text-beige" href={`${base}/projects`}>{dict.common.viewAll}</Link></li>
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="eyebrow text-beige/55">{dict.common.footer.contact}</h2>
+            <ul className="mt-5 space-y-3 text-[0.9rem] text-beige/75">
+              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><span>{config.address[locale]}</span></li>
+              <li className="flex gap-2.5"><Icon name="phone" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><TrackedLink href={config.phoneHref} event="call_click" locale={locale} className="hover:text-beige">{ltrIsolate(config.phone)}</TrackedLink></li>
+              <li className="flex gap-2.5"><Icon name="whatsapp" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><TrackedLink href={config.whatsappHref} event="whatsapp_click" locale={locale} className="hover:text-beige" target="_blank" rel="noopener noreferrer">{ltrIsolate(config.whatsapp)}</TrackedLink></li>
+              <li className="flex gap-2.5"><Icon name="mail" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><a href={`mailto:${config.email}`} className="break-all hover:text-beige">{config.email}</a></li>
+              <li className="flex gap-2.5"><Icon name="clock" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><span>{config.hours[locale]}</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+      <div className="mt-14 border-t border-beige/15 bg-ink py-6">
+        <div className="wrap flex flex-col gap-4 text-[0.8rem] text-beige/60 md:flex-row md:items-center md:justify-between">
+          <p>
+            {dict.common.footer.groupLine}{" "}
+            <a href={config.group.url} target="_blank" rel="noopener noreferrer" className="link-underline text-beige/85">{dict.common.footer.groupLink}</a>
+          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href={`${base}/privacy`} className="hover:text-beige">{dict.common.footer.privacy}</Link>
+            <Link href={`${base}/terms`} className="hover:text-beige">{dict.common.footer.terms}</Link>
+            <span className="text-beige/60">{dict.common.footer.copyright}</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,41 @@
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/config";
+import { locales } from "@/lib/locale";
+import { articles } from "@/lib/media";
+import { projects } from "@/lib/projects";
+
+const paths = [
+  "",
+  "/our-story",
+  "/experience",
+  "/foundation",
+  "/projects",
+  "/e-services",
+  "/brokers",
+  "/media",
+  "/contact",
+  "/register",
+  "/privacy",
+  "/terms",
+  ...projects.map((p) => `/projects/${p.slug}`),
+  ...articles.map((a) => `/media/${a.slug}`),
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date("2026-12-01T00:00:00+03:00");
+  return paths.flatMap((path) =>
+    locales.map((locale) => ({
+      url: `${SITE_URL}/${locale}${path}`,
+      lastModified,
+      changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
+      priority: path === "" ? 1 : path.startsWith("/projects/") ? 0.9 : 0.7,
+      alternates: {
+        languages: {
+          "ar-EG": `${SITE_URL}/ar${path}`,
+          "en-EG": `${SITE_URL}/en${path}`,
+          "x-default": `${SITE_URL}/ar${path}`,
+        },
+      },
+    })),
+  );
+}

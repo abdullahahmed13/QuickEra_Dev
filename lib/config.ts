@@ -1,0 +1,80 @@
+export const SITE_URL = "https://quickeradevelopments.com";
+
+export const config = {
+  brand: {
+    name: { en: "QUICK ERA DEVELOPMENTS", ar: "كويك إيرا للتطوير العقاري" },
+    short: { en: "QUICK ERA", ar: "كويك إيرا" },
+    descriptor: "DEVELOPMENTS",
+  },
+  domain: SITE_URL,
+  tagline: {
+    en: "A New Era, Built on Experience.",
+    ar: "عهد جديد، مبني على الخبرة.",
+  },
+  defaultLocale: "ar" as const,
+  defaultCountry: "EG",
+  defaultCurrency: "EGP",
+  timezone: "Africa/Cairo",
+  phone: "17988",
+  phoneHref: "tel:17988",
+  whatsapp: "+20 100 000 0000",
+  whatsappHref: "https://wa.me/201000000000",
+  email: "info@quickeradevelopments.com",
+  address: {
+    en: "Southgate Building, 335 South Teseen Street, New Cairo, Egypt",
+    ar: "مبنى ساوثجيت، 335 شارع التسعين الجنوبي، القاهرة الجديدة، مصر",
+  },
+  hours: {
+    en: "Sunday–Thursday, [hours]",
+    ar: "الأحد–الخميس، [ساعات العمل]",
+  },
+  group: {
+    name: "KUWAIT ERA GROUP",
+    url: "https://kuwaiteragroup.com",
+  },
+  offices: [
+    {
+      id: "new-cairo",
+      name: { en: "Corporate HQ — New Cairo", ar: "المقر الرئيسي — القاهرة الجديدة" },
+      address: {
+        en: "Office 410, Southgate Building, 335 South Teseen Street, New Cairo, Egypt",
+        ar: "مكتب 410، مبنى ساوثجيت، 335 شارع التسعين الجنوبي، القاهرة الجديدة، مصر",
+      },
+      phone: "17988",
+      email: "info@quickeradevelopments.com",
+      mapUrl: "https://maps.app.goo.gl/5xetNX9Xzd1Yzq8RA",
+    },
+    {
+      id: "october-gardens",
+      name: { en: "October Gardens Office", ar: "مكتب حدائق أكتوبر" },
+      address: {
+        en: "Office AD7, Italian Square Mall, Italian District Road, October Gardens, Giza, Egypt",
+        ar: "مكتب AD7، إيطاليان سكوير مول، طريق الحي الإيطالي، حدائق أكتوبر، الجيزة، مصر",
+      },
+      phone: "17988",
+      email: "info@quickeradevelopments.com",
+      mapUrl: "https://maps.app.goo.gl/R3aRJ8CXCprBLunAA",
+    },
+  ],
+  social: [
+    { id: "instagram", label: "Instagram", href: "#" },
+    { id: "x", label: "X", href: "#" },
+    { id: "linkedin", label: "LinkedIn", href: "#" },
+    { id: "snapchat", label: "Snapchat", href: "#" },
+    { id: "tiktok", label: "TikTok", href: "#" },
+  ],
+  countries: [
+    { code: "+20", iso: "EG", digits: 10 },
+    { code: "+965", iso: "KW", digits: 8 },
+    { code: "+966", iso: "SA", digits: 9 },
+    { code: "+971", iso: "AE", digits: 9 },
+    { code: "+974", iso: "QA", digits: 8 },
+    { code: "+973", iso: "BH", digits: 8 },
+    { code: "+968", iso: "OM", digits: 8 },
+  ],
+  // Set to false to switch the whole site to Arabic-Indic numerals.
+  westernDigits: true,
+  brochureHref: "/downloads/quick-era-brochure-placeholder.pdf",
+  mediaKitHref: "/downloads/quick-era-media-kit-placeholder.pdf",
+  floorPlanHref: "/downloads/floor-plan-placeholder.pdf",
+};
