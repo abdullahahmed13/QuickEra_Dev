@@ -13,9 +13,9 @@ export default function WhatsAppButton({ locale, label }: { locale: Locale; labe
       rel="noopener noreferrer"
       aria-label={label}
       onClick={() => track("whatsapp_click", { locale })}
-      className="fixed bottom-24 end-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gold text-ink shadow-lg transition-transform hover:scale-105 sm:bottom-8"
+      className="fixed bottom-20 end-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-gold text-ink transition-transform hover:scale-105 sm:bottom-8 sm:end-5 sm:h-14 sm:w-14"
     >
-      <Icon name="whatsapp" className="h-7 w-7" />
+      <Icon name="whatsapp" className="h-6 w-6 sm:h-7 sm:w-7" />
     </a>
   );
 }

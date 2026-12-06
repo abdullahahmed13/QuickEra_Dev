@@ -20,8 +20,8 @@ export const groupCompanies: GroupCompany[] = [
     meta: L("تأسست 1996 · عُرفت سابقًا باسم بست كرين", "Established 1996 · formerly Best Crane"),
     tagline: L("خبرة في الإنشاءات. وقدرات في الخدمات الصناعية.", "Construction expertise. Industrial capability."),
     description: L(
-      "إنشاءات وخدمات صناعية وهندسة وتوريد معدات وخدمات لوجستية لقطاعات النفط والغاز والبتروكيماويات والبنية التحتية.",
-      "Construction, industrial services, engineering, equipment supply and logistics for oil and gas, petrochemicals and infrastructure.",
+      "تأسست في الكويت عام 1996، وتعمل في الإنشاءات والخدمات الصناعية والهندسة وتوريد المعدات والخدمات اللوجستية لقطاعات النفط والغاز والبتروكيماويات والبنية التحتية. وتضم قائمة عملائها شركة نفط الكويت وشركة البترول الوطنية الكويتية وشركة صناعة الكيماويات البترولية وإيكويت وشركات العمليات المشتركة وعددًا من الوزارات والمكاتب الاستشارية.",
+      "Established in Kuwait in 1996, Kuwait Era operates across construction, industrial services, engineering, equipment supply and logistics for oil and gas, petrochemicals, infrastructure and electromechanical works. Its documented clients include KOC, KNPC, PIC, EQUATE, joint operations, government ministries and consulting offices.",
     ),
     monogram: "KE",
     url: "https://kuwaitera.com",
@@ -33,8 +33,8 @@ export const groupCompanies: GroupCompany[] = [
     meta: L("تأسست 1999 · أعمال المباني والتشطيبات", "Established 1999 · building works and finishing"),
     tagline: L("جودة البناء تبدأ من التفاصيل.", "Building quality into every detail."),
     description: L(
-      "مقاولات عامة وإنشاء مبانٍ وتشطيبات وعزل مائي وخدمات فنية متخصصة للمشروعات السكنية والتجارية والحكومية.",
-      "General contracting, building construction, finishing and waterproofing for residential, commercial and government projects.",
+      "تأسست في الكويت عام 1999، وتتخصص في المقاولات العامة وإنشاء المباني والتشطيبات والعزل المائي والخدمات الفنية، عبر مشروعات سكنية وتجارية وحكومية واستثمارية. ويشمل نطاقها التصميم والإشراف والأعمال الإنشائية والتركيبات والتشطيبات والفحوصات والتسليم.",
+      "Established in Kuwait in 1999, Hopes International specialises in general contracting, building construction, finishing, waterproofing and technical building services across residential, commercial, government and investment projects. Its scope runs from design and supervision through structural, electrical, plumbing, insulation and finishing works to handover.",
     ),
     logo: "/images/clients/hopes.jpg",
     image: "/images/experience/future.jpg",
@@ -45,14 +45,27 @@ export const groupCompanies: GroupCompany[] = [
     meta: L("استشارات تعاقدية وتكاليف ومطالبات", "Contractual, cost and claims consultancy"),
     tagline: L("وضوح في التعاقدات. وانضباط في إدارة تنفيذ المشروعات.", "Clarity in contracts. Control in project delivery."),
     description: L(
-      "استشارات هندسية وتعاقدية تشمل العقود والتكاليف والمطالبات والتغييرات في نطاق الأعمال وتقييم التأخير ودعم النزاعات.",
-      "Engineering and contractual consultancy covering contracts, costs, claims, variations, delay assessment and dispute support.",
+      "تتخصص في الاستشارات الهندسية والتعاقدية للمشروعات الإنشائية، بما يشمل العقود والتكاليف والمطالبات والتغييرات وتقييم التأخير ودعم النزاعات. وتمتد خبراتها إلى دعم العملاء أمام الإدارة العامة للخبراء بوزارة العدل الكويتية.",
+      "Center Claimer specialises in engineering and contractual consultancy for construction projects, covering contracts, costs, claims, variations, delay assessment and dispute support. Its specialists also support clients before the Experts Department at Kuwait's Ministry of Justice.",
     ),
     logo: "/images/group/cclaimer-white.png",
     url: "https://centerclaimer.org",
     image: "/images/experience/planning.jpg",
   },
 ];
+
+export const quickEraCompany: GroupCompany = {
+  id: "quick-era-developments",
+  name: L("كويك إيرا للتطوير العقاري", "Quick Era Developments"),
+  meta: L("2026 · مصر", "2026 · Egypt"),
+  tagline: L("عهد جديد، مبني على الخبرة.", "A new era, built on experience."),
+  description: L(
+    "ذراع التطوير العقاري للمجموعة، يبتكر وجهات متعددة الاستخدامات تجمع التجارة والإدارة والرعاية الطبية في مصر.",
+    "The group's real estate development arm, creating mixed-use destinations that bring commerce, administration and medical care together in Egypt.",
+  ),
+  logo: "/images/brand/quick-era-logo-light.png",
+  image: "/images/brand/roots.jpg",
+};
 
 export type GroupProject = {
   slug: string;

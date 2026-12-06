@@ -31,7 +31,7 @@ export default async function EServicesPage({ params }: { params: Promise<{ loca
   return (
     <>
       <PageHero eyebrow={dict.eservices.eyebrow} title={dict.eservices.title} lead={dict.eservices.lead} imageLabel={dict.eservices.imageLabel} image="/images/textures/wall.jpg" />
-      <section className="bg-beige py-20 sm:py-24 lg:py-28">
+      <section className="bg-grey py-20 sm:py-24 lg:py-28">
         <div className="wrap">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {dict.eservices.cards.map((card, idx) => {
@@ -42,7 +42,7 @@ export default async function EServicesPage({ params }: { params: Promise<{ loca
                     <Icon name={icons[idx]} className="h-7 w-7 text-olive" />
                     {!href && <span className="border border-ink/25 px-2 py-1 text-[0.62rem] uppercase tracking-[0.06em] text-ink/75">{dict.common.comingSoon}</span>}
                   </div>
-                  <h2 className="display-4 mt-6 text-ink">{card.title}</h2>
+                  <h2 className="display-4 mt-6 text-burgundy">{card.title}</h2>
                   <p className="mt-3 text-[0.9rem] leading-relaxed text-ink/70">{card.body}</p>
                   {href && <span className="mt-6 inline-flex items-center gap-2 text-[0.78rem] font-medium text-ink/80 underline decoration-copper/70 underline-offset-4">{dict.common.learnMore} <span aria-hidden className="rtl-flip-inline">→</span></span>}
                 </>
@@ -50,16 +50,16 @@ export default async function EServicesPage({ params }: { params: Promise<{ loca
               return (
                 <Reveal key={card.title} delay={idx * 50}>
                   {href ? (
-                    <Link href={href} className="group flex h-full flex-col border border-ink/15 bg-grey/60 p-6 transition-colors hover:border-ink/40">{content}</Link>
+                    <Link href={href} className="group flex h-full flex-col border border-ink/15 bg-beige/90 p-6 transition-colors hover:border-gold/60">{content}</Link>
                   ) : (
-                    <div className="flex h-full flex-col border border-ink/10 bg-grey/30 p-6 opacity-70">{content}</div>
+                    <div className="flex h-full flex-col border border-white/30 bg-beige/40 p-6 opacity-70">{content}</div>
                   )}
                 </Reveal>
               );
             })}
           </div>
           <div className="mt-10 flex flex-col gap-4 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-2xl text-[0.85rem] text-ink/65">{dict.eservices.note}</p>
+            <p className="max-w-2xl text-[0.85rem] text-ink/75">{dict.eservices.note}</p>
             <div className="flex flex-wrap gap-3">
               <CTAButton href={`${base}/contact`} variant="outline">{dict.nav.contact}</CTAButton>
               <CTAButton href={`${base}/register`}>{dict.common.register}</CTAButton>

@@ -5,7 +5,6 @@ import type { Dictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/locale";
 import { projects } from "@/lib/projects";
 import Icon from "./Icon";
-import SocialIcon from "./SocialIcon";
 import { ltrIsolate } from "@/lib/bidi";
 import TrackedLink from "./TrackedLink";
 
@@ -36,9 +35,18 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             </Link>
             <p className="body-copy mt-6 max-w-sm text-beige/70">{dict.common.footer.about}</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {config.social.map((s) => (
-                <a key={s.id} href={s.href} aria-label={s.label} className="flex h-10 w-10 items-center justify-center border border-beige/25 text-beige/70 transition-colors hover:border-gold hover:text-beige">
-                  <SocialIcon name={s.id} />
+              {config.contactLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                  aria-label={link.label[locale]}
+                  title={link.label[locale]}
+                  className="flex h-11 items-center gap-2 border border-beige/25 px-3 text-[0.68rem] font-medium text-beige/70 transition-colors hover:border-gold hover:text-beige"
+                >
+                  <Icon name={link.icon} className="h-4 w-4" />
+                  <span>{link.short[locale]}</span>
                 </a>
               ))}
             </div>

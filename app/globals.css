@@ -13,14 +13,15 @@
 @font-face { font-family: "Abdo Joody"; src: url("/fonts/abdojoody-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 @theme {
-  --color-ink: #480902;
-  --color-scarlet: #480902;
-  --color-gold: #b8962e;
+  --color-ink: #272726;        /* dark grey */
+  --color-grey: #d1d2d4;       /* light grey */
+  --color-gold: #b6942f;       /* antique gold */
   /* legacy aliases now mapped to Antique Gold */
-  --color-olive: #b8962e;
-  --color-copper: #b8962e;
-  --color-beige: #f1e4d1;
-  --color-grey: #d4d5d7;
+  --color-olive: #b6942f;
+  --color-copper: #b6942f;
+  --color-beige: #f1e4d1;      /* warm beige */
+  --color-burgundy: #480902;   /* burgundy */
+  --color-scarlet: #480902;
   --color-white: #ffffff;
   --font-display: "Butler", Georgia, serif;
   --font-body: "DX Rigraf", system-ui, sans-serif;
@@ -39,7 +40,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body {
   margin: 0;
-  background: var(--color-beige);
+  background: var(--color-grey);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-weight: 400;
@@ -119,8 +120,8 @@ body {
 .logo-marquee { mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
 .marquee-track { animation: qe-marquee 50s linear infinite; will-change: transform; }
 .marquee-track.is-paused { animation-play-state: paused; }
-.card-lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease; }
-.card-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.45); }
+.card-lift { transition: border-color 0.3s ease; }
+.card-lift:hover { border-color: color-mix(in srgb, var(--color-gold) 60%, transparent); }
 .img-zoom img { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
 .group:hover .img-zoom img, .img-zoom:hover img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) {
@@ -128,10 +129,12 @@ body {
   .logo-marquee { mask-image: none; }
   .marquee-track { transform: none !important; }
   .card-lift, .img-zoom img { transition: none; }
-  .card-lift:hover { transform: none; box-shadow: none; }
   .group:hover .img-zoom img, .img-zoom:hover img { transform: none; }
 }
 
+
+
+main > div > section + section { border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
 
 /* ---------- placeholders ---------- */
 .ph {

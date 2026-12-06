@@ -39,7 +39,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
           <p className="mt-5 text-[0.85rem] text-beige/60">{dict.media.published} <time dateTime={article.date}><bdi>{formatDate(article.date, locale)}</bdi></time></p>
         </div>
       </header>
-      <div className="bg-beige py-16 sm:py-20">
+      <div className="bg-grey py-16 sm:py-20">
         <div className="wrap grid gap-10 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16">
           <div>
             <SiteImage src={article.image} alt={article.imageLabel[locale]} className="aspect-[16/9] w-full" sizes="(min-width: 1024px) 60vw, 100vw" priority />

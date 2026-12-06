@@ -39,6 +39,12 @@ Both `/ar` and `/en` are generated for every route:
 - `lib/analytics.ts` — named event wrapper (`enquire_submit`, `register_submit`, `brochure_download`, `whatsapp_click`, `call_click`).
 - `components/` — Header, Footer, LanguageSwitcher, WhatsAppButton, CTAButton, SectionHeading, ProjectCard, ProjectSlider, Gallery, FloorPlanTabs, UnitTable, AmenityGrid, LeadForm, PageHero, OfficeCard, MediaGrid, SiteImage.
 
+## Page architecture
+
+- **Our Story** — chairman's message, who we are, group origins and the 1996 → 2026 journey.
+- **Experience Quick Era** — group heritage, the four companies, specialist disciplines, Our People, group projects and clients.
+- **Quick Era Foundation** — development philosophy, approved vision and mission, the five values, and corporate commitments.
+
 ## Motion & media
 
 - Scroll reveals, a slow hero image zoom, staggered hero text, page fade-in, a count-up for the 30-year group stat, hover lift on cards and a client-logo marquee. All motion is disabled under `prefers-reduced-motion`.
@@ -48,29 +54,32 @@ Both `/ar` and `/en` are generated for every route:
 
 ## Brand palette
 
-The site is built on the four-colour brand palette supplied by the client:
+The site follows the five-colour hierarchy taken from the company profile:
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| Dark Scarlet / ink | `#480902` | Primary dark surface, body text on light surfaces |
-| Warm Beige | `#f1e4d1` | Primary light surface, text on dark |
-| Antique Gold | `#b8962e` | Accent rules, icons, focus details, primary CTA background |
-| Light Grey | `#d4d5d7` | Secondary neutral surface and form panels |
+| Dark grey / ink | `#272726` | Primary dark surface, body text, logo |
+| Light grey | `#d1d2d4` | Primary page and section background |
+| Antique gold | `#b6942f` | Accent rules, icons, primary CTA background |
+| Warm beige | `#f1e4d1` | Text on dark surfaces, warm card bodies |
+| Burgundy | `#480902` | Display headings, brand emphasis |
 
-Contrast rules applied throughout: beige on ink (12.7:1), ink on beige (12.7:1), ink on gold (5.7:1), ink on light grey (10.9:1). Gold is never used for small text on beige — only as a decorative accent.
+Surface hierarchy: **light grey pages → dark grey storytelling sections → beige content cards → translucent white form panels**. Burgundy carries headings and active navigation; gold is reserved for rules, icons and primary CTAs; beige is used for text on dark and warm card bodies. Components stay square with soft layered shadows and frosted glass on the header, sub-navigation, gallery controls and forms.
+
+Contrast rules applied: beige on dark grey, burgundy on light grey, dark grey on light grey, and dark grey on gold all meet AA for their size. Gold is never used for small text on light grey — only as a decorative or CTA accent.
 
 ## Assets supplied by the client
 
-- **Fonts:** Butler, DX Rigraf, Neo Sans Arabic (Regular) and Abdo Joody (Bold) converted from `Quick Era FONTS.zip` to WOFF2 in `public/fonts/`. Confirm licences for web embedding.
+- **Fonts:** Butler, DX Rigraf, Neo Sans Arabic (Regular) and Abdo Joody (Bold) converted from `Quick Era FONTS.zip` to WOFF2 in `public/fonts/`.
 - **Brand campaign images:** `public/images/brand/` (Gate, Shadow, Roots).
 - **Project / experience photography:** `public/images/experience/`, `public/images/group/`.
 - **Texture backgrounds:** `public/images/textures/`.
 - **Group client logos:** `public/images/clients/`.
-- **Quick Era logo:** transparent light/dark wordmarks extracted from the client company profile (`public/images/brand/quick-era-logo-*.png`).
+- **Quick Era logo:** transparent light and ink wordmarks extracted from the client company profile (`public/images/brand/quick-era-logo-*.png`).
 
 ## Content sources
 
-Company narrative, vision, mission, values, group-company profiles, office addresses and map links are adapted from the client documents in `Desktop/Data--1` (Who We Are, Our Foundation, Our Development Philosophy, Vision/Mission/Values, KUWAIT ERA, HOPES INTERNATIONAL, CENTER CLAIMER, Contact Us) and the company profile PDF (`cp - QUICK ERA DEVELOPMENTS.pdf`). The chairman message (p3), group editorial structure (p5–p11), project portfolio (p9), contact details (p16) and logo artwork are taken from the PDF; group domains and the editorial group-company format are taken from `Group Digital Ecosystem .pdf`.
+Company narrative, vision, mission, values, group-company profiles, office addresses and map links are adapted from the client documents in `Desktop/Data--1` (Who We Are, Our Foundation, Our Development Philosophy, Vision/Mission/Values, KUWAIT ERA, HOPES INTERNATIONAL, CENTER CLAIMER, Contact Us) and the company profile PDF (`cp - QUICK ERA DEVELOPMENTS.pdf`). The chairman message (p3), group editorial structure (p5–p11), project portfolio (p9), contact details (p16) and logo artwork are taken from the PDF; group domains and the editorial group-company format are taken from `Group Digital Ecosystem .pdf`. The Google Drive documents supplied for the chairman, Who We Are, foundation/group heritage, the three group companies, development philosophy and vision/mission/values have been integrated into Our Story, Experience and Quick Era Foundation.
 
 ## Placeholders / TODOs for client content
 
@@ -79,12 +88,13 @@ Company narrative, vision, mission, values, group-company profiles, office addre
 - **Floor plans:** placeholders + link to `public/downloads/floor-plan-placeholder.pdf`; add real plans/interactive viewer later.
 - **Unit specs and prices:** all “Price on request” placeholders; sizes/statuses indicative.
 - **Contact data:** hotline `17988` and both office addresses/map links are taken from the client contact sheet; WhatsApp number and working hours remain placeholders in `lib/config.ts`.
-- **Social links:** Instagram, X, LinkedIn, Snapchat, TikTok are `#`.
+- **Social links:** Instagram, X, LinkedIn, Snapchat and TikTok are still `#`. A full crawl of `Data--1`, both PDFs, the Word relationships, the `.pages` files and the project source found no official social URLs — only the website, email, hotline and map links. The footer and Media Room now surface the available **Google Maps, email and hotline** contact links instead. Provide the official profiles and they can be dropped into `lib/config.ts`.
 - **CRM:** `app/api/lead/route.ts` only logs. Add real endpoint, API key, field mapping, rate limiting and spam protection.
 - **Analytics:** `lib/analytics.ts` only console-logs. Add GA4 / Meta / server-side IDs.
 - **Brochure / media kit:** placeholder PDFs in `public/downloads/`.
 - **Legal:** privacy and terms are placeholder copy pending legal review.
 - **Media articles:** demo news/press/event/gallery entries in `lib/media.ts`.
-- **Group portfolio / clients:** project names, client marks and group-company descriptions are taken from the `Data--1` company documents; confirm photography and logo usage rights before launch.
+- **Group portfolio / clients:** project names, client marks and group-company descriptions are taken from the `Data--1` documents and Google Drive company pages.
+- **Our People:** the Experience page includes leadership/team categories and a note; individual profiles and team photography are pending.
 - **Domain / OG:** domain set to quickeradevelopments.com; `public/og.jpg` is a generated 1200×630 share card based on the Gate campaign image.
 - **Arabic numerals:** set `westernDigits: false` in `lib/config.ts` to use Arabic-Indic digits site-wide.

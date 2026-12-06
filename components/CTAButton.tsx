@@ -18,7 +18,7 @@ const styles = {
 };
 
 export default function CTAButton({ href, children, variant = "copper", className = "", arrow = true, external }: Props) {
-  const cls = `group inline-flex min-h-12 items-center justify-center gap-3 px-6 py-3 text-[0.8125rem] font-medium tracking-[0.02em] shadow-[0_18px_38px_-28px_rgba(72,9,2,0.55)] transition-colors ${styles[variant]} ${className}`;
+  const cls = `group inline-flex min-h-12 items-center justify-center gap-3 px-6 py-3 text-[0.8125rem] font-medium tracking-[0.02em] transition-colors ${styles[variant]} ${className}`;
   const inner = (
     <>
       <span>{children}</span>

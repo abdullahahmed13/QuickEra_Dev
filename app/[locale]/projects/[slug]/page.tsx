@@ -61,9 +61,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         <p className="text-[0.8rem] uppercase tracking-[0.08em] text-beige/65">{unitTypes[locale]}</p>
       </PageHero>
 
-      <nav aria-label={sections.overview} className="sticky top-[76px] z-40 border-b border-ink/10 bg-beige/95 shadow-[0_16px_50px_-44px_rgba(72,9,2,0.5)] backdrop-blur-xl supports-[backdrop-filter]:bg-beige/80">
+      <nav aria-label={sections.overview} className="sticky top-[76px] z-40 hidden border-b border-ink/10 bg-grey/95 backdrop-blur-xl supports-[backdrop-filter]:bg-grey/80 sm:block">
         <div className="wrap flex items-center justify-between gap-4">
-          <ul className="no-bar flex flex-1 gap-5 overflow-x-auto py-3 text-[0.78rem] font-medium">
+          <ul className="no-bar flex min-w-0 flex-1 gap-5 overflow-x-auto py-3 text-[0.78rem] font-medium">
             {nav.map(([id, label]) => (
               <li key={id}><a href={`#${id}`} className="whitespace-nowrap py-2 text-ink/70 transition-colors hover:text-ink">{label}</a></li>
             ))}
@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         </div>
       </nav>
 
-      <section id="overview" className="scroll-mt-32 bg-beige py-16 sm:py-20 lg:py-24">
+      <section id="overview" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <SectionHeading eyebrow={sections.overview} title={project.name[locale]} />
           <div>
@@ -91,28 +91,28 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <section id="gallery" className="scroll-mt-32 bg-grey/60 py-16 sm:py-20 lg:py-24">
+      <section id="gallery" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={sections.gallery} title={project.name[locale]} />
           <div className="mt-8"><Gallery items={project.gallery} images={project.galleryImages} locale={locale} dict={dict} /></div>
         </div>
       </section>
 
-      <section id="floor-plans" className="scroll-mt-32 bg-beige py-16 sm:py-20 lg:py-24">
+      <section id="floor-plans" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={sections.floorPlans} title={sections.floorPlans} />
           <div className="mt-8"><FloorPlanTabs project={project} locale={locale} dict={dict} /></div>
         </div>
       </section>
 
-      <section id="commercial" className="scroll-mt-32 bg-grey/60 py-16 sm:py-20 lg:py-24">
+      <section id="commercial" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={dict.common.labels.commercial} title={sections.commercial} body={dict.projects.commercialIntro} />
           <div className="mt-8"><UnitTable units={project.commercialUnits} locale={locale} dict={dict} projectSlug={project.slug} /></div>
         </div>
       </section>
 
-      <section id="medical" className="scroll-mt-32 bg-beige py-16 sm:py-20 lg:py-24">
+      <section id="medical" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={dict.common.labels.medical} title={sections.medical} body={dict.projects.medicalIntro} />
           <div className="mt-8"><UnitTable units={project.medicalUnits} locale={locale} dict={dict} projectSlug={project.slug} /></div>
@@ -120,7 +120,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <section id="video" className="scroll-mt-32 bg-grey/60 py-16 sm:py-20 lg:py-24">
+      <section id="video" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={sections.video} title={project.videoLabel[locale]} body={dict.projects.videoNote} />
           <div className="relative mt-8">
@@ -133,14 +133,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <section id="amenities" className="scroll-mt-32 bg-beige py-16 sm:py-20 lg:py-24">
+      <section id="amenities" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={sections.amenities} title={sections.amenities} body={dict.projects.amenitiesIntro} />
           <div className="mt-8"><AmenityGrid items={project.amenities} locale={locale} /></div>
         </div>
       </section>
 
-      <section id="location" className="scroll-mt-32 bg-grey/60 py-16 sm:py-20 lg:py-24">
+      <section id="location" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
             <SectionHeading eyebrow={sections.location} title={project.location[locale]} body={dict.projects.locationIntro} />
@@ -151,7 +151,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
               className="group relative mt-8 flex aspect-[16/10] w-full items-center justify-center overflow-hidden border border-ink/15 bg-grey/70"
               style={{
                 backgroundImage:
-                  "linear-gradient(90deg, rgba(72,9,2,.07) 1px, transparent 1px), linear-gradient(rgba(72,9,2,.07) 1px, transparent 1px), linear-gradient(115deg, transparent 46%, rgba(184,150,46,.4) 46%, rgba(184,150,46,.4) 48%, transparent 48%)",
+                  "linear-gradient(90deg, rgba(39,39,38,.08) 1px, transparent 1px), linear-gradient(rgba(39,39,38,.08) 1px, transparent 1px), linear-gradient(115deg, transparent 46%, rgba(184,150,46,.4) 46%, rgba(184,150,46,.4) 48%, transparent 48%)",
                 backgroundSize: "34px 34px, 34px 34px, 100% 100%",
               }}
             >
@@ -163,7 +163,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
             </a>
           </div>
           <div>
-            <h3 className="display-4">{dict.projects.advantagesTitle}</h3>
+            <h3 className="display-4 text-burgundy">{dict.projects.advantagesTitle}</h3>
             <ul className="mt-5 divide-y divide-ink/15 border-y border-ink/15">
               {project.advantages.map((a) => (
                 <li key={a[locale]} className="flex items-start gap-3 py-4 text-[0.92rem] text-ink/80"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" />{a[locale]}</li>
@@ -173,7 +173,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <section id="enquire" className="scroll-mt-32 bg-beige py-16 sm:py-20 lg:py-24">
+      <section id="enquire" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <SectionHeading eyebrow={sections.enquire} title={dict.projects.enquiryTitle} body={dict.projects.enquiryBody} />
@@ -187,7 +187,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
             </div>
           </div>
           <Reveal>
-            <div className="border border-white/45 bg-white/25 p-5 shadow-[0_40px_90px_-62px_rgba(72,9,2,0.45)] backdrop-blur-md sm:p-8">
+            <div className="border border-ink/15 bg-white/30 p-5 backdrop-blur-md sm:p-8">
               <LeadForm type="enquiry" project={project.slug} locale={locale} dict={dict} />
             </div>
           </Reveal>

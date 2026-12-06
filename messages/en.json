@@ -183,8 +183,8 @@
     "hero": {
       "eyebrow": "Our Story",
       "imageLabel": "Our Story — roots and heritage",
-      "title": "Built on experience. Shaped by intent.",
-      "lead": "Quick Era Developments is a real estate development company creating purposeful destinations informed by experience, market understanding and a commitment to lasting value."
+      "title": "Who we are. Where we come from. Where we are going.",
+      "lead": "Corporate identity, the chairman's message, the group's origins and the journey that led to Quick Era Developments."
     },
     "who": {
       "eyebrow": "Who we are",
@@ -268,13 +268,35 @@
       ],
       "name": "Mahmoud Shuhaish",
       "role": "Founder & Chairman, Kuwait Era Group and subsidiaries"
+    },
+    "journey": {
+      "eyebrow": "Our journey",
+      "title": "From construction to development.",
+      "body": "Three decades of group experience, carried into a new development company.",
+      "items": [
+        {
+          "year": "1996",
+          "title": "Kuwait Era established",
+          "body": "Construction, industrial services and engineering, formerly known as Best Crane."
+        },
+        {
+          "year": "1999",
+          "title": "Hopes International established",
+          "body": "Building works, finishing and waterproofing across residential, commercial and government projects."
+        },
+        {
+          "year": "2026",
+          "title": "Quick Era Developments launched",
+          "body": "A new real estate development company in Egypt, built on the group's operational experience."
+        }
+      ]
     }
   },
   "experience": {
     "eyebrow": "Experience Quick Era",
     "imageLabel": "Experience Quick Era — development in progress",
-    "title": "How we work, and why it matters.",
-    "lead": "A developer's work is mostly invisible by the time a building opens. This is the thinking that sits behind ours.",
+    "title": "Experience behind every decision.",
+    "lead": "Group heritage, four companies and specialist disciplines — the operational experience Quick Era draws on as a developer.",
     "blocks": [
       {
         "eyebrow": "Philosophy",
@@ -308,13 +330,77 @@
       }
     ],
     "closingTitle": "Experience is not a claim. It is a way of making decisions.",
-    "closingBody": "Talk to our team about current opportunities or register your interest to receive project updates."
+    "closingBody": "Talk to our team about current opportunities or register your interest to receive project updates.",
+    "heritageEyebrow": "Group heritage",
+    "heritageTitle": "Experience that informs the approach.",
+    "heritageBody": "Kuwait Era Group brings together specialist businesses across construction, industrial services, general contracting, building works and finishing, and engineering and contractual consultancy.",
+    "heritageBody2": "Collectively, these businesses span the physical delivery of projects and the management of their technical, operational, contractual and commercial requirements.",
+    "stats": [
+      {
+        "value": "1996",
+        "label": "Kuwait Era established"
+      },
+      {
+        "value": "1999",
+        "label": "Hopes International established"
+      },
+      {
+        "value": "4",
+        "label": "Specialist companies"
+      },
+      {
+        "value": "2026",
+        "label": "Quick Era launched in Egypt"
+      }
+    ],
+    "companiesEyebrow": "Our companies",
+    "companiesTitle": "Four companies. One foundation.",
+    "companiesBody": "Each company operates in a distinct field, contributing specialised capability to the group's multidisciplinary background.",
+    "disciplinesEyebrow": "Specialist disciplines",
+    "disciplinesTitle": "Capability across the whole project.",
+    "disciplinesBody": "From construction and finishing to contracts and cost management, the group covers the disciplines that shape how a development is delivered.",
+    "disciplines": [
+      {
+        "title": "Construction & infrastructure",
+        "body": "Civil works, industrial construction, infrastructure, electromechanical works and facilities operation."
+      },
+      {
+        "title": "Industrial services",
+        "body": "Engineering, equipment supply, logistics, oilfield services and long-term facility support."
+      },
+      {
+        "title": "Building works & finishing",
+        "body": "General contracting, structural works, waterproofing, finishes, inspections and handover."
+      },
+      {
+        "title": "Contractual & cost consultancy",
+        "body": "Contracts, cost analysis, claims, variations, delay assessment and dispute support."
+      }
+    ],
+    "peopleEyebrow": "Our people",
+    "peopleTitle": "The teams behind the work.",
+    "peopleBody": "Development, engineering, construction, commercial and contractual expertise work together from early planning through delivery.",
+    "peopleItems": [
+      {
+        "title": "Leadership & management",
+        "body": "Strategic direction, development decisions and accountability."
+      },
+      {
+        "title": "Development team",
+        "body": "Market study, planning, design coordination and delivery."
+      },
+      {
+        "title": "Group specialists",
+        "body": "Construction, finishing and contractual expertise from across the group."
+      }
+    ],
+    "peopleNote": "Leadership profiles and team photography will be added once supplied."
   },
   "foundation": {
     "eyebrow": "Our Foundation",
     "imageLabel": "Quick Era Foundation — architectural detail",
-    "title": "Experience that informs our approach.",
-    "lead": "Quick Era Developments is a distinct corporate brand within Kuwait Era Group, drawing on established experience across construction, industrial services, general contracting, building works and finishing, and engineering and contractual consultancy.",
+    "title": "Purposeful development, informed by experience.",
+    "lead": "The principles, commitments and standards behind every Quick Era decision.",
     "blocks": [
       {
         "eyebrow": "Development philosophy",
@@ -342,18 +428,28 @@
     "portfolioEyebrow": "Group project experience",
     "portfolioTitle": "Delivered by the group.",
     "portfolioBody": "A selection of projects delivered by Kuwait Era (formerly Best Crane) and specialist group companies — the execution background behind Quick Era Developments.",
-    "portfolioNote": "Project names and locations are taken from the group company profile. Statuses are indicative pending confirmation; photography is supplied by the client.",
     "statusCompleted": "Completed",
     "statusOngoing": "Under construction",
     "clientsEyebrow": "Selected clients",
     "clientsTitle": "Trusted on complex sites.",
     "clientsBody": "Group companies have served clients including Kuwait Oil Company, KNPC, PIC, EQUATE, government bodies and major contractors across Kuwait.",
-    "clientsNote": "Client marks are shown for reference. Confirm permission to publish each logo before launch.",
     "groupEyebrow": "The group",
     "groupTitle": "A multidisciplinary foundation.",
     "groupBody": "Kuwait Era Group brings together specialist businesses operating across construction, industrial services, general contracting, building works and finishing, and engineering, project and contractual consultancy.",
     "groupCta": "Visit kuwaiteragroup.com",
-    "exploreCompany": "Explore company"
+    "exploreCompany": "Explore company",
+    "philosophy": {
+      "eyebrow": "Development philosophy",
+      "paragraphs": [
+        "At Quick Era Developments, we believe meaningful development begins long before construction. It begins with understanding the market, recognising opportunities, and considering the people and businesses a development is intended to serve.",
+        "Our philosophy is grounded in the belief that successful real estate development requires more than ambition. It requires experience to provide perspective, informed thinking to guide decisions, and a clear understanding of the purpose behind every development.",
+        "We approach real estate development as a process of translating market understanding into purposeful places — environments shaped by their location, intended uses, functionality, and the needs of their users.",
+        "We do not see a project as a parcel to be developed, but as a place where every element has a function, every decision has a reason, and every destination has a clear role within its context and market."
+      ],
+      "title": "A considered approach to development."
+    },
+    "commitmentsEyebrow": "Corporate commitments",
+    "commitmentsTitle": "From enquiry to long-term operation."
   },
   "projects": {
     "eyebrow": "Projects",
@@ -485,7 +581,8 @@
     "galleryTitle": "Campaign and project imagery.",
     "galleryBody": "A selection of campaign photography, material studies and group project images. Use any image to open the viewer.",
     "mediaKitEyebrow": "Press kit",
-    "latestTitle": "Latest updates"
+    "latestTitle": "Latest updates",
+    "contactTitle": "Contact & location"
   },
   "contact": {
     "eyebrow": "Contact Us",
@@ -523,7 +620,7 @@
         "These Terms of Use are a placeholder for Quick Era Developments and will be replaced with terms reviewed by legal counsel before launch.",
         "The content on this website is provided for general information only. Project descriptions, images, unit sizes, prices and delivery dates are indicative and do not constitute an offer or contract.",
         "All project names, locations and specifications are subject to change and to final regulatory approval.",
-        "Intellectual property on this website belongs to Quick Era Developments or its licensors and may not be reproduced without permission.",
+        "Intellectual property on this website belongs to Quick Era Developments or its licensors.",
         "Use of this website is governed by the laws of the Arab Republic of Egypt."
       ]
     }

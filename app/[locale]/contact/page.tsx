@@ -35,7 +35,7 @@ export default async function ContactPage({
   return (
     <>
       <PageHero eyebrow={dict.contact.eyebrow} title={dict.contact.title} lead={dict.contact.lead} imageLabel={dict.contact.imageLabel} image="/images/group/mariam-tower.jpg" />
-      <section className="bg-beige py-16 sm:py-20 lg:py-24">
+      <section className="bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading title={dict.contact.officesTitle} />
           <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -61,7 +61,7 @@ export default async function ContactPage({
           </div>
         </div>
       </section>
-      <section id="form" className="scroll-mt-28 bg-grey/60 py-16 sm:py-20 lg:py-24">
+      <section id="form" className="scroll-mt-28 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
             <SectionHeading eyebrow={dict.contact.eyebrow} title={dict.contact.formTitle} body={dict.contact.formBody} />
@@ -71,7 +71,7 @@ export default async function ContactPage({
               <CTAButton href={`/${locale}/brokers`} variant="outline">{dict.nav.brokers}</CTAButton>
             </div>
           </div>
-          <div className="border border-white/45 bg-white/25 p-5 shadow-[0_40px_90px_-62px_rgba(72,9,2,0.45)] backdrop-blur-md sm:p-8">
+          <div className="border border-ink/15 bg-white/30 p-5 backdrop-blur-md sm:p-8">
             <LeadForm type={type} locale={locale} dict={dict} />
           </div>
         </div>

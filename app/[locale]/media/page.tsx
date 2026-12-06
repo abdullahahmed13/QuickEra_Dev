@@ -5,9 +5,9 @@ import MediaGrid from "@/components/MediaGrid";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
-import SocialIcon from "@/components/SocialIcon";
 import TrackedLink from "@/components/TrackedLink";
 import { config } from "@/lib/config";
+import Icon from "@/components/Icon";
 import { articles } from "@/lib/media";
 import { localeParams, resolvePage } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -40,14 +40,14 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
   ];
   return (
     <>
-      <PageHero eyebrow={dict.media.eyebrow} title={dict.media.title} lead={dict.media.lead} imageLabel={dict.media.imageLabel} image="/images/textures/palm.jpg" />
-      <section className="bg-beige py-16 sm:py-20 lg:py-24">
+      <PageHero eyebrow={dict.media.eyebrow} title={dict.media.title} lead={dict.media.lead} imageLabel={dict.media.imageLabel} image="/images/brand/shadow.jpg" />
+      <section className="bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={dict.media.eyebrow} title={dict.media.latestTitle} />
           <div className="mt-10"><MediaGrid articles={articles} locale={locale} dict={dict} /></div>
         </div>
       </section>
-      <section className="bg-grey/60 py-16 sm:py-20 lg:py-24">
+      <section className="bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={dict.media.galleryEyebrow} title={dict.media.galleryTitle} body={dict.media.galleryBody} />
           <div className="mt-10"><Gallery items={galleryItems} images={galleryImages} locale={locale} dict={dict} note="" /></div>
@@ -63,10 +63,20 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
             </TrackedLink>
           </Reveal>
           <Reveal delay={80}>
-            <h2 className="eyebrow text-beige/60">{dict.media.socialTitle}</h2>
+            <h2 className="eyebrow text-beige/60">{dict.media.contactTitle}</h2>
             <ul className="mt-5 flex flex-wrap gap-2">
-              {config.social.map((s) => (
-                <li key={s.id}><a href={s.href} className="flex h-11 items-center gap-2 border border-beige/25 px-4 text-[0.78rem] text-beige/75 transition-colors hover:border-gold hover:text-beige"><SocialIcon name={s.id} /> {s.label}</a></li>
+              {config.contactLinks.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
+                    className="flex h-11 items-center gap-2 border border-beige/25 px-4 text-[0.78rem] text-beige/75 transition-colors hover:border-gold hover:text-beige"
+                  >
+                    <Icon name={link.icon} className="h-4 w-4" />
+                    {link.label[locale]}
+                  </a>
+                </li>
               ))}
             </ul>
             <CTAButton href={`/${locale}/contact`} variant="outline" className="mt-8 !border-beige/40 !text-beige hover:!border-beige hover:!bg-beige hover:!text-ink">{dict.nav.contact}</CTAButton>

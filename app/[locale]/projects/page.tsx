@@ -21,7 +21,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
     <>
       <PageHero eyebrow={dict.projects.eyebrow} title={dict.projects.title} lead={dict.projects.lead} imageLabel={dict.projects.imageLabel} image="/images/experience/construction.jpg" />
       <ProjectSlider projects={projects} locale={locale} dict={dict} />
-      <section className="bg-beige py-20 sm:py-24 lg:py-28">
+      <section className="bg-grey py-20 sm:py-24 lg:py-28">
         <div className="wrap">
           <SectionHeading title={dict.projects.gridTitle} />
           <div className="mt-10 grid gap-6 md:grid-cols-2">

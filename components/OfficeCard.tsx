@@ -9,7 +9,7 @@ type Office = (typeof config.offices)[number];
 
 export default function OfficeCard({ office, locale, dict }: { office: Office; locale: Locale; dict: Dictionary }) {
   return (
-    <article className="overflow-hidden border border-white/40 bg-white/30 shadow-[0_40px_90px_-62px_rgba(72,9,2,0.45)] backdrop-blur-md">
+    <article className="overflow-hidden border border-ink/15 bg-beige/70 backdrop-blur-md">
       <a
         href={office.mapUrl}
         target="_blank"
@@ -17,7 +17,7 @@ export default function OfficeCard({ office, locale, dict }: { office: Office; l
         className="group relative flex aspect-[16/9] items-center justify-center overflow-hidden border-b border-ink/15 bg-grey/70"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(72,9,2,.07) 1px, transparent 1px), linear-gradient(rgba(72,9,2,.07) 1px, transparent 1px), linear-gradient(115deg, transparent 46%, rgba(184,150,46,.4) 46%, rgba(184,150,46,.4) 48%, transparent 48%)",
+            "linear-gradient(90deg, rgba(39,39,38,.08) 1px, transparent 1px), linear-gradient(rgba(39,39,38,.08) 1px, transparent 1px), linear-gradient(115deg, transparent 46%, rgba(184,150,46,.4) 46%, rgba(184,150,46,.4) 48%, transparent 48%)",
           backgroundSize: "34px 34px, 34px 34px, 100% 100%",
         }}
       >
@@ -28,7 +28,7 @@ export default function OfficeCard({ office, locale, dict }: { office: Office; l
         </span>
       </a>
       <div className="p-6 sm:p-8">
-        <h3 className="display-4">{office.name[locale]}</h3>
+        <h3 className="display-4 text-burgundy">{office.name[locale]}</h3>
         <ul className="mt-5 space-y-3 text-[0.9375rem] text-ink/75">
           <li className="flex gap-3"><Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-olive" /><span>{office.address[locale]}</span></li>
           <li className="flex gap-3">

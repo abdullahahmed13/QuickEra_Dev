@@ -56,6 +56,32 @@ export const config = {
       mapUrl: "https://maps.app.goo.gl/R3aRJ8CXCprBLunAA",
     },
   ],
+  // No official social URLs were found in Data--1, the PDFs or the project files.
+  // Replace these placeholders when the client supplies the profile links.
+  contactLinks: [
+    {
+      id: "maps",
+      label: { en: "Google Maps", ar: "خرائط جوجل" },
+      short: { en: "Map", ar: "الموقع" },
+      href: "https://maps.app.goo.gl/5xetNX9Xzd1Yzq8RA",
+      icon: "pin",
+      external: true,
+    },
+    {
+      id: "email",
+      label: { en: "Email", ar: "البريد الإلكتروني" },
+      short: { en: "Email", ar: "البريد" },
+      href: "mailto:info@quickeradevelopments.com",
+      icon: "mail",
+    },
+    {
+      id: "hotline",
+      label: { en: "Hotline 17988", ar: "الخط الساخن 17988" },
+      short: { en: "17988", ar: "17988" },
+      href: "tel:17988",
+      icon: "phone",
+    },
+  ],
   social: [
     { id: "instagram", label: "Instagram", href: "#" },
     { id: "x", label: "X", href: "#" },

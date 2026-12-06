@@ -13,10 +13,10 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const { dict } = await resolvePage(params);
   const page = dict.legal.privacy;
   return (
-    <section className="bg-beige py-28 sm:py-32">
+    <section className="bg-grey py-28 sm:py-32">
       <div className="wrap max-w-3xl">
         <p className="eyebrow text-ink/75">{dict.common.footer.legal}</p>
-        <h1 className="display-1 mt-4">{page.title}</h1>
+        <h1 className="display-1 mt-4 text-burgundy">{page.title}</h1>
         <p className="mt-3 text-[0.8rem] text-ink/75">{page.updated}</p>
         <div className="mt-10 space-y-5">
           {page.body.map((p, i) => <p key={i} className="body-copy text-ink/75">{p}</p>)}

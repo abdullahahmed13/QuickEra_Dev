@@ -14,7 +14,7 @@ export default function FloorPlanTabs({ project, locale, dict }: { project: Proj
   const plan = project.floorPlans[active];
   return (
     <div>
-      <div role="tablist" aria-label={dict.common.projectSections.floorPlans} className="no-bar flex gap-2 overflow-x-auto border-b border-ink/15">
+      <div role="tablist" aria-label={dict.common.projectSections.floorPlans} className="no-bar flex min-w-0 gap-2 overflow-x-auto border-b border-ink/15">
         {project.floorPlans.map((p, idx) => (
           <button
             key={p.key}

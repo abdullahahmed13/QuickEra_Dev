@@ -8,7 +8,7 @@ export default function LogoMarquee({ label, pauseLabel, playLabel }: { label: s
   const [paused, setPaused] = useState(false);
 
   return (
-    <section className="overflow-hidden border-y border-beige/15 bg-ink py-8 text-beige">
+    <section className="section-dark overflow-hidden border-y border-beige/15 bg-ink py-8 text-beige">
       <div className="wrap flex items-center gap-4">
         <span aria-hidden className="h-px w-10 bg-gold" />
         <p className="eyebrow text-beige/55">{label}</p>

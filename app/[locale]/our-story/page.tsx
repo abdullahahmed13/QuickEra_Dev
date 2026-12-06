@@ -23,14 +23,14 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
     <>
       <PageHero eyebrow={dict.story.hero.eyebrow} title={dict.story.hero.title} lead={dict.story.hero.lead} imageLabel={dict.story.hero.imageLabel} image="/images/brand/roots.jpg" />
 
-      <section className="bg-beige py-20 sm:py-24 lg:py-28">
+      <section className="bg-grey py-20 sm:py-24 lg:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <Reveal>
             <SiteImage src="/images/about/chairman.jpg" alt={`${dict.story.chairman.name} — ${dict.story.chairman.role}`} className="aspect-[4/5]" sizes="(min-width: 1024px) 40vw, 100vw" position="top" />
           </Reveal>
           <Reveal delay={100} className="flex flex-col justify-center">
             <p className="eyebrow flex items-center gap-3 text-ink/75"><span aria-hidden className="h-px w-8 bg-olive" />{dict.story.chairman.eyebrow}</p>
-            <h2 className="display-2 mt-5 max-w-xl">{dict.story.chairman.title}</h2>
+            <h2 className="display-2 mt-5 max-w-xl text-burgundy">{dict.story.chairman.title}</h2>
             <div className="mt-7 max-w-2xl space-y-4">
               {dict.story.chairman.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="body-copy text-ink/75">{paragraph}</p>
@@ -47,7 +47,7 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section className="bg-grey/60 py-20 sm:py-24 lg:py-28">
+      <section className="bg-grey py-20 sm:py-24 lg:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
           <SectionHeading eyebrow={dict.story.who.eyebrow} title={dict.story.who.title} />
           <div className="space-y-5">
@@ -86,43 +86,29 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section className="bg-beige py-20 sm:py-24 lg:py-28">
-        <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <Reveal>
-            <SectionHeading eyebrow={dict.story.philosophy.eyebrow} title={dict.story.philosophy.title} body={dict.story.philosophy.body} />
-          </Reveal>
-          <div className="grid gap-px border border-ink/15 bg-ink/15">
-            <Reveal className="bg-beige p-7">
-              <p className="eyebrow text-ink/75">{dict.story.vision.eyebrow}</p>
-              <h3 className="display-3 mt-3">{dict.story.vision.title}</h3>
-              <p className="mt-4 text-ink/75">{dict.story.vision.body}</p>
-            </Reveal>
-            <Reveal className="bg-beige p-7" delay={80}>
-              <p className="eyebrow text-ink/75">{dict.story.mission.eyebrow}</p>
-              <h3 className="display-3 mt-3">{dict.story.mission.title}</h3>
-              <p className="mt-4 text-ink/75">{dict.story.mission.body}</p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-grey/60 py-20 sm:py-24 lg:py-28">
+      <section className="bg-grey py-20 sm:py-24 lg:py-28">
         <div className="wrap">
-          <SectionHeading eyebrow={dict.story.values.eyebrow} title={dict.story.values.title} body={dict.story.values.body} />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {dict.story.valuesItems.map((v, idx) => (
-              <Reveal key={v.title} delay={idx * 50}>
-                <article className="h-full border border-ink/15 bg-beige p-6">
-                  <span className="text-[0.7rem] font-medium tabular-nums text-ink/75">0{idx + 1}</span>
-                  <h3 className="display-4 mt-4">{v.title}</h3>
-                  <p className="mt-3 text-[0.85rem] leading-relaxed text-ink/70">{v.body}</p>
+          <SectionHeading eyebrow={dict.story.journey.eyebrow} title={dict.story.journey.title} body={dict.story.journey.body} />
+          <div className="mt-12 grid gap-px border border-white/40 bg-ink/10 md:grid-cols-3">
+            {dict.story.journey.items.map((item, idx) => (
+              <Reveal key={item.year} delay={idx * 60}>
+                <article className="h-full bg-beige/90 p-6 sm:p-7">
+                  <p className="font-display text-[1.8rem] text-burgundy">{item.year}</p>
+                  <h3 className="display-4 mt-4 text-burgundy">{item.title}</h3>
+                  <p className="mt-3 text-[0.86rem] leading-relaxed text-ink/75">{item.body}</p>
                 </article>
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <CTAButton href={`${base}/foundation`} variant="outline">{dict.nav.foundation}</CTAButton>
-            <CTAButton href={`${base}/register`}>{dict.common.registerInterest}</CTAButton>
+        </div>
+      </section>
+
+      <section className="section-dark bg-ink py-20 text-beige sm:py-24 lg:py-28">
+        <div className="wrap flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <SectionHeading title={dict.foundation.ctaTitle} body={dict.foundation.ctaBody} tone="dark" />
+          <div className="flex flex-wrap gap-3">
+            <CTAButton href={`${base}/experience`}>{dict.nav.experience}</CTAButton>
+            <CTAButton href={`${base}/foundation`} variant="outline" className="!border-beige/40 !text-beige hover:!border-beige hover:!bg-beige hover:!text-ink">{dict.nav.foundation}</CTAButton>
           </div>
         </div>
       </section>

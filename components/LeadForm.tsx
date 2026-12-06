@@ -128,7 +128,7 @@ export default function LeadForm({
     return (
       <div className={`${tone} border border-current/20 p-6 sm:p-8`} role="status" aria-live="polite">
         <span className="flex h-12 w-12 items-center justify-center rounded-full border border-olive text-olive"><Icon name="check" className="h-6 w-6" /></span>
-        <h3 className="display-3 mt-5">{isBrochure ? t.brochureTitle : t.successTitle}</h3>
+        <h3 className="display-3 mt-5 text-burgundy">{isBrochure ? t.brochureTitle : t.successTitle}</h3>
         <p className={`body-copy mt-3 max-w-md ${muted}`}>{isBrochure ? t.brochureBody : t.successBody}</p>
         {isBrochure ? (
           <a href={config.brochureHref} download onClick={() => track("brochure_download", { project, locale })} className="mt-6 inline-flex min-h-11 items-center gap-2 bg-gold px-5 py-2.5 text-[0.8125rem] font-medium text-ink transition-colors hover:bg-ink hover:text-beige">
@@ -142,7 +142,7 @@ export default function LeadForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className={tone}>
-      {heading && <h3 className="display-3">{heading}</h3>}
+      {heading && <h3 className="display-3 text-burgundy">{heading}</h3>}
       {state === "error" && (
         <div role="alert" className="mt-4 border border-ink/30 bg-grey/40 p-4">
           <p className="text-[0.9rem] font-medium">{t.errorTitle}</p>
@@ -202,7 +202,7 @@ export default function LeadForm({
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className={`max-w-md text-[0.75rem] leading-relaxed ${muted}`}>{t.consent}</p>
-        <button type="submit" disabled={state === "sending"} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 bg-gold px-6 py-3 text-[0.8125rem] font-medium text-ink transition-colors hover:bg-ink hover:text-beige disabled:opacity-60">
+        <button type="submit" disabled={state === "sending"} className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 bg-gold px-6 py-3 text-[0.8125rem] font-medium text-ink transition-colors hover:bg-ink hover:text-beige disabled:opacity-60 sm:w-auto">
           {state === "sending" ? t.submitting : t.submit}
           <span aria-hidden className="rtl-flip-inline">→</span>
         </button>
