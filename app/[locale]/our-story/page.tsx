@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import SiteImage from "@/components/SiteImage";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
-import { groupCompanies } from "@/lib/group";
+import { groupCompanies, quickEraCompany } from "@/lib/group";
 import { localeParams, resolvePage } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 
@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function StoryPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, dict } = await resolvePage(params);
   const base = `/${locale}`;
+  const heritageCompanies = [...groupCompanies, quickEraCompany];
 
   return (
     <>
@@ -61,8 +62,8 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
       <section className="section-dark bg-ink py-20 text-beige sm:py-24 lg:py-28">
         <div className="wrap">
           <SectionHeading eyebrow={dict.story.roots.eyebrow} title={dict.story.roots.title} body={dict.story.roots.body} tone="dark" />
-          <div className="mt-12 grid gap-px border border-beige/15 bg-beige/15 md:grid-cols-3">
-            {groupCompanies.map((company, idx) => (
+          <div className="mt-12 grid gap-px border border-beige/15 bg-beige/15 md:grid-cols-2 lg:grid-cols-4">
+            {heritageCompanies.map((company, idx) => (
               <Reveal key={company.id} delay={idx * 60}>
                 <article className="h-full bg-ink p-7">
                   {company.logo ? (
@@ -70,7 +71,7 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
                       src={company.logo}
                       alt={company.name[locale]}
                       fit="contain"
-                      className={`mb-5 p-1.5 ${company.logo.includes("white") ? "h-14 w-24 !bg-transparent" : "h-14 w-14 bg-grey/90"}`}
+                      className={`mb-5 p-1.5 ${company.logo.includes("white") || company.logo.includes("logo-light") || company.logo.includes("kuwait-era") ? "h-16 w-24 !bg-transparent" : "h-14 w-14 bg-grey/90"}`}
                       sizes="96px"
                     />
                   ) : (
@@ -79,9 +80,27 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
                   <span className="text-[0.7rem] font-medium tabular-nums tracking-[0.08em] text-beige/70">0{idx + 1}</span>
                   <h3 className="display-4 mt-4">{company.name[locale]}</h3>
                   <p className="mt-2 text-[0.85rem] text-beige/60">{company.meta[locale]}</p>
+                  <p className="mt-3 text-[0.82rem] leading-relaxed text-beige/70">{company.tagline[locale]}</p>
                 </article>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-grey py-20 sm:py-24 lg:py-28">
+        <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          <SectionHeading eyebrow={dict.experience.peopleEyebrow} title={dict.experience.peopleTitle} body={dict.experience.peopleBody} />
+          <div>
+            <ul className="grid gap-px border border-ink/15 bg-ink/15 sm:grid-cols-3">
+              {dict.experience.peopleItems.map((item) => (
+                <li key={item.title} className="bg-beige/90 p-5">
+                  <h3 className="text-[0.95rem] font-medium text-burgundy">{item.title}</h3>
+                  <p className="mt-2 text-[0.82rem] leading-relaxed text-ink/70">{item.body}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-[0.72rem] text-ink/60">{dict.experience.peopleNote}</p>
           </div>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { ltrIsolate } from "@/lib/bidi";
+import GoogleMap from "./GoogleMap";
 import { config } from "@/lib/config";
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/locale";
@@ -10,23 +11,13 @@ type Office = (typeof config.offices)[number];
 export default function OfficeCard({ office, locale, dict }: { office: Office; locale: Locale; dict: Dictionary }) {
   return (
     <article className="overflow-hidden border border-ink/15 bg-beige/70">
-      <a
-        href={office.mapUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group relative flex aspect-[16/9] items-center justify-center overflow-hidden border-b border-ink/15 bg-grey/70"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(39,39,38,.08) 1px, transparent 1px), linear-gradient(rgba(39,39,38,.08) 1px, transparent 1px), linear-gradient(115deg, transparent 46%, rgba(184,150,46,.4) 46%, rgba(184,150,46,.4) 48%, transparent 48%)",
-          backgroundSize: "34px 34px, 34px 34px, 100% 100%",
-        }}
-      >
-        <span className="relative inline-flex items-center gap-2 border border-ink/20 bg-beige/95 px-4 py-2.5 text-[0.72rem] font-medium text-ink transition-colors group-hover:bg-ink group-hover:text-beige">
-          <Icon name="pin" className="h-4 w-4" />
+      <div>
+        <GoogleMap lat={office.lat} lng={office.lng} zoom={16} label={office.name[locale]} loadingLabel={dict.common.loadingMap} fallbackHref={office.mapUrl} className="aspect-[16/9] w-full border-0 border-b border-ink/15" />
+        <a href={office.mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 border-b border-ink/15 bg-grey px-4 py-2.5 text-[0.7rem] font-medium text-ink/75 transition-colors hover:bg-ink hover:text-beige">
           {dict.common.openMap}
           <span aria-hidden className="rtl-flip-inline">↗</span>
-        </span>
-      </a>
+        </a>
+      </div>
       <div className="p-6 sm:p-8">
         <h3 className="display-4 text-burgundy">{office.name[locale]}</h3>
         <ul className="mt-5 space-y-3 text-[0.9375rem] text-ink/75">

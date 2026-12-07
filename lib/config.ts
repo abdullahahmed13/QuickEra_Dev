@@ -43,6 +43,8 @@ export const config = {
       phone: "17988",
       email: "info@quickeradevelopments.com",
       mapUrl: "https://maps.app.goo.gl/5xetNX9Xzd1Yzq8RA",
+      lat: 30.026455,
+      lng: 31.479723,
     },
     {
       id: "october-gardens",
@@ -54,6 +56,8 @@ export const config = {
       phone: "17988",
       email: "info@quickeradevelopments.com",
       mapUrl: "https://maps.app.goo.gl/R3aRJ8CXCprBLunAA",
+      lat: 29.9130877,
+      lng: 31.0648496,
     },
   ],
   // No official social URLs were found in Data--1, the PDFs or the project files.

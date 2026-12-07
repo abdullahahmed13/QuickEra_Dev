@@ -6,6 +6,8 @@ import FloorPlanTabs from "@/components/FloorPlanTabs";
 import Gallery from "@/components/Gallery";
 import Icon from "@/components/Icon";
 import LeadForm from "@/components/LeadForm";
+import MapViewer from "@/components/MapViewer";
+import GoogleMap from "@/components/GoogleMap";
 import PageHero from "@/components/PageHero";
 import SiteImage from "@/components/SiteImage";
 import Reveal from "@/components/Reveal";
@@ -95,7 +97,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
       <section id="gallery" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={sections.gallery} title={project.name[locale]} />
-          <div className="mt-8"><Gallery items={project.renderLabels} images={project.renderImages} locale={locale} dict={dict} note="" /></div>
+          <div className="mt-8"><Gallery items={project.renderLabels} images={project.renderImages} thumbs={project.renderImages.map((src) => src.replace(".webp", "-thumb.webp"))} locale={locale} dict={dict} note="" /></div>
         </div>
       </section>
 
@@ -108,14 +110,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
 
       <section id="site-map" className="section-dark bg-ink py-16 text-beige sm:py-20 lg:py-24">
         <div className="wrap">
-          <SectionHeading eyebrow={dict.projects.siteMapEyebrow} title={dict.projects.siteMapTitle} body={dict.projects.siteMapBody} tone="dark" />
-          <div className="mt-8 lg:max-w-6xl">
-            <SiteImage
-              src={project.mapImage}
-              alt={`${project.name[locale]} — ${sections.siteMap}`}
-              className="aspect-[1414/1000] w-full border border-beige/15"
-              sizes="(min-width: 1024px) 90vw, 100vw"
-            />
+          <div className="mx-auto max-w-5xl">
+            <SectionHeading align="center" eyebrow={dict.projects.siteMapEyebrow} title={dict.projects.siteMapTitle} body={dict.projects.siteMapBody} tone="dark" />
+            <div className="mt-8">
+              <MapViewer src={project.mapImage} alt={`${project.name[locale]} — ${sections.siteMap}`} label={dict.common.viewMap} closeLabel={dict.common.closeGallery} />
+            </div>
           </div>
         </div>
       </section>
@@ -159,23 +158,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         <div className="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
             <SectionHeading eyebrow={sections.location} title={project.location[locale]} body={dict.projects.locationIntro} />
-            <a
-              href={project.mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative mt-8 flex aspect-[16/10] w-full items-center justify-center overflow-hidden border border-ink/15 bg-grey/70"
-              style={{
-                backgroundImage:
-                  "linear-gradient(90deg, rgba(39,39,38,.08) 1px, transparent 1px), linear-gradient(rgba(39,39,38,.08) 1px, transparent 1px), linear-gradient(115deg, transparent 46%, rgba(184,150,46,.4) 46%, rgba(184,150,46,.4) 48%, transparent 48%)",
-                backgroundSize: "34px 34px, 34px 34px, 100% 100%",
-              }}
-            >
-              <span className="inline-flex items-center gap-2 border border-ink/20 bg-beige/95 px-4 py-2.5 text-[0.72rem] font-medium text-ink transition-colors group-hover:bg-ink group-hover:text-beige">
+            <div className="mt-8">
+              <GoogleMap lat={project.lat} lng={project.lng} zoom={15} label={`${project.name[locale]} — ${sections.location}`} loadingLabel={dict.common.loadingMap} fallbackHref={project.mapUrl} className="aspect-[16/10] w-full" />
+              <a href={project.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-[0.75rem] font-medium text-ink/80 underline decoration-copper/70 underline-offset-4 hover:text-ink">
                 <Icon name="pin" className="h-4 w-4" />
                 {dict.common.openMap}
                 <span aria-hidden className="rtl-flip-inline">↗</span>
-              </span>
-            </a>
+              </a>
+            </div>
           </div>
           <div>
             <h3 className="display-4 text-burgundy">{dict.projects.advantagesTitle}</h3>

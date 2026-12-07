@@ -7,12 +7,16 @@ import type { L } from "@/lib/projects";
 import Icon from "./Icon";
 import SiteImage from "./SiteImage";
 
-export default function Gallery({ items, images, locale, dict, note }: { items: L[]; images: string[]; locale: Locale; dict: Dictionary; note?: string }) {
+export default function Gallery({ items, images, thumbs, locale, dict, note }: { items: L[]; images: string[]; thumbs?: string[]; locale: Locale; dict: Dictionary; note?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const count = items.length;
 
   useEffect(() => {
     if (open === null) return;
+    [open + 1, open - 1].forEach((idx) => {
+      const img = new window.Image();
+      img.src = images[(idx + count) % count];
+    });
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
@@ -35,7 +39,7 @@ export default function Gallery({ items, images, locale, dict, note }: { items: 
             className="group block text-start"
           >
             <SiteImage
-              src={images[idx] ?? images[0]}
+              src={thumbs?.[idx] ?? images[idx] ?? images[0]}
               alt={item[locale]}
               className="aspect-[4/3] transition-opacity group-hover:opacity-90"
               sizes="(min-width: 768px) 33vw, 50vw"

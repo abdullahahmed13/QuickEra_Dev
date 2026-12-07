@@ -24,6 +24,7 @@ export const groupCompanies: GroupCompany[] = [
       "Established in Kuwait in 1996, Kuwait Era operates across construction, industrial services, engineering, equipment supply and logistics for oil and gas, petrochemicals, infrastructure and electromechanical works. Its documented clients include KOC, KNPC, PIC, EQUATE, joint operations, government ministries and consulting offices.",
     ),
     monogram: "KE",
+    logo: "/images/group/kuwait-era.png",
     url: "https://kuwaitera.com",
     image: "/images/textures/stone.jpg",
   },

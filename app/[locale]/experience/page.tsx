@@ -62,7 +62,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ loc
                           src={company.logo}
                           alt={company.name[locale]}
                           fit="contain"
-                          className={`p-1.5 ${company.logo.includes("white") || company.logo.includes("logo-light") ? "h-16 w-28 !bg-transparent" : "h-12 w-20 bg-grey/95"}`}
+                          className={`p-1.5 ${company.logo.includes("white") || company.logo.includes("logo-light") || company.logo.includes("kuwait-era") ? "h-16 w-28 !bg-transparent" : "h-12 w-20 bg-grey/95"}`}
                           sizes="96px"
                         />
                       ) : (

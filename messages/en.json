@@ -124,7 +124,9 @@
       "privacy": "Privacy Policy",
       "terms": "Terms of Use"
     },
-    "openMap": "Open in Google Maps"
+    "openMap": "Open in Google Maps",
+    "viewMap": "View full map",
+    "loadingMap": "Loading map…"
   },
   "home": {
     "hero": {
@@ -198,9 +200,9 @@
       ]
     },
     "roots": {
-      "eyebrow": "Our roots",
-      "title": "The group behind us.",
-      "body": "Kuwait Era Group brings together specialist businesses operating across construction, industrial services, general contracting, building works and finishing, and engineering, project and contractual consultancy.",
+      "eyebrow": "Our foundation & group heritage",
+      "title": "A multidisciplinary group.",
+      "body": "Kuwait Era Group brings together specialist businesses across construction, industrial services, general contracting, building works and finishing, and engineering and contractual consultancy.",
       "items": [
         {
           "name": "Kuwait Era",

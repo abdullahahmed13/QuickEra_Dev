@@ -26,6 +26,8 @@ export type Project = {
   hero: string;
   mapUrl: string;
   mapImage: string;
+  lat: number;
+  lng: number;
   facts: {
     plotArea: L;
     floors: L;
@@ -67,6 +69,8 @@ export const projects: Project[] = [
     hero: "/images/experience/construction.jpg",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Golden%20Era%20New%20Cairo",
     mapImage: "/images/maps/golden-era.jpg",
+    lat: 29.9811578,
+    lng: 31.4259924,
     facts: {
       plotArea: L("XX,XXX م²", "XX,XXX m²"),
       floors: L("XX طابقًا", "XX floors"),
@@ -175,6 +179,8 @@ export const projects: Project[] = [
     hero: "/images/group/mariam-tower.jpg",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Twin%20Era%20Plaza%20October%20Gardens",
     mapImage: "/images/maps/twin-era.jpg",
+    lat: 29.9206994,
+    lng: 31.0560486,
     facts: {
       plotArea: L("XX,XXX م²", "XX,XXX m²"),
       floors: L("XX طوابق", "XX floors"),

@@ -41,7 +41,7 @@ Both `/ar` and `/en` are generated for every route:
 
 ## Page architecture
 
-- **Our Story** — chairman's message, who we are, group origins and the 1996 → 2026 journey.
+- **Our Story** — chairman's message, who we are, foundation and group heritage with all four company logos, Our People, and the 1996 → 2026 journey.
 - **Experience Quick Era** — group heritage, the four companies, specialist disciplines, Our People, group projects and clients.
 - **Quick Era Foundation** — development philosophy, approved vision and mission, the five values, and corporate commitments.
 
@@ -75,6 +75,7 @@ Contrast rules applied: beige on dark grey, burgundy on light grey, dark grey on
 - **Project / experience photography:** `public/images/experience/`, `public/images/group/`.
 - **Texture backgrounds:** `public/images/textures/`.
 - **Group client logos:** `public/images/clients/`.
+- **Group company logos:** Kuwait Era, Hopes International and Center Claimer are used in the heritage section; the Kuwait Era mark is extracted from the company profile.
 - **Quick Era logo:** transparent light and ink wordmarks extracted from the client company profile (`public/images/brand/quick-era-logo-*.png`).
 
 ## Content sources
@@ -84,9 +85,9 @@ Company narrative, vision, mission, values, group-company profiles, office addre
 ## Placeholders / TODOs for client content
 
 - **Project data:** names and locations follow the latest client documents — Golden Era (New Cairo) and Twin Era Plaza (October Gardens, Giza). The company-profile PDF still uses “Golden Era Plaza” and “Era Plaza”; confirm which naming should be final. Plot areas, floor counts, unit counts and prices remain indicative.
-- **Images:** real photography is in place with blur placeholders and a long-lived image cache. Project render galleries are populated from the client folders (`renders_golden era` / `renders_twin era plaza`); the project film is still pending.
+- **Images:** real photography is in place with blur placeholders and a long-lived image cache. Project render galleries are populated from the client folders (`renders_golden era` / `renders_twin era plaza`) with lightweight thumbnails and high-quality full images only loaded in the lightbox; the project film is still pending.
 - **Floor plans:** placeholders + link to `public/downloads/floor-plan-placeholder.pdf`; add real plans/interactive viewer later.
-- **Project maps:** high-resolution location plans are in `public/images/maps/` and shown in a dedicated Location Plan section; Google Maps links remain below.
+- **Project maps:** high-resolution location plans are in `public/images/maps/`, displayed centred in a dedicated Location Plan section with a click-to-open full-screen view. Interactive Google Maps use the JavaScript API key in `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` (`.env.local`); restrict the key to the production domain before launch.
 - **Unit specs and prices:** all “Price on request” placeholders; sizes/statuses indicative.
 - **Contact data:** hotline `17988` and both office addresses/map links are taken from the client contact sheet; WhatsApp number and working hours remain placeholders in `lib/config.ts`.
 - **Social links:** Instagram, X, LinkedIn, Snapchat and TikTok are still `#`. A full crawl of `Data--1`, both PDFs, the Word relationships, the `.pages` files and the project source found no official social URLs — only the website, email, hotline and map links. The footer and Media Room now surface the available **Google Maps, email and hotline** contact links instead. Provide the official profiles and they can be dropped into `lib/config.ts`.

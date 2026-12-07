@@ -21,7 +21,7 @@ export default function SiteImage({
   const positions = { center: "object-center", top: "object-top", bottom: "object-bottom" };
   const fits = { cover: "object-cover", contain: "object-contain" };
   const positioned = /\b(absolute|fixed)\b/.test(className);
-  const blur = imageBlur[src];
+  const blur = imageBlur[src] ?? imageBlur[src.replace("-thumb.webp", ".webp")];
   return (
     <div className={`${positioned ? "" : "relative"} overflow-hidden bg-ink/10 ${className}`}>
       <Image
