@@ -11,6 +11,7 @@ declare global {
 }
 
 let mapsPromise: Promise<void> | null = null;
+const authFailureHandlers = new Set<() => void>();
 
 function loadMaps() {
   if (typeof window === "undefined") return Promise.reject(new Error("Browser only"));
@@ -57,18 +58,14 @@ export default function GoogleMap({
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // The supplied key is restricted to localhost. Use the keyless Google Maps
-    // embed on Vercel/preview hosts so the maps still render there.
-    if (typeof window !== "undefined" && !/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
-      setFailed(true);
-      return;
-    }
     const node = container.current;
     if (!node) return;
     let map: any;
     let cancelled = false;
     let fallbackTimer: number | undefined;
-    window.gm_authFailure = () => setFailed(true);
+    const onAuthFailure = () => setFailed(true);
+    authFailureHandlers.add(onAuthFailure);
+    window.gm_authFailure = () => authFailureHandlers.forEach((handler) => handler());
 
     const init = async () => {
       try {
@@ -106,7 +103,7 @@ export default function GoogleMap({
             strokeWeight: 2,
           },
         });
-        fallbackTimer = window.setTimeout(() => setFailed(true), 7000);
+        fallbackTimer = window.setTimeout(() => setFailed(true), 3000);
         google.maps.event.addListenerOnce(map, "idle", () => {
           if (fallbackTimer) window.clearTimeout(fallbackTimer);
           setLoading(false);
@@ -129,6 +126,7 @@ export default function GoogleMap({
 
     return () => {
       cancelled = true;
+      authFailureHandlers.delete(onAuthFailure);
       if (fallbackTimer) window.clearTimeout(fallbackTimer);
       observer.disconnect();
     };
