@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import CTAButton from "@/components/CTAButton";
-import PageHero from "@/components/PageHero";
 import SiteImage from "@/components/SiteImage";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -22,29 +21,42 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <PageHero eyebrow={dict.story.hero.eyebrow} title={dict.story.hero.title} lead={dict.story.hero.lead} imageLabel={dict.story.hero.imageLabel} image="/images/brand/roots.jpg" />
-
-      <section className="bg-grey py-20 sm:py-24 lg:py-28">
-        <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <Reveal>
-            <SiteImage src="/images/about/chairman.jpg" alt={`${dict.story.chairman.name} — ${dict.story.chairman.role}`} className="aspect-[4/5]" sizes="(min-width: 1024px) 40vw, 100vw" position="top" />
-          </Reveal>
-          <Reveal delay={100} className="flex flex-col justify-center">
-            <p className="eyebrow flex items-center gap-3 text-ink/75"><span aria-hidden className="h-px w-8 bg-olive" />{dict.story.chairman.eyebrow}</p>
-            <h2 className="display-2 mt-5 max-w-xl text-burgundy">{dict.story.chairman.title}</h2>
-            <div className="mt-7 max-w-2xl space-y-4">
-              {dict.story.chairman.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="body-copy text-ink/75">{paragraph}</p>
-              ))}
-            </div>
-            <div className="mt-8 flex items-center gap-4 border-t border-ink/15 pt-5">
-              <span aria-hidden className="h-px w-10 bg-olive" />
-              <div>
-                <p className="font-signature text-[1.85rem] leading-tight text-ink">{dict.story.chairman.name}</p>
-                <p className="mt-1 text-[0.82rem] text-ink/70">{dict.story.chairman.role}</p>
+      <section className="relative overflow-hidden bg-grey pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
+        <div className="wrap">
+          <div className="grid items-start gap-10 lg:grid-cols-[0.6fr_0.9fr_1.18fr] lg:gap-10 xl:gap-14">
+            <Reveal className="order-1">
+              <div className="relative">
+                <SiteImage
+                  src="/images/about/chairman.jpg"
+                  alt={`${dict.story.chairman.name} — ${dict.story.chairman.role}`}
+                  className="aspect-[4/5]"
+                  sizes="(min-width: 1024px) 22vw, 100vw"
+                  position="top"
+                />
+                <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink/10" />
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+
+            <Reveal delay={70} className="order-2">
+              <h1 className="chairman-title text-gold">{dict.story.chairman.eyebrow}</h1>
+            </Reveal>
+
+            <Reveal delay={140} className="order-3">
+              <p className="chairman-lead text-gold">{dict.story.chairman.paragraphs[0]}</p>
+              <div className="mt-6 space-y-4">
+                {dict.story.chairman.paragraphs.slice(1).map((paragraph) => (
+                  <p key={paragraph} className="body-copy text-ink/75">{paragraph}</p>
+                ))}
+              </div>
+              <div className="mt-8 flex items-center gap-4 border-t border-ink/15 pt-5">
+                <span aria-hidden className="h-px w-10 bg-gold" />
+                <div>
+                  <p className="font-signature text-[1.85rem] leading-tight text-ink">{dict.story.chairman.name}</p>
+                  <p className="mt-1 text-[0.82rem] text-ink/70">{dict.story.chairman.role}</p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
