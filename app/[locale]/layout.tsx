@@ -43,7 +43,7 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const fonts = locale === "ar"
-    ? ["/fonts/abdojoody-700.woff2", "/fonts/neosansarabic-400.woff2"]
+    ? ["/fonts/abdojoody-700.woff2", "/fonts/baghdad-400.woff2"]
     : ["/fonts/butler-300.woff2", "/fonts/dxrigraf-400.woff2"];
 
   return (

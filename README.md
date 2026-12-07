@@ -70,7 +70,7 @@ Contrast rules applied: beige on dark grey, burgundy on light grey, dark grey on
 
 ## Assets supplied by the client
 
-- **Fonts:** Butler, DX Rigraf, Neo Sans Arabic (Regular) and Abdo Joody (Bold) converted from `Quick Era FONTS.zip` to WOFF2 in `public/fonts/`.
+- **Fonts:** Butler, DX Rigraf, Neo Sans Arabic (Regular) and Abdo Joody (Bold) converted from `Quick Era FONTS.zip`, plus Baghdad for Arabic body copy (the face used in the company profile).
 - **Brand campaign images:** `public/images/brand/` (Gate, Shadow, Roots).
 - **Project / experience photography:** `public/images/experience/`, `public/images/group/`.
 - **Texture backgrounds:** `public/images/textures/`.

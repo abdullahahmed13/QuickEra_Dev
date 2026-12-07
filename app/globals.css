@@ -9,6 +9,7 @@
 @font-face { font-family: "DX Rigraf"; src: url("/fonts/dxrigraf-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "DX Rigraf"; src: url("/fonts/dxrigraf-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "DX Rigraf"; src: url("/fonts/dxrigraf-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Baghdad"; src: url("/fonts/baghdad-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Neo Sans Arabic"; src: url("/fonts/neosansarabic-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Abdo Joody"; src: url("/fonts/abdojoody-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
@@ -33,8 +34,10 @@
 }
 [dir="rtl"] {
   --font-display: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
-  --font-body: "Neo Sans Arabic", Tahoma, sans-serif;
+  --font-body: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
 }
+[dir="rtl"] .font-baghdad { font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif; }
+[dir="rtl"] .font-signature { font-family: "Baghdad", "Neo Sans Arabic", Tahoma, serif; }
 
 * { box-sizing: border-box; font-synthesis: none; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
@@ -80,9 +83,9 @@ body {
   text-transform: uppercase;
 }
 .lead { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.65; }
-[dir="rtl"] .lead { line-height: 1.9; }
+[dir="rtl"] .lead { line-height: 1.8; }
 .body-copy { font-size: 1rem; line-height: 1.65; }
-[dir="rtl"] .body-copy { line-height: 1.85; }
+[dir="rtl"] .body-copy { line-height: 1.75; }
 
 /* ---------- directional icons ---------- */
 [dir="rtl"] .rtl-flip { transform: scaleX(-1); }

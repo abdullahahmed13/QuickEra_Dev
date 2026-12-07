@@ -40,7 +40,7 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
             <div className="mt-8 flex items-center gap-4 border-t border-ink/15 pt-5">
               <span aria-hidden className="h-px w-10 bg-olive" />
               <div>
-                <p className="font-medium text-ink">{dict.story.chairman.name}</p>
+                <p className="font-signature text-[1.85rem] leading-tight text-ink">{dict.story.chairman.name}</p>
                 <p className="mt-1 text-[0.82rem] text-ink/70">{dict.story.chairman.role}</p>
               </div>
             </div>
