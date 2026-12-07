@@ -38,6 +38,7 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
       <section className="relative bg-grey pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
         <div className="wrap">
           <div className="founder-spread">
+            <div aria-hidden className="founder-rule" />
             <div className="founder-media">
               <img
                 src="/images/about/founder.jpg"
@@ -59,7 +60,7 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
 
             <Reveal delay={140} className="founder-copy">
               <p className="chairman-lead text-gold">{withLatinNames(dict.story.chairman.paragraphs[0])}</p>
-              <div className="chairman-body mt-6 space-y-4">
+              <div className="chairman-body mt-6 space-y-3">
                 {dict.story.chairman.paragraphs.slice(1).map((paragraph) => (
                   <p key={paragraph} className="body-copy text-ink">{withLatinNames(paragraph)}</p>
                 ))}
