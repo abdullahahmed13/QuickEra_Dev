@@ -39,7 +39,7 @@
   --font-body: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
 }
 [dir="rtl"] .font-baghdad { font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif; }
-.font-cochin { font-family: "Cochin", Georgia, serif; font-size: 1.06em; letter-spacing: 0.01em; }
+.font-cochin { font-family: "Cochin", Georgia, serif; font-size: 1.06em; letter-spacing: 0.01em; unicode-bidi: isolate; direction: ltr; white-space: nowrap; }
 [dir="rtl"] .font-signature { font-family: "Baghdad", "Neo Sans Arabic", Tahoma, serif; }
 
 * { box-sizing: border-box; font-synthesis: none; }
@@ -95,7 +95,16 @@ body {
   font-weight: 500;
   line-height: 1.7;
 }
-[dir="rtl"] .chairman-lead { line-height: 1.85; }
+[dir="rtl"] .chairman-lead {
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  line-height: 1.8;
+}
+[dir="rtl"] .chairman-body p {
+  line-height: 1.95;
+  text-align: justify;
+  text-align-last: right;
+}
 
 .eyebrow {
   display: inline-block;

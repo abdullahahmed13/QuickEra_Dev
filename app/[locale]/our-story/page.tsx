@@ -9,11 +9,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const generateStaticParams = localeParams;
 
-const LATIN_NAMES = /(KUWAIT ERA GROUP|QUICK ERA DEVELOPMENTS)/g;
+const LATIN_NAMES = /\b(KUWAIT ERA GROUP|QUICK ERA DEVELOPMENTS|HOPES INTERNATIONAL|CENTER CLAIMER|GOLDEN ERA PLAZA|ERA PLAZA|KUWAIT ERA)\b/g;
+const LATIN_SET = new Set(["KUWAIT ERA GROUP", "QUICK ERA DEVELOPMENTS", "HOPES INTERNATIONAL", "CENTER CLAIMER", "GOLDEN ERA PLAZA", "ERA PLAZA", "KUWAIT ERA"]);
 
 function withLatinNames(text: string) {
   return text.split(LATIN_NAMES).map((part, index) =>
-    part === "KUWAIT ERA GROUP" || part === "QUICK ERA DEVELOPMENTS" ? (
+    LATIN_SET.has(part) ? (
       <span key={index} className="font-cochin">{part}</span>
     ) : (
       part
@@ -33,11 +34,11 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <section className="relative overflow-hidden bg-grey pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
+      <section className="relative bg-grey pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
         <div className="wrap">
-          <div className="grid items-start gap-10 lg:grid-cols-[0.6fr_0.9fr_1.18fr] lg:gap-10 xl:gap-14">
+          <div className="grid gap-10 lg:grid-cols-[0.6fr_0.9fr_1.18fr] lg:gap-10 xl:gap-14">
             <Reveal className="order-1">
-              <div className="relative">
+              <div className="relative lg:sticky lg:top-28">
                 <SiteImage
                   src="/images/about/chairman.jpg"
                   alt={`${dict.story.chairman.name} — ${dict.story.chairman.role}`}
@@ -50,21 +51,23 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
             </Reveal>
 
             <Reveal delay={70} className="order-2">
-              <h1 className="chairman-title text-gold">{dict.story.chairman.eyebrow}</h1>
+              <div className="lg:sticky lg:top-28">
+                <h1 className="chairman-title text-gold">{dict.story.chairman.eyebrow}</h1>
+              </div>
             </Reveal>
 
             <Reveal delay={140} className="order-3">
               <p className="chairman-lead text-gold">{withLatinNames(dict.story.chairman.paragraphs[0])}</p>
-              <div className="mt-6 space-y-4">
+              <div className="chairman-body mt-6 space-y-4">
                 {dict.story.chairman.paragraphs.slice(1).map((paragraph) => (
-                  <p key={paragraph} className="body-copy text-ink/75">{withLatinNames(paragraph)}</p>
+                  <p key={paragraph} className="body-copy text-ink">{withLatinNames(paragraph)}</p>
                 ))}
               </div>
               <div className="mt-8 flex items-center gap-4 border-t border-ink/15 pt-5">
                 <span aria-hidden className="h-px w-10 bg-gold" />
                 <div>
                   <p className="font-signature text-[1.85rem] leading-tight text-ink">{dict.story.chairman.name}</p>
-                  <p className="mt-1 text-[0.82rem] text-ink/70">{dict.story.chairman.role}</p>
+                  <p className="mt-1 text-[0.82rem] text-ink">{withLatinNames(dict.story.chairman.role)}</p>
                 </div>
               </div>
             </Reveal>
