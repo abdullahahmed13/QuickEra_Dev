@@ -8,8 +8,8 @@ Arabic is the default locale; English is secondary. Full RTL support.
 ```bash
 cd "Demo Website/quick-era"
 npm install
-npm run dev        # http://localhost:3001
-npm run build
+npm run dev        # edit with hot reload on http://localhost:3001
+npm run build && npx next start -p 3001   # fast production preview
 ```
 
 The existing Meridian demo at `../` stays on port 3000. This app runs on **3001**.
@@ -50,7 +50,7 @@ Both `/ar` and `/en` are generated for every route:
 - Scroll reveals, a slow hero image zoom, staggered hero text, page fade-in, a count-up for the 30-year group stat, hover lift on cards and a client-logo marquee. All motion is disabled under `prefers-reduced-motion`.
 - The Media Room contains eight bilingual articles across news, press, events and gallery, plus a lightbox visual archive.
 - Logos: group-company marks (Kuwait Era monogram, Hopes International, Center Claimer), 16 client marks and proper social icons in the footer and media kit.
-- Glass & depth: frosted sticky header/sub-navigation, translucent rounded form panels, softly rounded cards, and layered shadows. No hard glass boxes.
+- Flat grid system: no card shadows; 1px section rules, consistent light-grey surfaces and beige grid cards. Frosted effects are kept minimal.
 
 ## Brand palette
 
@@ -84,8 +84,9 @@ Company narrative, vision, mission, values, group-company profiles, office addre
 ## Placeholders / TODOs for client content
 
 - **Project data:** names and locations follow the latest client documents — Golden Era (New Cairo) and Twin Era Plaza (October Gardens, Giza). The company-profile PDF still uses “Golden Era Plaza” and “Era Plaza”; confirm which naming should be final. Plot areas, floor counts, unit counts and prices remain indicative.
-- **Images:** real photography is in place, but final project renders and the project video still need to be supplied at the correct aspect ratios.
+- **Images:** real photography is in place with blur placeholders and a long-lived image cache. Project render galleries are populated from the client folders (`renders_golden era` / `renders_twin era plaza`); the project film is still pending.
 - **Floor plans:** placeholders + link to `public/downloads/floor-plan-placeholder.pdf`; add real plans/interactive viewer later.
+- **Project maps:** high-resolution location plans are in `public/images/maps/` and shown in a dedicated Location Plan section; Google Maps links remain below.
 - **Unit specs and prices:** all “Price on request” placeholders; sizes/statuses indicative.
 - **Contact data:** hotline `17988` and both office addresses/map links are taken from the client contact sheet; WhatsApp number and working hours remain placeholders in `lib/config.ts`.
 - **Social links:** Instagram, X, LinkedIn, Snapchat and TikTok are still `#`. A full crawl of `Data--1`, both PDFs, the Word relationships, the `.pages` files and the project source found no official social URLs — only the website, email, hotline and map links. The footer and Media Room now surface the available **Google Maps, email and hotline** contact links instead. Provide the official profiles and they can be dropped into `lib/config.ts`.

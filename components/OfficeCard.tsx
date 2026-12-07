@@ -9,7 +9,7 @@ type Office = (typeof config.offices)[number];
 
 export default function OfficeCard({ office, locale, dict }: { office: Office; locale: Locale; dict: Dictionary }) {
   return (
-    <article className="overflow-hidden border border-ink/15 bg-beige/70 backdrop-blur-md">
+    <article className="overflow-hidden border border-ink/15 bg-beige/70">
       <a
         href={office.mapUrl}
         target="_blank"

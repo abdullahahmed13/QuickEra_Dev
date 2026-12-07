@@ -42,6 +42,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
     ["overview", sections.overview],
     ["gallery", sections.gallery],
     ["floor-plans", sections.floorPlans],
+    ["site-map", sections.siteMap],
     ["commercial", sections.commercial],
     ["medical", sections.medical],
     ["video", sections.video],
@@ -61,7 +62,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         <p className="text-[0.8rem] uppercase tracking-[0.08em] text-beige/65">{unitTypes[locale]}</p>
       </PageHero>
 
-      <nav aria-label={sections.overview} className="sticky top-[76px] z-40 hidden border-b border-ink/10 bg-grey/95 backdrop-blur-xl supports-[backdrop-filter]:bg-grey/80 sm:block">
+      <nav aria-label={sections.overview} className="sticky top-[76px] z-40 hidden border-b border-ink/10 bg-grey/95 supports-[backdrop-filter]:bg-grey/80 sm:block">
         <div className="wrap flex items-center justify-between gap-4">
           <ul className="no-bar flex min-w-0 flex-1 gap-5 overflow-x-auto py-3 text-[0.78rem] font-medium">
             {nav.map(([id, label]) => (
@@ -94,7 +95,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
       <section id="gallery" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={sections.gallery} title={project.name[locale]} />
-          <div className="mt-8"><Gallery items={project.gallery} images={project.galleryImages} locale={locale} dict={dict} /></div>
+          <div className="mt-8"><Gallery items={project.renderLabels} images={project.renderImages} locale={locale} dict={dict} note="" /></div>
         </div>
       </section>
 
@@ -102,6 +103,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         <div className="wrap">
           <SectionHeading eyebrow={sections.floorPlans} title={sections.floorPlans} />
           <div className="mt-8"><FloorPlanTabs project={project} locale={locale} dict={dict} /></div>
+        </div>
+      </section>
+
+      <section id="site-map" className="section-dark bg-ink py-16 text-beige sm:py-20 lg:py-24">
+        <div className="wrap">
+          <SectionHeading eyebrow={dict.projects.siteMapEyebrow} title={dict.projects.siteMapTitle} body={dict.projects.siteMapBody} tone="dark" />
+          <div className="mt-8 lg:max-w-6xl">
+            <SiteImage
+              src={project.mapImage}
+              alt={`${project.name[locale]} — ${sections.siteMap}`}
+              className="aspect-[1414/1000] w-full border border-beige/15"
+              sizes="(min-width: 1024px) 90vw, 100vw"
+            />
+          </div>
         </div>
       </section>
 
@@ -187,14 +202,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
             </div>
           </div>
           <Reveal>
-            <div className="border border-ink/15 bg-white/30 p-5 backdrop-blur-md sm:p-8">
+            <div className="border border-ink/15 bg-white/30 p-5 sm:p-8">
               <LeadForm type="enquiry" project={project.slug} locale={locale} dict={dict} />
             </div>
           </Reveal>
         </div>
       </section>
 
-      <div className="section-dark fixed inset-x-0 bottom-0 z-40 border-t border-beige/15 bg-ink/95 p-3 backdrop-blur sm:hidden">
+      <div className="section-dark fixed inset-x-0 bottom-0 z-40 border-t border-beige/15 bg-ink/95 p-3 sm:hidden">
         <div className="flex gap-2">
           <TrackedLink href={config.phoneHref} event="call_click" project={project.slug} locale={locale} className="flex min-h-11 flex-1 items-center justify-center border border-beige/25 px-3 text-[0.72rem] font-medium text-beige">{dict.common.call}</TrackedLink>
           <a href="#enquire" className="flex min-h-11 flex-[1.6] items-center justify-center bg-gold px-3 text-[0.72rem] font-medium text-ink">{dict.projects.subnavEnquire}</a>

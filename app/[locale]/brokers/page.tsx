@@ -57,7 +57,7 @@ export default async function BrokersPage({ params }: { params: Promise<{ locale
       <section id="form" className="scroll-mt-28 bg-grey py-20 sm:py-24 lg:py-28">
         <div className="wrap grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <SectionHeading eyebrow={dict.brokers.eyebrow} title={dict.brokers.formTitle} body={dict.brokers.formBody} />
-          <div className="border border-ink/15 bg-white/30 p-5 backdrop-blur-md sm:p-8">
+          <div className="border border-ink/15 bg-white/30 p-5 sm:p-8">
             <LeadForm type="broker" locale={locale} dict={dict} />
           </div>
         </div>

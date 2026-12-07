@@ -45,19 +45,19 @@ export default function Gallery({ items, images, locale, dict, note }: { items: 
       </div>
 
       {open !== null && (
-        <div className="section-dark fixed inset-0 z-[90] flex items-center justify-center bg-ink/95 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={dict.common.viewGallery} onClick={() => setOpen(null)}>
-          <button type="button" onClick={() => setOpen(null)} aria-label={dict.common.closeGallery} className="absolute end-4 top-4 z-10 flex h-11 w-11 items-center justify-center border border-beige/30 bg-beige/5 text-beige backdrop-blur-md">✕</button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + count) % count); }} aria-label={dict.common.previous} className="absolute start-3 z-10 flex h-12 w-12 items-center justify-center border border-beige/30 bg-beige/5 text-beige backdrop-blur-md sm:start-6">
+        <div className="section-dark fixed inset-0 z-[90] flex items-center justify-center bg-ink/95 p-4" role="dialog" aria-modal="true" aria-label={dict.common.viewGallery} onClick={() => setOpen(null)}>
+          <button type="button" onClick={() => setOpen(null)} aria-label={dict.common.closeGallery} className="absolute end-4 top-4 z-10 flex h-11 w-11 items-center justify-center border border-beige/30 bg-beige/10 text-beige">✕</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + count) % count); }} aria-label={dict.common.previous} className="absolute start-3 z-10 flex h-12 w-12 items-center justify-center border border-beige/30 bg-beige/10 text-beige sm:start-6">
             <span aria-hidden className="rtl-flip-inline">←</span>
           </button>
           <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
             <SiteImage src={images[open] ?? images[0]} alt={items[open][locale]} className="aspect-[16/10] w-full" sizes="(min-width: 1024px) 80vw, 100vw" />
             <div className="mt-3 flex items-center justify-between gap-4 text-[0.8rem] text-beige/65">
               <span>{items[open][locale]}</span>
-              <span className="tabular-nums">{open + 1} / {count}</span>
+              <span dir="ltr" className="tabular-nums">{open + 1} / {count}</span>
             </div>
           </div>
-          <button type="button" onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % count); }} aria-label={dict.common.next} className="absolute end-3 z-10 flex h-12 w-12 items-center justify-center border border-beige/30 bg-beige/5 text-beige backdrop-blur-md sm:end-6">
+          <button type="button" onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % count); }} aria-label={dict.common.next} className="absolute end-3 z-10 flex h-12 w-12 items-center justify-center border border-beige/30 bg-beige/10 text-beige sm:end-6">
             <span aria-hidden className="rtl-flip-inline">→</span>
           </button>
         </div>

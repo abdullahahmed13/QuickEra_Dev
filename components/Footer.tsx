@@ -30,6 +30,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
                 alt={`${config.brand.short.en} ${config.brand.descriptor}`}
                 width={1406}
                 height={385}
+                sizes="200px"
                 className="h-11 w-auto"
               />
             </Link>

@@ -34,7 +34,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
               <p className="mt-1">{config.email}</p>
             </div>
           </div>
-          <div className="border border-ink/15 bg-white/30 p-5 backdrop-blur-md sm:p-8">
+          <div className="border border-ink/15 bg-white/30 p-5 sm:p-8">
             <LeadForm type="register" locale={locale} dict={dict} />
           </div>
         </div>

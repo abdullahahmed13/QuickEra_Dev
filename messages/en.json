@@ -108,7 +108,8 @@
       "video": "Video",
       "amenities": "Facilities & Amenities",
       "location": "Location",
-      "enquire": "Enquire"
+      "enquire": "Enquire",
+      "siteMap": "Location plan"
     },
     "footer": {
       "about": "Quick Era Developments creates purposeful mixed-use destinations in Egypt — commercial, administrative and medical places informed by the experience of Kuwait Era Group.",
@@ -475,7 +476,10 @@
     "enquiryBody": "Tell us what you are looking for and our team will respond with availability, pricing and next steps.",
     "subnavEnquire": "Enquire",
     "unitsNote": "Unit sizes and prices are indicative placeholders and subject to change. Payment terms to be confirmed.",
-    "floorPlanNote": "Interactive floor plans are planned for a later phase."
+    "floorPlanNote": "Interactive floor plans are planned for a later phase.",
+    "siteMapEyebrow": "Location plan",
+    "siteMapTitle": "The project in context.",
+    "siteMapBody": "A detailed location plan showing the project, its main roads and nearby landmarks."
   },
   "eservices": {
     "eyebrow": "E-Services",

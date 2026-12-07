@@ -71,7 +71,7 @@ export default async function ContactPage({
               <CTAButton href={`/${locale}/brokers`} variant="outline">{dict.nav.brokers}</CTAButton>
             </div>
           </div>
-          <div className="border border-ink/15 bg-white/30 p-5 backdrop-blur-md sm:p-8">
+          <div className="border border-ink/15 bg-white/30 p-5 sm:p-8">
             <LeadForm type={type} locale={locale} dict={dict} />
           </div>
         </div>

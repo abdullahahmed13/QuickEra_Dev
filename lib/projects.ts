@@ -25,6 +25,7 @@ export type Project = {
   heroLabel: L;
   hero: string;
   mapUrl: string;
+  mapImage: string;
   facts: {
     plotArea: L;
     floors: L;
@@ -33,6 +34,8 @@ export type Project = {
   };
   gallery: L[];
   galleryImages: string[];
+  renderImages: string[];
+  renderLabels: L[];
   floorPlans: { key: string; label: L; imageLabel: L }[];
   commercialUnits: Unit[];
   medicalUnits: Unit[];
@@ -63,6 +66,7 @@ export const projects: Project[] = [
     heroLabel: L("جولدن إيرا — القاهرة الجديدة", "Golden Era — New Cairo"),
     hero: "/images/experience/construction.jpg",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Golden%20Era%20New%20Cairo",
+    mapImage: "/images/maps/golden-era.jpg",
     facts: {
       plotArea: L("XX,XXX م²", "XX,XXX m²"),
       floors: L("XX طابقًا", "XX floors"),
@@ -84,6 +88,40 @@ export const projects: Project[] = [
       "/images/textures/wall.jpg",
       "/images/brand/shadow.jpg",
       "/images/experience/planning.jpg",
+    ],
+    renderImages: [
+      "/images/renders/golden-era/01.webp",
+      "/images/renders/golden-era/02.webp",
+      "/images/renders/golden-era/03.webp",
+      "/images/renders/golden-era/04.webp",
+      "/images/renders/golden-era/05.webp",
+      "/images/renders/golden-era/06.webp",
+      "/images/renders/golden-era/07.webp",
+      "/images/renders/golden-era/08.webp",
+      "/images/renders/golden-era/09.webp",
+      "/images/renders/golden-era/10.webp",
+      "/images/renders/golden-era/11.webp",
+      "/images/renders/golden-era/12.webp",
+      "/images/renders/golden-era/13.webp",
+      "/images/renders/golden-era/14.webp",
+      "/images/renders/golden-era/15.webp",
+    ],
+    renderLabels: [
+      L("الواجهة — نهارًا", "Exterior — daylight"),
+      L("المدخل الرئيسي", "Main approach"),
+      L("المدخل — مساءً", "Entrance — evening"),
+      L("واجهة الزاوية", "Corner facade"),
+      L("الواجهة التجارية", "Retail frontage"),
+      L("الممر الداخلي", "Interior arcade"),
+      L("الصحن المركزي", "Central atrium"),
+      L("الساحة الداخلية", "Courtyard"),
+      L("الساحة الداخلية", "Interior plaza"),
+      L("تفصيل الواجهة", "Facade detail"),
+      L("منظر جوي", "Aerial view"),
+      L("السياق الجوي", "Aerial context"),
+      L("المدخل مساءً", "Evening approach"),
+      L("منظر داخلي", "Interior view"),
+      L("المدخل الرئيسي", "Main entrance"),
     ],
     floorPlans: [
       { key: "ground", label: L("الطابق الأرضي", "Ground floor"), imageLabel: L("مخطط الطابق الأرضي", "Ground floor plan") },
@@ -136,6 +174,7 @@ export const projects: Project[] = [
     heroLabel: L("توين إيرا بلازا — حدائق أكتوبر", "Twin Era Plaza — October Gardens"),
     hero: "/images/group/mariam-tower.jpg",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Twin%20Era%20Plaza%20October%20Gardens",
+    mapImage: "/images/maps/twin-era.jpg",
     facts: {
       plotArea: L("XX,XXX م²", "XX,XXX m²"),
       floors: L("XX طوابق", "XX floors"),
@@ -157,6 +196,38 @@ export const projects: Project[] = [
       "/images/textures/palm.jpg",
       "/images/experience/planning.jpg",
       "/images/brand/roots.jpg",
+    ],
+    renderImages: [
+      "/images/renders/twin-era/01.webp",
+      "/images/renders/twin-era/02.webp",
+      "/images/renders/twin-era/03.webp",
+      "/images/renders/twin-era/04.webp",
+      "/images/renders/twin-era/05.webp",
+      "/images/renders/twin-era/06.webp",
+      "/images/renders/twin-era/07.webp",
+      "/images/renders/twin-era/08.webp",
+      "/images/renders/twin-era/09.webp",
+      "/images/renders/twin-era/10.webp",
+      "/images/renders/twin-era/11.webp",
+      "/images/renders/twin-era/12.webp",
+      "/images/renders/twin-era/13.webp",
+      "/images/renders/twin-era/14.webp",
+    ],
+    renderLabels: [
+      L("منظر جوي", "Aerial view"),
+      L("الواجهة الرئيسية", "Main facade"),
+      L("واجهة الزاوية", "Corner view"),
+      L("تراس تجاري", "Retail terrace"),
+      L("الواجهة عند الغروب", "Sunset facade"),
+      L("الساحة الداخلية", "Courtyard"),
+      L("الساحة — المستوى العلوي", "Courtyard — upper level"),
+      L("الواجهة التجارية", "Retail frontage"),
+      L("زاوية المدخل", "Entrance corner"),
+      L("منظر من الشارع", "Street view"),
+      L("الواجهة الرئيسية", "Main elevation"),
+      L("الزاوية مساءً", "Evening corner"),
+      L("الواجهة عند الغروب", "Sunset elevation"),
+      L("الواجهة مساءً", "Evening facade"),
     ],
     floorPlans: [
       { key: "ground", label: L("الطابق الأرضي", "Ground floor"), imageLabel: L("مخطط الطابق الأرضي", "Ground floor plan") },

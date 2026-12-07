@@ -41,7 +41,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-ink/10 bg-grey/95 backdrop-blur-xl supports-[backdrop-filter]:bg-grey/80">
+      <header className="sticky top-0 z-50 border-b border-ink/10 bg-grey/95 supports-[backdrop-filter]:bg-grey/80">
         <div className="wrap flex h-[76px] items-center justify-between gap-6">
           <Link href={base} className="flex items-center" aria-label={`${config.brand.short.en} — ${dict.nav.home}`}>
             <Image
@@ -50,6 +50,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
               width={1406}
               height={385}
               priority
+              sizes="180px"
               className="h-9 w-auto sm:h-10"
             />
           </Link>
@@ -66,7 +67,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
                   {dict.nav.projects}
                   <span aria-hidden className="text-[0.6rem] transition-transform group-open:rotate-180">▾</span>
                 </summary>
-                <div className="absolute start-0 top-full z-50 mt-2 w-64 border border-ink/15 bg-grey/90 p-2 backdrop-blur-xl">
+                <div className="absolute start-0 top-full z-50 mt-2 w-64 border border-ink/15 bg-grey p-2">
                   <Link href={`${base}/projects`} className="block px-3 py-2.5 text-[0.8125rem] hover:bg-ink hover:text-beige">{dict.nav.projects}</Link>
                   {projects.map((p) => (
                     <Link key={p.slug} href={`${base}/projects/${p.slug}`} className="block px-3 py-2.5 text-[0.8125rem] hover:bg-ink hover:text-beige">
@@ -89,9 +90,9 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
         </div>
       </header>
 
-      <div id="mobile-menu" inert={!open} className={`section-dark fixed inset-0 z-[80] bg-ink/95 text-beige backdrop-blur-2xl transition-opacity duration-300 min-[1400px]:hidden ${open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={!open}>
+      <div id="mobile-menu" inert={!open} className={`section-dark fixed inset-0 z-[80] bg-ink text-beige transition-opacity duration-300 min-[1400px]:hidden ${open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={!open}>
         <div className="wrap flex h-[76px] items-center justify-between">
-          <Image src="/images/brand/quick-era-logo-light.png" alt={`${config.brand.short.en} ${config.brand.descriptor}`} width={1406} height={385} className="h-9 w-auto" />
+          <Image src="/images/brand/quick-era-logo-light.png" alt={`${config.brand.short.en} ${config.brand.descriptor}`} width={1406} height={385} sizes="160px" className="h-9 w-auto" />
           <button type="button" onClick={() => setOpen(false)} className="px-2 py-3 text-[0.75rem] uppercase tracking-[0.08em]">{dict.common.close} ✕</button>
         </div>
         <nav aria-label={dict.common.menu} className="wrap mt-6 flex h-[calc(100svh-110px)] flex-col overflow-y-auto pb-16">
