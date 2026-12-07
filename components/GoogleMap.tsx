@@ -57,6 +57,12 @@ export default function GoogleMap({
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // The supplied key is restricted to localhost. Use the keyless Google Maps
+    // embed on Vercel/preview hosts so the maps still render there.
+    if (typeof window !== "undefined" && !/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+      setFailed(true);
+      return;
+    }
     const node = container.current;
     if (!node) return;
     let map: any;
