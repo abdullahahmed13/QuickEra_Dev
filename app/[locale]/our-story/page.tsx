@@ -9,6 +9,18 @@ import { pageMetadata } from "@/lib/seo";
 
 export const generateStaticParams = localeParams;
 
+const LATIN_NAMES = /(KUWAIT ERA GROUP|QUICK ERA DEVELOPMENTS)/g;
+
+function withLatinNames(text: string) {
+  return text.split(LATIN_NAMES).map((part, index) =>
+    part === "KUWAIT ERA GROUP" || part === "QUICK ERA DEVELOPMENTS" ? (
+      <span key={index} className="font-cochin">{part}</span>
+    ) : (
+      part
+    ),
+  );
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale, dict } = await resolvePage(params);
   return pageMetadata({ locale, path: "/our-story", title: dict.story.hero.title, description: dict.story.who.paragraphs[0] });
@@ -42,10 +54,10 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
             </Reveal>
 
             <Reveal delay={140} className="order-3">
-              <p className="chairman-lead text-gold">{dict.story.chairman.paragraphs[0]}</p>
+              <p className="chairman-lead text-gold">{withLatinNames(dict.story.chairman.paragraphs[0])}</p>
               <div className="mt-6 space-y-4">
                 {dict.story.chairman.paragraphs.slice(1).map((paragraph) => (
-                  <p key={paragraph} className="body-copy text-ink/75">{paragraph}</p>
+                  <p key={paragraph} className="body-copy text-ink/75">{withLatinNames(paragraph)}</p>
                 ))}
               </div>
               <div className="mt-8 flex items-center gap-4 border-t border-ink/15 pt-5">

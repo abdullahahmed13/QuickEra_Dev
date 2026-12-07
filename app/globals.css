@@ -12,6 +12,8 @@
 @font-face { font-family: "Baghdad"; src: url("/fonts/baghdad-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Neo Sans Arabic"; src: url("/fonts/neosansarabic-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Abdo Joody"; src: url("/fonts/abdojoody-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cochin"; src: url("/fonts/cochin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cochin"; src: url("/fonts/cochin-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 @theme {
   --color-ink: #272726;        /* dark grey */
@@ -37,6 +39,7 @@
   --font-body: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
 }
 [dir="rtl"] .font-baghdad { font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif; }
+.font-cochin { font-family: "Cochin", Georgia, serif; font-size: 1.06em; letter-spacing: 0.01em; }
 [dir="rtl"] .font-signature { font-family: "Baghdad", "Neo Sans Arabic", Tahoma, serif; }
 
 * { box-sizing: border-box; font-synthesis: none; }
