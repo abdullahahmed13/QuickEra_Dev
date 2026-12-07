@@ -39,6 +39,10 @@ Both `/ar` and `/en` are generated for every route:
 - `lib/analytics.ts` — named event wrapper (`enquire_submit`, `register_submit`, `brochure_download`, `whatsapp_click`, `call_click`).
 - `components/` — Header, Footer, LanguageSwitcher, WhatsAppButton, CTAButton, SectionHeading, ProjectCard, ProjectSlider, Gallery, FloorPlanTabs, UnitTable, AmenityGrid, LeadForm, PageHero, OfficeCard, MediaGrid, SiteImage.
 
+## Google Maps
+
+Interactive maps use `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, with a client-side fallback key for preview builds. If the key is rejected by HTTP-referrer restrictions, the component automatically falls back to a keyless Google Maps embed so maps still render on Vercel. Add `https://quick-era-dev.vercel.app/*` and the production domain to the key restrictions to use the full interactive JavaScript map.
+
 ## Page architecture
 
 - **Our Story** — chairman's message, who we are, foundation and group heritage with all four company logos, Our People, and the 1996 → 2026 journey.

@@ -6,6 +6,7 @@ declare global {
   interface Window {
     google?: any;
     __initQuickEraMaps?: () => void;
+    gm_authFailure?: () => void;
   }
 }
 
@@ -17,7 +18,7 @@ function loadMaps() {
   if (mapsPromise) return mapsPromise;
 
   mapsPromise = new Promise<void>((resolve, reject) => {
-    const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+    const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "AIzaSyC_poY9u57toWlNmTpIQmEjM7dw2zUJjh4";
     if (!key) {
       reject(new Error("Missing Google Maps API key"));
       return;
@@ -60,6 +61,8 @@ export default function GoogleMap({
     if (!node) return;
     let map: any;
     let cancelled = false;
+    let fallbackTimer: number | undefined;
+    window.gm_authFailure = () => setFailed(true);
 
     const init = async () => {
       try {
@@ -97,7 +100,11 @@ export default function GoogleMap({
             strokeWeight: 2,
           },
         });
-        google.maps.event.addListenerOnce(map, "idle", () => setLoading(false));
+        fallbackTimer = window.setTimeout(() => setFailed(true), 7000);
+        google.maps.event.addListenerOnce(map, "idle", () => {
+          if (fallbackTimer) window.clearTimeout(fallbackTimer);
+          setLoading(false);
+        });
       } catch {
         if (!cancelled) setFailed(true);
       }
@@ -116,15 +123,28 @@ export default function GoogleMap({
 
     return () => {
       cancelled = true;
+      if (fallbackTimer) window.clearTimeout(fallbackTimer);
       observer.disconnect();
     };
   }, [lat, lng, zoom, label]);
 
   if (failed) {
     return (
-      <a href={fallbackHref} target="_blank" rel="noopener noreferrer" className={`flex items-center justify-center border border-ink/15 bg-grey p-6 text-center text-[0.8rem] text-ink/70 ${className}`}>
-        {label}
-      </a>
+      <div className={`relative overflow-hidden border border-ink/15 bg-grey ${className}`}>
+        <iframe
+          title={label}
+          src={`https://www.google.com/maps?q=${lat},${lng}&z=${zoom}&output=embed`}
+          className="h-full w-full border-0"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+        {fallbackHref && (
+          <a href={fallbackHref} target="_blank" rel="noopener noreferrer" className="absolute bottom-2 end-2 border border-ink/20 bg-beige/95 px-2.5 py-1.5 text-[0.62rem] font-medium text-ink">
+            {label}
+          </a>
+        )}
+      </div>
     );
   }
 
