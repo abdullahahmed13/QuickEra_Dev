@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/[locale]/layout,_N_T_/[locale]/brokers/layout,_N_T_/[locale]/brokers/page,_N_T_/ar/brokers"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/$d$locale",
+    "/$d$locale/brokers/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 32,
+        "slots": {
+          "children": {
+            "hints": 64,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/edcb6713a2fce5b18a73c3e653ce0a6c2b8432b37071f3477819412925bab902/$/ar/brokers",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/[locale]/brokers/page"
+    },
+    "isFallback": false
+  }
+}

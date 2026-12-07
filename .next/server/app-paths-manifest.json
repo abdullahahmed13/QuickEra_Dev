@@ -1,0 +1,21 @@
+{
+  "/[locale]/brokers/page": "app/[locale]/brokers/page.js",
+  "/[locale]/contact/page": "app/[locale]/contact/page.js",
+  "/[locale]/e-services/page": "app/[locale]/e-services/page.js",
+  "/[locale]/experience/page": "app/[locale]/experience/page.js",
+  "/[locale]/foundation/page": "app/[locale]/foundation/page.js",
+  "/[locale]/media/[slug]/page": "app/[locale]/media/[slug]/page.js",
+  "/[locale]/media/page": "app/[locale]/media/page.js",
+  "/[locale]/our-story/page": "app/[locale]/our-story/page.js",
+  "/[locale]/page": "app/[locale]/page.js",
+  "/[locale]/privacy/page": "app/[locale]/privacy/page.js",
+  "/[locale]/projects/[slug]/page": "app/[locale]/projects/[slug]/page.js",
+  "/[locale]/projects/page": "app/[locale]/projects/page.js",
+  "/[locale]/register/page": "app/[locale]/register/page.js",
+  "/[locale]/terms/page": "app/[locale]/terms/page.js",
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/lead/route": "app/api/lead/route.js",
+  "/robots.txt/route": "app/robots.txt/route.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js"
+}

@@ -1,0 +1,21 @@
+{
+  "/[locale]/brokers/page": "/[locale]/brokers",
+  "/[locale]/contact/page": "/[locale]/contact",
+  "/[locale]/e-services/page": "/[locale]/e-services",
+  "/[locale]/experience/page": "/[locale]/experience",
+  "/[locale]/foundation/page": "/[locale]/foundation",
+  "/[locale]/media/[slug]/page": "/[locale]/media/[slug]",
+  "/[locale]/media/page": "/[locale]/media",
+  "/[locale]/our-story/page": "/[locale]/our-story",
+  "/[locale]/page": "/[locale]",
+  "/[locale]/privacy/page": "/[locale]/privacy",
+  "/[locale]/projects/[slug]/page": "/[locale]/projects/[slug]",
+  "/[locale]/projects/page": "/[locale]/projects",
+  "/[locale]/register/page": "/[locale]/register",
+  "/[locale]/terms/page": "/[locale]/terms",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/lead/route": "/api/lead",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml"
+}

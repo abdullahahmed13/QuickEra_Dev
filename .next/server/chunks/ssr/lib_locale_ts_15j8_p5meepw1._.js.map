@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../../lib/locale.ts"],"sourcesContent":["export const locales = [\"ar\", \"en\"] as const;\nexport type Locale = (typeof locales)[number];\n\nexport function isLocale(value: string): value is Locale {\n  return (locales as readonly string[]).includes(value);\n}\n\nexport function dir(locale: Locale) {\n  return locale === \"ar\" ? \"rtl\" : \"ltr\";\n}\n\nexport function otherLocale(locale: Locale): Locale {\n  return locale === \"ar\" ? \"en\" : \"ar\";\n}\n\nexport function href(locale: Locale, path = \"\") {\n  return `/${locale}${path}`;\n}\n"],"names":["locales","isLocale","value","includes","dir","locale","otherLocale","href","path"],"mappings":"WAAuB,CAAC,KAAM,KAAK,OAO5B,SAASI,AAAIC,CAAc,EAChC,MAAkB,OAAXA,EAAkB,MAAQ,KACnC"}},
+    {"offset": {"line": 0, "column": 109}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}
