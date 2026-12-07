@@ -78,17 +78,106 @@ body {
   line-height: 1.3;
 }
 /* ---------- chairman statement (company profile treatment) ---------- */
-.chairman-title {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(2.5rem, 4.2vw, 3.75rem);
-  line-height: 1.04;
+.founder-spread {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 2576 / 919;
 }
-[dir="rtl"] .chairman-title {
+.founder-media { display: contents; }
+.founder-photo {
+  position: absolute;
+  left: 69.9cqw;
+  top: 5cqw;
+  width: 28cqw;
+  height: 28.5cqw;
+  z-index: 1;
+  object-fit: cover;
+  object-position: 55% 25%;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+}
+.founder-title {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  color: #b6952f;
+  text-align: left;
+  text-shadow: none;
+  mix-blend-mode: normal;
+}
+.founder-title-ar {
+  left: 51.1cqw;
+  top: 14.72cqw;
+  width: 23.2cqw;
   font-family: "Neo Sans Arabic", Tahoma, sans-serif;
   font-weight: 400;
-  font-size: clamp(3rem, 5vw, 5rem);
-  line-height: 1.12;
+  font-size: 4.157cqw;
+  line-height: 1.2;
+}
+.founder-title-en {
+  left: 51.1cqw;
+  top: 9.5cqw;
+  width: 30cqw;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 3.1cqw;
+  line-height: 1.05;
+}
+.founder-title-line {
+  display: block;
+  width: fit-content;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.founder-copy {
+  width: 44.2%;
+  margin-right: auto;
+  padding-top: 5cqw;
+}
+@media (max-width: 1099px) {
+  .founder-spread {
+    --t: clamp(30px, 9.4vw, 44px);
+    container-type: normal;
+    aspect-ratio: auto;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+  .founder-media {
+    display: block;
+    position: relative;
+    margin-top: 24px;
+  }
+  .founder-photo {
+    position: static;
+    display: block;
+    /* line 3 measures 5.30em in NeoSansArabic; 4.30 keeps a 1em overlap */
+    width: calc(100% - 4.3 * var(--t));
+    height: auto;
+    aspect-ratio: 629 / 642;
+    margin-left: auto;
+    z-index: auto;
+    object-fit: cover;
+    object-position: 55% 25%;
+  }
+  .founder-title {
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    font-size: var(--t);
+    line-height: 1.2;
+  }
+  .founder-title-en {
+    font-size: var(--t);
+    line-height: 1.2;
+  }
+  .founder-copy {
+    width: 100%;
+    padding-top: 0;
+    margin-top: 40px;
+  }
 }
 .chairman-lead {
   font-size: clamp(1.0625rem, 1.5vw, 1.3rem);

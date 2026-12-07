@@ -11,6 +11,7 @@ export const generateStaticParams = localeParams;
 
 const LATIN_NAMES = /\b(KUWAIT ERA GROUP|QUICK ERA DEVELOPMENTS|HOPES INTERNATIONAL|CENTER CLAIMER|GOLDEN ERA PLAZA|ERA PLAZA|KUWAIT ERA)\b/g;
 const LATIN_SET = new Set(["KUWAIT ERA GROUP", "QUICK ERA DEVELOPMENTS", "HOPES INTERNATIONAL", "CENTER CLAIMER", "GOLDEN ERA PLAZA", "ERA PLAZA", "KUWAIT ERA"]);
+const AR_TITLE_LINES = ["كلمة", "المؤسس", "ورئيس مجلس", "الإدارة"];
 
 function withLatinNames(text: string) {
   return text.split(LATIN_NAMES).map((part, index) =>
@@ -36,27 +37,27 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
     <>
       <section className="relative bg-grey pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
         <div className="wrap">
-          <div className="grid gap-10 lg:grid-cols-[0.6fr_0.9fr_1.18fr] lg:gap-10 xl:gap-14">
-            <Reveal className="order-1">
-              <div className="relative lg:sticky lg:top-28">
-                <SiteImage
-                  src="/images/about/chairman.jpg"
-                  alt={`${dict.story.chairman.name} — ${dict.story.chairman.role}`}
-                  className="aspect-[4/5]"
-                  sizes="(min-width: 1024px) 22vw, 100vw"
-                  position="top"
-                />
-                <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink/10" />
-              </div>
-            </Reveal>
+          <div className="founder-spread">
+            <div className="founder-media">
+              <img
+                src="/images/about/founder.jpg"
+                alt={`${dict.story.chairman.name} — ${dict.story.chairman.role}`}
+                width={629}
+                height={642}
+                className="founder-photo"
+                loading="eager"
+                fetchPriority="high"
+              />
+              <h1 className={`founder-title ${locale === "ar" ? "founder-title-ar" : "founder-title-en"}`}>
+                {locale === "ar"
+                  ? AR_TITLE_LINES.map((line) => (
+                      <span key={line} className="founder-title-line">{line}</span>
+                    ))
+                  : dict.story.chairman.eyebrow}
+              </h1>
+            </div>
 
-            <Reveal delay={70} className="order-2">
-              <div className="lg:sticky lg:top-28">
-                <h1 className="chairman-title text-gold">{dict.story.chairman.eyebrow}</h1>
-              </div>
-            </Reveal>
-
-            <Reveal delay={140} className="order-3">
+            <Reveal delay={140} className="founder-copy">
               <p className="chairman-lead text-gold">{withLatinNames(dict.story.chairman.paragraphs[0])}</p>
               <div className="chairman-body mt-6 space-y-4">
                 {dict.story.chairman.paragraphs.slice(1).map((paragraph) => (
