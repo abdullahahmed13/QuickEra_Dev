@@ -126,7 +126,8 @@
     },
     "openMap": "Open in Google Maps",
     "viewMap": "View full map",
-    "loadingMap": "Loading map…"
+    "loadingMap": "Loading map…",
+    "showMore": "Show more"
   },
   "home": {
     "hero": {
