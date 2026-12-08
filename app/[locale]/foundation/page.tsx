@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CTAButton from "@/components/CTAButton";
+import FoundationSpreads from "@/components/FoundationSpreads";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -21,6 +22,10 @@ export default async function FoundationPage({ params }: { params: Promise<{ loc
 
   return (
     <>
+      {locale === "ar" && <FoundationSpreads />}
+
+      {locale !== "ar" && (
+        <>
       <PageHero eyebrow={dict.foundation.eyebrow} title={dict.foundation.title} lead={dict.foundation.lead} imageLabel={dict.foundation.imageLabel} image="/images/experience/future.jpg" />
 
       <section className="bg-grey py-20 sm:py-24 lg:py-28">
@@ -91,6 +96,8 @@ export default async function FoundationPage({ params }: { params: Promise<{ loc
           </div>
         </div>
       </section>
+        </>
+      )}
     </>
   );
 }

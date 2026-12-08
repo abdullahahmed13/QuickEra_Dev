@@ -1,0 +1,319 @@
+.photoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.philosophyPhoto {
+  position: absolute;
+  left: 66.94cqw;
+  top: 4.8cqw;
+  width: 30.99cqw;
+  height: 28.42cqw;
+  margin: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.philosophyTitle {
+  position: absolute;
+  top: 12.2cqw;
+  right: 25.56cqw;
+  z-index: 2;
+  margin: 0;
+  color: #b6952f;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 4.16cqw;
+  line-height: 1.2;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.philosophySubhead {
+  position: absolute;
+  top: 12.5575cqw;
+  right: 55.82cqw;
+  z-index: 2;
+  margin: 0;
+  color: #44120c;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.philosophyBody {
+  position: absolute;
+  top: 14.8cqw;
+  right: 56.6cqw;
+  width: 29.2cqw;
+  z-index: 2;
+  color: #000;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.79cqw;
+  line-height: 1.17;
+  text-align: right;
+  direction: rtl;
+}
+
+.philosophyBody p { margin: 0; }
+.philosophyBody p + p { margin-top: 0.93cqw; }
+
+.visionTitle,
+.missionTitle {
+  position: absolute;
+  top: 3cqw;
+  z-index: 2;
+  margin: 0;
+  color: #b6952f;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 4.16cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.visionTitle { right: 2.53cqw; }
+.missionTitle { right: 52.12cqw; }
+
+.visionSubhead,
+.missionSubhead {
+  position: absolute;
+  top: 5.35cqw;
+  z-index: 2;
+  margin: 0;
+  color: #eaddb8;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.visionSubhead { right: 15.06cqw; width: 35cqw; }
+.missionSubhead { right: 64.65cqw; width: 30.5cqw; }
+
+.visionBody,
+.missionBody {
+  position: absolute;
+  top: 10.5cqw;
+  z-index: 2;
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.79cqw;
+  line-height: 1.17;
+  text-align: right;
+  direction: rtl;
+}
+
+.visionBody { right: 2.53cqw; width: 37.6cqw; }
+.missionBody { right: 52.12cqw; width: 36.4cqw; }
+
+.visionBody p,
+.missionBody p { margin: 0; }
+.visionBody p + p,
+.missionBody p + p { margin-top: 0.93cqw; }
+
+.textureStrip {
+  position: absolute;
+  left: 2.14cqw;
+  top: 21.15cqw;
+  width: 95.72cqw;
+  height: 12.13cqw;
+  margin: 0;
+  overflow: hidden;
+}
+
+.valuesTitle {
+  position: absolute;
+  top: 2.9cqw;
+  right: 53.85cqw;
+  z-index: 2;
+  margin: 0;
+  color: #44120c;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 4.16cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.valuesSubhead {
+  position: absolute;
+  top: 10.34cqw;
+  right: 53.85cqw;
+  z-index: 2;
+  margin: 0;
+  color: #44120c;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.valuesBody {
+  position: absolute;
+  top: 12.5cqw;
+  right: 53.85cqw;
+  width: 40.7cqw;
+  z-index: 2;
+  color: #000;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.79cqw;
+  line-height: 1.17;
+  text-align: right;
+  direction: rtl;
+}
+
+.valuesBody p { margin: 0; }
+.valuesBody p + p { margin-top: 0.93cqw; }
+
+.valuesList {
+  position: absolute;
+  top: 18.2cqw;
+  right: 53.85cqw;
+  width: 41.3cqw;
+  z-index: 2;
+}
+
+.valueRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2cqw;
+  margin-bottom: 1.1cqw;
+}
+
+.valueTitle {
+  flex: 0 0 7.4cqw;
+  margin: 0;
+  color: #44120c;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.valueRule {
+  flex: 0 0 5.45cqw;
+  display: block;
+  height: 1px;
+  margin-top: 0.58cqw;
+  background: #b6952f;
+}
+
+.valueBody {
+  flex: 1;
+  margin: 0;
+  color: #000;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.79cqw;
+  line-height: 1.17;
+  text-align: right;
+}
+
+.valuesPhoto {
+  position: absolute;
+  left: 52.14cqw;
+  top: 4.74cqw;
+  width: 45.72cqw;
+  height: 28.54cqw;
+  margin: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 1099px) {
+  .philosophyPhoto,
+  .textureStrip,
+  .valuesPhoto {
+    position: static;
+    width: 100%;
+    height: auto;
+    margin-top: 24px;
+  }
+
+  .philosophyPhoto { order: 4; }
+  .textureStrip { order: 8; }
+  .valuesPhoto { order: 6; }
+
+  .philosophyPhoto { aspect-ratio: 696/638; }
+  .textureStrip { aspect-ratio: 3/1; }
+  .valuesPhoto { aspect-ratio: 1027/641; }
+
+  .philosophyTitle,
+  .visionTitle,
+  .missionTitle,
+  .valuesTitle {
+    position: static;
+    margin-top: 28px;
+    font-size: clamp(40px, 12vw, 56px);
+    white-space: normal;
+    text-align: right;
+  }
+
+  .philosophyTitle,
+  .visionTitle,
+  .valuesTitle { order: 2; }
+  .missionTitle { order: 5; margin-top: 28px; }
+
+  .philosophySubhead,
+  .visionSubhead,
+  .missionSubhead,
+  .valuesSubhead {
+    position: static;
+    margin-top: 20px;
+    width: auto;
+    font-size: 17.5px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .philosophySubhead,
+  .visionSubhead,
+  .valuesSubhead { order: 3; }
+  .missionSubhead { order: 6; }
+
+  .philosophyBody,
+  .visionBody,
+  .missionBody,
+  .valuesBody {
+    position: static;
+    width: auto;
+    margin-top: 20px;
+    font-size: 15.2px;
+    line-height: 1.75;
+  }
+
+  .philosophyBody { order: 5; }
+  .visionBody { order: 4; }
+  .missionBody { order: 7; }
+  .valuesBody { order: 4; }
+
+  .philosophyBody p + p,
+  .visionBody p + p,
+  .missionBody p + p,
+  .valuesBody p + p { margin-top: 1.2em; }
+
+  .valuesList {
+    position: static;
+    order: 5;
+    width: auto;
+    margin-top: 24px;
+  }
+
+  .valueRow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  .valueTitle { font-size: 17px; }
+  .valueRule { width: 60px; margin: 2px 0; }
+  .valueBody { font-size: 14.5px; line-height: 1.7; }
+}
