@@ -37,6 +37,10 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const navText = locale === "ar"
+    ? "font-display text-[0.9rem]"
+    : "font-body text-[0.9rem] font-semibold";
+
   const isActive = (href: string) => href === "" ? pathname === base : pathname.startsWith(`${base}${href}`);
 
   return (
@@ -55,15 +59,15 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
             />
           </Link>
 
-          <nav aria-label={dict.nav.home} className="hidden items-center gap-6 min-[1400px]:flex">
+          <nav aria-label={dict.nav.home} className="hidden items-center gap-5 min-[1400px]:flex">
             {items.slice(0, 4).map((item) => (
-              <Link key={item.href} href={`${base}${item.href}`} className={`link-underline py-2 text-[0.8125rem] font-medium transition-colors ${isActive(item.href) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80 hover:text-ink"}`}>
+              <Link key={item.href} href={`${base}${item.href}`} className={`link-underline py-2 ${navText} font-bold transition-colors ${isActive(item.href) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80 hover:text-ink"}`}>
                 {item.label}
               </Link>
             ))}
             <div className="relative">
               <details className="group">
-                <summary className={`flex cursor-pointer list-none items-center gap-1.5 py-2 text-[0.8125rem] font-medium ${pathname.startsWith(`${base}/projects`) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80"}`}>
+                <summary className={`flex cursor-pointer list-none items-center gap-1.5 py-2 ${navText} font-bold ${pathname.startsWith(`${base}/projects`) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80"}`}>
                   {dict.nav.projects}
                   <span aria-hidden className="text-[0.6rem] transition-transform group-open:rotate-180">▾</span>
                 </summary>
@@ -78,7 +82,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
               </details>
             </div>
             {items.slice(4).map((item) => (
-              <Link key={item.href} href={`${base}${item.href}`} className={`link-underline py-2 text-[0.8125rem] font-medium transition-colors ${isActive(item.href) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80 hover:text-ink"}`}>
+              <Link key={item.href} href={`${base}${item.href}`} className={`link-underline py-2 ${navText} font-bold transition-colors ${isActive(item.href) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80 hover:text-ink"}`}>
                 {item.label}
               </Link>
             ))}

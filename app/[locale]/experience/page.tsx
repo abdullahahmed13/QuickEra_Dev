@@ -26,6 +26,8 @@ export default async function ExperiencePage({ params }: { params: Promise<{ loc
     <>
       {locale === "ar" && <ExperienceSpreads />}
 
+      {locale !== "ar" && (
+        <>
       <PageHero eyebrow={dict.experience.eyebrow} title={dict.experience.title} lead={dict.experience.lead} imageLabel={dict.experience.imageLabel} image="/images/experience/construction.jpg" />
 
       <section className="bg-grey py-20 sm:py-24 lg:py-28">
@@ -179,6 +181,8 @@ export default async function ExperiencePage({ params }: { params: Promise<{ loc
           </div>
         </div>
       </section>
+        </>
+      )}
     </>
   );
 }

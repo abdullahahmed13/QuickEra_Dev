@@ -210,8 +210,8 @@ body {
   line-height: 1.5;
 }
 [dir="rtl"] .chairman-body p {
-  font-size: 0.84rem;
-  line-height: 1.52;
+  font-size: 0.9rem;
+  line-height: 1.55;
   text-align: justify;
   text-align-last: right;
 }
