@@ -22,7 +22,7 @@ export const config = {
   email: "info@quickeradevelopments.com",
   address: {
     en: "Southgate Building, 335 South Teseen Street, New Cairo, Egypt",
-    ar: "مبنى ساوثجيت، 335 شارع التسعين الجنوبي، القاهرة الجديدة، مصر",
+    ar: "مبنى ساوث جيت، 335 شارع التسعين الجنوبي، القاهرة الجديدة، مصر",
   },
   hours: {
     en: "Sunday–Thursday, [hours]",
@@ -38,7 +38,7 @@ export const config = {
       name: { en: "Corporate HQ — New Cairo", ar: "المقر الرئيسي — القاهرة الجديدة" },
       address: {
         en: "Office 410, Southgate Building, 335 South Teseen Street, New Cairo, Egypt",
-        ar: "مكتب 410، مبنى ساوثجيت، 335 شارع التسعين الجنوبي، القاهرة الجديدة، مصر",
+        ar: "مكتب 410، مبنى ساوث جيت، 335 شارع التسعين الجنوبي، القاهرة الجديدة، مصر",
       },
       phone: "17988",
       email: "info@quickeradevelopments.com",
