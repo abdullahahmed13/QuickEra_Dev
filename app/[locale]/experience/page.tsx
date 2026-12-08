@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CTAButton from "@/components/CTAButton";
+import ExperienceSpreads from "@/components/ExperienceSpreads";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -23,6 +24,8 @@ export default async function ExperiencePage({ params }: { params: Promise<{ loc
 
   return (
     <>
+      {locale === "ar" && <ExperienceSpreads />}
+
       <PageHero eyebrow={dict.experience.eyebrow} title={dict.experience.title} lead={dict.experience.lead} imageLabel={dict.experience.imageLabel} image="/images/experience/construction.jpg" />
 
       <section className="bg-grey py-20 sm:py-24 lg:py-28">

@@ -1,0 +1,514 @@
+.section {
+  overflow: hidden;
+}
+
+.dark {
+  background: #2a2a2a;
+  color: #e0dedc;
+}
+
+.light {
+  background: #d2d3d5;
+  color: #000;
+}
+
+.spread {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  aspect-ratio: 2525 / 892;
+}
+
+.header {
+  display: contents;
+}
+
+.logo {
+  position: absolute;
+  left: 2.05cqw;
+  top: 1.956cqw;
+  width: 4.7cqw;
+  height: auto;
+}
+
+.headerRule {
+  position: absolute;
+  left: 8.1cqw;
+  top: 2.6cqw;
+  width: 86.9cqw;
+  height: 1px;
+}
+
+.dark .headerRule { background: rgba(224, 222, 220, 0.5); }
+.light .headerRule { background: rgba(110, 110, 110, 0.6); }
+
+.star {
+  position: absolute;
+  left: 97.3cqw;
+  top: 2.6cqw;
+  width: 1.1cqw;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.starDark { filter: invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.5)); }
+.starLight { filter: drop-shadow(0 0 6px rgba(26, 26, 26, 0.5)); }
+
+.gutter {
+  position: absolute;
+  left: 50cqw;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.dark .gutter { background: rgba(224, 222, 220, 0.5); }
+.light .gutter { background: rgba(110, 110, 110, 0.6); }
+
+/* ---------- section 1: KUWAIT ERA ---------- */
+.rightEyebrow,
+.leftEyebrow {
+  position: absolute;
+  top: 5.17cqw;
+  z-index: 2;
+  margin: 0;
+  color: #eaddb8;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.rightEyebrow { right: 14.1cqw; }
+.leftEyebrow { right: 52.1cqw; }
+
+.rightBody,
+.leftBody {
+  position: absolute;
+  top: 8.2cqw;
+  z-index: 2;
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.79cqw;
+  line-height: 1.17;
+  text-align: right;
+  direction: rtl;
+}
+
+.rightBody { right: 14.1cqw; width: 33.8cqw; }
+.leftBody { right: 52.15cqw; width: 30.6cqw; }
+
+.rightBody p,
+.leftBody p {
+  margin: 0;
+}
+
+.rightBody p + p,
+.leftBody p + p {
+  margin-top: 0.93cqw;
+}
+
+.bullets {
+  margin: 0.93cqw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bullets li {
+  position: relative;
+  padding-right: 0.8cqw;
+  line-height: 1.17;
+}
+
+.bullet {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: #e0dedc;
+  font-family: "Butler", Georgia, serif;
+}
+
+.closing { margin-top: 0.93cqw !important; }
+
+.goldLogoWrap {
+  position: absolute;
+  top: 5.2cqw;
+  right: 3.1cqw;
+  width: 8.1cqw;
+  z-index: 1;
+}
+
+.goldLogo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  position: absolute;
+  top: 18.85cqw;
+  right: 2.65cqw;
+  z-index: 2;
+  margin: 0;
+  transform: translateY(-50%);
+  color: #b6952f;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 0.95cqw;
+  line-height: 1.4;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.captionZarid {
+  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 0.91cqw;
+}
+
+.wave {
+  position: absolute;
+  left: 2.14cqw;
+  top: 21.15cqw;
+  width: 95.17cqw;
+  height: 12.16cqw;
+  margin: 0;
+}
+
+.waveImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- section 2: clients ---------- */
+.clientsTitle {
+  position: absolute;
+  top: 5.4cqw;
+  right: 4.9cqw;
+  z-index: 2;
+  margin: 0;
+  color: #44120c;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 4.16cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.clientGrid {
+  display: contents;
+}
+
+.clientLogo {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--w);
+  height: var(--h);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- section 3: projects ---------- */
+.projectsTitle {
+  position: absolute;
+  top: 4.3cqw;
+  right: 3.3cqw;
+  z-index: 2;
+  margin: 0;
+  color: #44120c;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 4.16cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.projectGrid {
+  display: contents;
+}
+
+.projectCard {
+  position: absolute;
+  width: 13.5cqw;
+}
+
+.cardImage {
+  display: block;
+  width: 13.5cqw;
+  height: 8cqw;
+  object-fit: cover;
+}
+
+.cardTitle {
+  margin: 0.2cqw 0 0;
+  color: #000;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.91cqw;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.cardSmall {
+  font-size: 0.59cqw;
+}
+
+.cardDetails {
+  margin: 0.17cqw 0 0;
+  color: #000;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.71cqw;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.latin {
+  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 1em;
+  white-space: nowrap;
+}
+
+.latinCard {
+  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 0.79cqw;
+  white-space: nowrap;
+}
+
+@media (max-width: 1099px) {
+  .section {
+    padding: 0 20px;
+  }
+
+  .spread {
+    display: flex;
+    flex-direction: column;
+    max-width: 640px;
+    margin: 0 auto;
+    padding-top: 16px;
+    padding-bottom: 24px;
+    container-type: normal;
+    aspect-ratio: auto;
+  }
+
+  .header {
+    order: 1;
+    display: flex;
+    align-items: center;
+    direction: ltr;
+  }
+
+  .logo {
+    position: static;
+    width: 96px;
+  }
+
+  .headerRule {
+    position: static;
+    flex: 1;
+    width: auto;
+    margin: 0 16px;
+  }
+
+  .star {
+    position: static;
+    width: 20px;
+    height: 20px;
+    transform: none;
+  }
+
+  .gutter {
+    display: none;
+  }
+
+  /* section 1 */
+  .goldLogoWrap {
+    order: 2;
+    position: static;
+    width: 110px;
+    margin: 24px 0 0 auto;
+  }
+
+  .caption {
+    order: 3;
+    position: static;
+    margin: 4px 0 0;
+    transform: none;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .captionZarid { font-size: 12.5px; }
+
+  .rightEyebrow,
+  .leftEyebrow {
+    position: static;
+    font-size: 17.5px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .rightEyebrow {
+    order: 4;
+    margin-top: 24px;
+  }
+
+  .rightBody {
+    order: 5;
+    position: static;
+    width: auto;
+    margin-top: 16px;
+    font-size: 14.8px;
+    line-height: 1.75;
+  }
+
+  .leftEyebrow {
+    order: 6;
+    margin-top: 28px;
+  }
+
+  .leftBody {
+    order: 7;
+    position: static;
+    width: auto;
+    margin-top: 16px;
+    font-size: 14.8px;
+    line-height: 1.75;
+  }
+
+  .rightBody p + p,
+  .leftBody p + p,
+  .closing {
+    margin-top: 1.2em !important;
+  }
+
+  .bullets {
+    margin-top: 1.2em;
+  }
+
+  .bullets li {
+    padding-right: 18px;
+    line-height: 1.75;
+  }
+
+  .bullets li + li {
+    margin-top: 0.4em;
+  }
+
+  .wave {
+    order: 8;
+    position: static;
+    width: 100%;
+    height: auto;
+    margin-top: 24px;
+  }
+
+  .waveImg {
+    height: auto;
+    aspect-ratio: 3 / 1;
+  }
+
+  /* section 2 */
+  .clientsTitle {
+    position: static;
+    order: 2;
+    margin-top: 28px;
+    font-size: clamp(40px, 12vw, 56px);
+  }
+
+  .clientGrid {
+    order: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+    margin-top: 40px;
+    align-items: center;
+  }
+
+  .clientLogo {
+    position: static;
+    display: block;
+    left: auto;
+    top: auto;
+    width: var(--mw);
+    height: auto;
+    max-width: 100%;
+    max-height: 90px;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  /* section 3 */
+  .projectsTitle {
+    position: static;
+    order: 2;
+    margin-top: 28px;
+    font-size: clamp(40px, 12vw, 56px);
+  }
+
+  .projectGrid {
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+    margin-top: 32px;
+  }
+
+  .projectCard {
+    position: static;
+    width: auto;
+  }
+
+  .cardImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 13.5 / 8;
+  }
+
+  .cardTitle {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  .cardSmall { font-size: 11px; }
+
+  .cardDetails {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .latinCard { font-size: 14px; }
+}
+
+@media (max-width: 599px) {
+  .projectGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.projectsSpread {
+  aspect-ratio: auto;
+  min-height: 35.3cqw;
+  height: 36.8cqw;
+}
+
+@media (max-width: 1099px) {
+  .projectsSpread {
+    min-height: 0;
+    height: auto;
+  }
+}
+
+.cardTitleCompact {
+  font-size: 0.8cqw;
+  line-height: 1.1;
+}
+
+@media (max-width: 1099px) {
+  .cardTitleCompact {
+    font-size: 14px;
+  }
+}
