@@ -32,6 +32,12 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
   const { locale, dict } = await resolvePage(params);
   const base = `/${locale}`;
   const heritageCompanies = [...groupCompanies, quickEraCompany];
+  const chairmanParagraphs = dict.story.chairman.paragraphs;
+  const chairmanBody = [
+    chairmanParagraphs.slice(1, 3).join(" "),
+    chairmanParagraphs.slice(3, 6).join(" "),
+    chairmanParagraphs.slice(6).join(" "),
+  ];
 
   return (
     <>
@@ -40,28 +46,30 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
           <div className="founder-spread">
             <div aria-hidden className="founder-rule" />
             <div className="founder-media">
-              <img
-                src="/images/about/founder.jpg"
-                alt={`${dict.story.chairman.name} — ${dict.story.chairman.role}`}
-                width={629}
-                height={642}
-                className="founder-photo"
-                loading="eager"
-                fetchPriority="high"
-              />
-              <h1 className={`founder-title ${locale === "ar" ? "founder-title-ar" : "founder-title-en"}`}>
-                {locale === "ar"
-                  ? AR_TITLE_LINES.map((line) => (
-                      <span key={line} className="founder-title-line">{line}</span>
-                    ))
-                  : dict.story.chairman.eyebrow}
-              </h1>
+              <div className="founder-visual">
+                <img
+                  src="/images/about/founder.jpg"
+                  alt={`${dict.story.chairman.name} — ${dict.story.chairman.role}`}
+                  width={629}
+                  height={642}
+                  className="founder-photo"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+                <h1 className={`founder-title ${locale === "ar" ? "founder-title-ar" : "founder-title-en"}`}>
+                  {locale === "ar"
+                    ? AR_TITLE_LINES.map((line) => (
+                        <span key={line} className="founder-title-line">{line}</span>
+                      ))
+                    : dict.story.chairman.eyebrow}
+                </h1>
+              </div>
             </div>
 
             <Reveal delay={140} className="founder-copy">
               <p className="chairman-lead text-gold">{withLatinNames(dict.story.chairman.paragraphs[0])}</p>
-              <div className="chairman-body mt-6 space-y-3">
-                {dict.story.chairman.paragraphs.slice(1).map((paragraph) => (
+              <div className="chairman-body mt-5 space-y-2.5">
+                {chairmanBody.map((paragraph) => (
                   <p key={paragraph} className="body-copy text-ink">{withLatinNames(paragraph)}</p>
                 ))}
               </div>
