@@ -5,6 +5,7 @@ import type { Dictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/locale";
 import { projects } from "@/lib/projects";
 import Icon from "./Icon";
+import SocialIcon from "./SocialIcon";
 import { ltrIsolate } from "@/lib/bidi";
 import TrackedLink from "./TrackedLink";
 
@@ -51,6 +52,21 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
                 </a>
               ))}
             </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {config.social.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                  className="flex h-10 w-10 items-center justify-center border border-beige/25 text-beige/70 transition-colors hover:border-gold hover:text-gold"
+                >
+                  <SocialIcon name={social.id} className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
           <nav aria-label={dict.common.footer.quickLinks}>
@@ -76,6 +92,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             <h2 className="eyebrow text-beige/55">{dict.common.footer.contact}</h2>
             <ul className="mt-5 space-y-3 text-[0.9rem] text-beige/75">
               <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><span>{config.address[locale]}</span></li>
+              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><span className="whitespace-pre-line">{config.offices[1].address[locale]}</span></li>
               <li className="flex gap-2.5"><Icon name="phone" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><TrackedLink href={config.phoneHref} event="call_click" locale={locale} className="hover:text-beige">{ltrIsolate(config.phone)}</TrackedLink></li>
               <li className="flex gap-2.5"><Icon name="whatsapp" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><TrackedLink href={config.whatsappHref} event="whatsapp_click" locale={locale} className="hover:text-beige" target="_blank" rel="noopener noreferrer">{ltrIsolate(config.whatsapp)}</TrackedLink></li>
               <li className="flex gap-2.5"><Icon name="mail" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><a href={`mailto:${config.email}`} className="break-all hover:text-beige">{config.email}</a></li>

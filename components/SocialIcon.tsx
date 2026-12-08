@@ -1,4 +1,4 @@
-export type SocialName = "instagram" | "x" | "linkedin" | "snapchat" | "tiktok";
+export type SocialName = "facebook" | "instagram" | "youtube" | "x" | "linkedin" | "snapchat" | "tiktok";
 
 export default function SocialIcon({ name, className = "h-4 w-4" }: { name: string; className?: string }) {
   const common = {
@@ -13,6 +13,19 @@ export default function SocialIcon({ name, className = "h-4 w-4" }: { name: stri
   };
 
   switch (name) {
+    case "facebook":
+      return (
+        <svg {...common}>
+          <path d="M14 21v-8h2.7l.4-3H14V8.2c0-.9.3-1.5 1.6-1.5H17V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V10H8v3h2.6v8H14z" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "youtube":
+      return (
+        <svg {...common}>
+          <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+          <path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" stroke="none" />
+        </svg>
+      );
     case "instagram":
       return (
         <svg {...common}>

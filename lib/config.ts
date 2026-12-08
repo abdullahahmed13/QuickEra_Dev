@@ -50,8 +50,8 @@ export const config = {
       id: "october-gardens",
       name: { en: "October Gardens Office", ar: "مكتب حدائق أكتوبر" },
       address: {
-        en: "Office AD7, Italian Square Mall, Italian District Road, October Gardens, Giza, Egypt",
-        ar: "مكتب AD7، إيطاليان سكوير مول، طريق الحي الإيطالي، حدائق أكتوبر، الجيزة، مصر",
+        en: "Office AD7, Italian Square Mall\nItalian District Road\nOctober Gardens, Giza, Egypt",
+        ar: "مكتب AD7، إيطاليان سكوير مول\nطريق الحي الإيطالي\nحدائق أكتوبر، الجيزة، مصر",
       },
       phone: "17988",
       email: "info@quickeradevelopments.com",
@@ -60,8 +60,6 @@ export const config = {
       lng: 31.0648496,
     },
   ],
-  // No official social URLs were found in Data--1, the PDFs or the project files.
-  // Replace these placeholders when the client supplies the profile links.
   contactLinks: [
     {
       id: "maps",
@@ -87,11 +85,11 @@ export const config = {
     },
   ],
   social: [
-    { id: "instagram", label: "Instagram", href: "#" },
-    { id: "x", label: "X", href: "#" },
-    { id: "linkedin", label: "LinkedIn", href: "#" },
-    { id: "snapchat", label: "Snapchat", href: "#" },
-    { id: "tiktok", label: "TikTok", href: "#" },
+    { id: "facebook", label: "Facebook", href: "https://www.facebook.com/quickeradevelopments/" },
+    { id: "instagram", label: "Instagram", href: "https://www.instagram.com/quickeradevelopments/" },
+    { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@quickeradevelopments" },
+    { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/quickeradevelopments/" },
+    { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@quickeradevelopments" },
   ],
   countries: [
     { code: "+20", iso: "EG", digits: 10 },
