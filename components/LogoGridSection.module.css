@@ -234,3 +234,6 @@
     margin: 0 auto;
   }
 }
+
+/* remove shared header rules and gutters */
+.headerRule, .gutter { display: none; }
