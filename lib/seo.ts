@@ -30,7 +30,7 @@ export function pageMetadata({
       siteName: "QUICK ERA DEVELOPMENTS",
       locale: locale === "ar" ? "ar_EG" : "en_EG",
       type: "website",
-      images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630 }],
+      images: [{ url: `${SITE_URL}/og-star.jpg`, width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image", title, description },
   };

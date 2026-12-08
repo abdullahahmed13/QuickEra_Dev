@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description: dict.meta.description,
       locale: safe === "ar" ? "ar_EG" : "en_EG",
       type: "website",
-      images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+      images: [{ url: "/og-star.jpg", width: 1200, height: 630 }],
     },
   };
 }
