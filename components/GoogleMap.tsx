@@ -77,8 +77,15 @@ export default function GoogleMap({
           zoom,
           mapTypeControl: false,
           streetViewControl: false,
-          fullscreenControl: true,
-          gestureHandling: "cooperative",
+          fullscreenControl: false,
+          zoomControl: false,
+          disableDefaultUI: true,
+          gestureHandling: "none",
+          draggable: false,
+          scrollwheel: false,
+          disableDoubleClickZoom: true,
+          keyboardShortcuts: false,
+          clickableIcons: false,
           styles: [
             { elementType: "geometry", stylers: [{ color: "#e8e5de" }] },
             { elementType: "labels.text.fill", stylers: [{ color: "#3a3a39" }] },
@@ -138,15 +145,19 @@ export default function GoogleMap({
         <iframe
           title={label}
           src={`https://www.google.com/maps?q=${lat},${lng}&z=${zoom}&output=embed`}
-          className="h-full w-full border-0"
+          className="pointer-events-none h-full w-full border-0"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
         />
         {fallbackHref && (
-          <a href={fallbackHref} target="_blank" rel="noopener noreferrer" className="absolute bottom-2 end-2 border border-ink/20 bg-beige/95 px-2.5 py-1.5 text-[0.62rem] font-medium text-ink">
-            {label}
-          </a>
+          <a
+            href={fallbackHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            className="absolute inset-0 z-10 cursor-pointer"
+          />
         )}
       </div>
     );
@@ -162,6 +173,15 @@ export default function GoogleMap({
             {loadingLabel ?? label}
           </span>
         </div>
+      )}
+      {fallbackHref && (
+        <a
+          href={fallbackHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          className="absolute inset-0 z-10 cursor-pointer"
+        />
       )}
     </div>
   );
