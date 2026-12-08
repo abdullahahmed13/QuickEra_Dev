@@ -1,0 +1,236 @@
+.section {
+  background: #d2d3d5;
+  color: #000;
+  overflow: hidden;
+}
+
+.spread {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  aspect-ratio: 2525 / 892;
+}
+
+.header {
+  display: contents;
+}
+
+.logo {
+  position: absolute;
+  left: 2.05cqw;
+  top: 1.956cqw;
+  width: 4.7cqw;
+  height: auto;
+}
+
+.headerRule {
+  position: absolute;
+  left: 8.1cqw;
+  top: 2.6cqw;
+  width: 86.9cqw;
+  height: 1px;
+  background: rgba(110, 110, 110, 0.6);
+}
+
+.star {
+  position: absolute;
+  left: 97.3cqw;
+  top: 2.6cqw;
+  width: 1.1cqw;
+  height: auto;
+  transform: translate(-50%, -50%);
+  color: #1a1a1a;
+  filter: drop-shadow(0 0 6px rgba(26, 26, 26, 0.5));
+}
+
+.gutter {
+  position: absolute;
+  left: 50cqw;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(110, 110, 110, 0.6);
+}
+
+.grid {
+  display: contents;
+}
+
+.goldWrap {
+  position: absolute;
+  left: 16.1cqw;
+  top: 11.6cqw;
+  width: 8.1cqw;
+  transform: translate(-50%, -50%);
+}
+
+.goldLogo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hopes {
+  position: absolute;
+  left: 31.5cqw;
+  top: 8.3cqw;
+  width: 7.9cqw;
+  height: 7.9cqw;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.claimer {
+  position: absolute;
+  left: 11.6cqw;
+  top: 22.5cqw;
+  width: 9.2cqw;
+  height: 6.4cqw;
+  object-fit: contain;
+}
+
+.quickGrid {
+  position: absolute;
+  left: 35.7cqw;
+  top: 26cqw;
+  width: 13.7cqw;
+  transform: translate(-50%, -50%);
+}
+
+.quickGridLogo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.largeWrap {
+  position: absolute;
+  left: 75cqw;
+  top: 6.6cqw;
+  width: 16.5cqw;
+  transform: translateX(-50%);
+}
+
+.largeLogo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.group {
+  position: absolute;
+  left: 75cqw;
+  top: 27.9cqw;
+  transform: translate(-50%, -50%);
+  color: #000;
+  font-family: "Minion Pro", "Cormorant Garamond", Georgia, serif;
+  font-size: 1.54cqw;
+  font-weight: 400;
+  line-height: 1;
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 1099px) {
+  .section {
+    padding: 0 20px;
+  }
+
+  .spread {
+    display: flex;
+    flex-direction: column;
+    max-width: 640px;
+    margin: 0 auto;
+    padding-top: 16px;
+    container-type: normal;
+    aspect-ratio: auto;
+  }
+
+  .header {
+    order: 1;
+    display: flex;
+    align-items: center;
+    direction: ltr;
+  }
+
+  .logo {
+    position: static;
+    width: 96px;
+  }
+
+  .headerRule {
+    position: static;
+    flex: 1;
+    width: auto;
+    margin: 0 16px;
+  }
+
+  .star {
+    position: static;
+    width: 20px;
+    height: 20px;
+    transform: none;
+  }
+
+  .gutter {
+    display: none;
+  }
+
+  .largeWrap {
+    order: 2;
+    position: static;
+    width: clamp(200px, 62vw, 300px);
+    margin: 32px auto 0;
+    transform: none;
+  }
+
+  .group {
+    order: 3;
+    position: static;
+    margin: 4px auto 0;
+    transform: none;
+    font-size: 16px;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .goldWrap,
+  .hopes,
+  .claimer,
+  .quickGrid {
+    position: static;
+    transform: none;
+  }
+
+  .grid {
+    order: 4;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+    margin-top: 40px;
+    align-items: center;
+    direction: ltr;
+  }
+
+  .goldWrap {
+    width: 60%;
+    margin: 0 auto;
+  }
+
+  .hopes {
+    width: 58%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .claimer {
+    width: 68%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .quickGrid {
+    width: min(100%, 160px);
+    margin: 0 auto;
+  }
+}
