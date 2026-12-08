@@ -41,13 +41,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
   const base = `/${locale}`;
   const sections = dict.common.projectSections;
   const nav = [
+    ["video", sections.video],
     ["overview", sections.overview],
     ["gallery", sections.gallery],
     ["floor-plans", sections.floorPlans],
     ["site-map", sections.siteMap],
     ["commercial", sections.commercial],
     ["medical", sections.medical],
-    ["video", sections.video],
     ["amenities", sections.amenities],
     ["location", sections.location],
   ] as const;
@@ -76,6 +76,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
           </a>
         </div>
       </nav>
+
+      <section id="video" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
+        <div className="wrap">
+          <SectionHeading eyebrow={sections.video} title={project.videoLabel[locale]} body={dict.projects.videoNote} />
+          <div className="relative mt-8">
+            <SiteImage src={project.hero} alt={project.videoLabel[locale]} className="aspect-video w-full" sizes="(min-width: 1024px) 80vw, 100vw" />
+            <div aria-hidden className="absolute inset-0 bg-ink/45" />
+            <span aria-hidden className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full border border-beige/40 bg-ink/40 text-beige">
+              <Icon name="play" className="h-6 w-6" />
+            </span>
+          </div>
+        </div>
+      </section>
 
       <section id="overview" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
@@ -131,19 +144,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
           <SectionHeading eyebrow={dict.common.labels.medical} title={sections.medical} body={dict.projects.medicalIntro} />
           <div className="mt-8"><UnitTable units={project.medicalUnits} locale={locale} dict={dict} projectSlug={project.slug} /></div>
           <p className="mt-4 text-[0.75rem] text-ink/75">{dict.projects.unitsNote}</p>
-        </div>
-      </section>
-
-      <section id="video" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
-        <div className="wrap">
-          <SectionHeading eyebrow={sections.video} title={project.videoLabel[locale]} body={dict.projects.videoNote} />
-          <div className="relative mt-8">
-            <SiteImage src={project.hero} alt={project.videoLabel[locale]} className="aspect-video w-full" sizes="(min-width: 1024px) 80vw, 100vw" />
-            <div aria-hidden className="absolute inset-0 bg-ink/45" />
-            <span aria-hidden className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full border border-beige/40 bg-ink/40 text-beige">
-              <Icon name="play" className="h-6 w-6" />
-            </span>
-          </div>
         </div>
       </section>
 
