@@ -56,7 +56,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
           </Link>
 
           <nav aria-label={dict.nav.home} className="hidden items-center gap-6 min-[1400px]:flex">
-            {items.map((item) => (
+            {items.slice(0, 4).map((item) => (
               <Link key={item.href} href={`${base}${item.href}`} className={`link-underline py-2 text-[0.8125rem] font-medium transition-colors ${isActive(item.href) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80 hover:text-ink"}`}>
                 {item.label}
               </Link>
@@ -77,6 +77,11 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
                 </div>
               </details>
             </div>
+            {items.slice(4).map((item) => (
+              <Link key={item.href} href={`${base}${item.href}`} className={`link-underline py-2 text-[0.8125rem] font-medium transition-colors ${isActive(item.href) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80 hover:text-ink"}`}>
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-5">
@@ -96,7 +101,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
           <button type="button" onClick={() => setOpen(false)} className="px-2 py-3 text-[0.75rem] uppercase tracking-[0.08em]">{dict.common.close} ✕</button>
         </div>
         <nav aria-label={dict.common.menu} className="wrap mt-6 flex h-[calc(100svh-110px)] flex-col overflow-y-auto pb-16">
-          {items.map((item) => (
+          {items.slice(0, 4).map((item) => (
             <Link key={item.href} href={`${base}${item.href}`} onClick={() => setOpen(false)} className="border-b border-beige/15 py-4 font-display text-[1.6rem] leading-tight">
               {item.label}
             </Link>
@@ -105,6 +110,11 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
           {projects.map((p) => (
             <Link key={p.slug} href={`${base}/projects/${p.slug}`} onClick={() => setOpen(false)} className="border-b border-beige/10 py-3 ps-5 text-[0.9rem] text-beige/75">
               {p.name[locale]}
+            </Link>
+          ))}
+          {items.slice(4).map((item) => (
+            <Link key={item.href} href={`${base}${item.href}`} onClick={() => setOpen(false)} className="border-b border-beige/15 py-4 font-display text-[1.6rem] leading-tight">
+              {item.label}
             </Link>
           ))}
           <div className="mt-8 flex items-center justify-between gap-4">
