@@ -86,7 +86,7 @@
 
 .titleWrap {
   position: absolute;
-  top: 4.8cqw;
+  top: 2.38cqw;
   right: 7.5cqw;
   z-index: 2;
   font-size: 4.16cqw;
@@ -116,7 +116,7 @@
 
 .subhead {
   position: absolute;
-  top: 10.3cqw;
+  top: 7.88cqw;
   right: 14.5cqw;
   z-index: 2;
   margin: 0;
@@ -130,7 +130,7 @@
 
 .body {
   position: absolute;
-  top: 12.74cqw;
+  top: 10.32cqw;
   right: 6.7cqw;
   width: 33.7cqw;
   color: #e0dedc;
