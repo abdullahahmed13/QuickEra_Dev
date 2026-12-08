@@ -20,7 +20,7 @@ export default function AboutSection({ locale }: { locale: Locale }) {
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   return (
-    <section className={styles.section} lang={locale} dir={dir}>
+    <section className={`${styles.section} ${locale === "en" ? styles.en : ""}`} lang={locale} dir={dir}>
       <div className={styles.spread}>
         <header className={styles.header}>
           <img
@@ -47,10 +47,10 @@ export default function AboutSection({ locale }: { locale: Locale }) {
 
         <figure className={styles.photo}>
           <img
-            src="/images/about/doors-moon.jpg"
+            src="/images/about/01-gate.webp"
             alt={content.imageAlt}
-            width={1030}
-            height={638}
+            width={1600}
+            height={825}
             className={styles.photoImg}
             loading="eager"
           />

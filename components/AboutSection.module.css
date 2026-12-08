@@ -18,8 +18,8 @@
 .logo {
   position: absolute;
   left: 1.63cqw;
-  top: 1.96cqw;
-  width: 4.7cqw;
+  top: 1.89cqw;
+  width: 5.2cqw;
   height: auto;
 }
 
@@ -135,7 +135,7 @@
   width: 33.7cqw;
   color: #e0dedc;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.79cqw;
+  font-size: 0.82cqw;
   line-height: 1.17;
   text-align: right;
   direction: rtl;
@@ -277,5 +277,112 @@
 
   .body p + p {
     margin-top: 1.2em;
+  }
+}
+
+/* English flow layout: the fixed Arabic spread becomes a readable article. */
+.en .spread {
+  container-type: normal;
+  aspect-ratio: auto;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+.en .header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.en .logo {
+  position: static;
+  width: 120px;
+}
+
+.en .headerRule {
+  position: static;
+  flex: 1;
+  width: auto;
+}
+
+.en .star {
+  position: static;
+  width: 24px;
+  height: 24px;
+  transform: none;
+}
+
+.en .gutter {
+  display: none;
+}
+
+.en .photo {
+  position: relative;
+  float: right;
+  width: 42%;
+  height: auto;
+  margin: 32px 0 24px 32px;
+}
+
+.en .photoImg {
+  height: auto;
+  aspect-ratio: 1600 / 825;
+}
+
+.en .caption {
+  top: auto;
+  bottom: 8%;
+  left: 0;
+  right: 0;
+  width: auto;
+  padding: 0 12px;
+  transform: none;
+  font-size: 14px;
+  white-space: normal;
+}
+
+.en .titleWrap {
+  position: static;
+  margin-top: 32px;
+  font-size: 2.5rem;
+}
+
+.en .title {
+  font-size: 1em;
+  line-height: 1.15;
+  white-space: normal;
+}
+
+.en .titleRule {
+  display: none;
+}
+
+.en .subhead {
+  position: static;
+  margin-top: 20px;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.en .body {
+  position: static;
+  width: auto;
+  max-width: 620px;
+  margin-top: 24px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .en .photo {
+    float: none;
+    width: 100%;
+    margin: 24px 0;
+  }
+
+  .en .titleWrap {
+    margin-top: 24px;
   }
 }

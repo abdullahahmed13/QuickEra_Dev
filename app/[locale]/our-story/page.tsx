@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AboutSection from "@/components/AboutSection";
+import RootsSection from "@/components/RootsSection";
 import Reveal from "@/components/Reveal";
 import { localeParams, resolvePage } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -80,6 +81,7 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
       </section>
 
       <AboutSection locale={locale} />
+      <RootsSection locale={locale} />
     </>
   );
 }

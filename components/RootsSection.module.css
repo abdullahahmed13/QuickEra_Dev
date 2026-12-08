@@ -1,0 +1,402 @@
+.section {
+  background: #d2d3d5;
+  color: #000;
+  overflow: hidden;
+}
+
+.spread {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  aspect-ratio: 2525 / 892;
+}
+
+.header {
+  display: contents;
+}
+
+.logo {
+  position: absolute;
+  left: 2.05cqw;
+  top: 1.956cqw;
+  width: 4.7cqw;
+  height: auto;
+}
+
+.headerRule {
+  position: absolute;
+  left: 8.1cqw;
+  top: 2.6cqw;
+  width: 86.9cqw;
+  height: 1px;
+  background: rgba(110, 110, 110, 0.6);
+}
+
+.star {
+  position: absolute;
+  left: 97.3cqw;
+  top: 2.6cqw;
+  width: 1.1cqw;
+  height: auto;
+  transform: translate(-50%, -50%);
+  color: #1a1a1a;
+  filter: drop-shadow(0 0 6px rgba(26, 26, 26, 0.5));
+}
+
+.gutter {
+  position: absolute;
+  left: 50cqw;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(110, 110, 110, 0.6);
+}
+
+.photoBlock {
+  display: contents;
+}
+
+.photo {
+  position: absolute;
+  left: 81.35cqw;
+  top: 4.8cqw;
+  width: 16.59cqw;
+  height: 28.45cqw;
+  margin: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.photoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.titleWrap {
+  position: absolute;
+  top: 5.1cqw;
+  right: 14cqw;
+  z-index: 2;
+  font-size: 4.16cqw;
+}
+
+.title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: #b6952f;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 1em;
+  line-height: 1.2;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.titleRule {
+  position: absolute;
+  left: 63.65cqw;
+  top: 13.9cqw;
+  z-index: 1;
+  width: 17.7cqw;
+  height: 1px;
+  background: #6e6e6e;
+}
+
+.kwgLogo {
+  position: absolute;
+  left: 71.1cqw;
+  top: 21.3cqw;
+  width: 7.8cqw;
+  height: auto;
+  z-index: 1;
+}
+
+.subhead {
+  position: absolute;
+  top: 5.5cqw;
+  right: 55.8cqw;
+  z-index: 2;
+  margin: 0;
+  color: #b6952f;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.body {
+  position: absolute;
+  top: 10.4cqw;
+  right: 56.6cqw;
+  width: 33.4cqw;
+  color: #000;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.79cqw;
+  line-height: 1.17;
+  text-align: right;
+  direction: rtl;
+}
+
+.body p {
+  margin: 0;
+}
+
+.body p + p {
+  margin-top: 0.93cqw;
+}
+
+.bodyEn {
+  direction: ltr;
+  text-align: left;
+  font-family: "DX Rigraf", system-ui, sans-serif;
+}
+
+.zarid {
+  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 1em;
+  white-space: nowrap;
+}
+
+@media (max-width: 1099px) {
+  .section {
+    padding: 0 20px;
+  }
+
+  .spread {
+    --t: clamp(30px, 9.4vw, 44px);
+    display: flex;
+    flex-direction: column;
+    max-width: 640px;
+    margin: 0 auto;
+    padding-top: 16px;
+    container-type: normal;
+    aspect-ratio: auto;
+  }
+
+  .header {
+    order: 1;
+    display: flex;
+    align-items: center;
+    direction: ltr;
+  }
+
+  .logo {
+    position: static;
+    width: 96px;
+  }
+
+  .headerRule {
+    position: static;
+    flex: 1;
+    width: auto;
+    margin: 0 16px;
+  }
+
+  .star {
+    position: static;
+    width: 20px;
+    height: 20px;
+    transform: none;
+  }
+
+  .gutter {
+    display: none;
+  }
+
+  .photoBlock {
+    order: 2;
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 6.83em;
+    margin-top: 24px;
+    font-size: var(--t);
+  }
+
+  .photo {
+    position: absolute;
+    right: 0;
+    top: 0;
+    left: auto;
+    width: 4em;
+    height: 6.83em;
+  }
+
+  .titleWrap {
+    position: absolute;
+    top: 0;
+    right: 2.88em;
+    font-size: 1em;
+  }
+
+  .title {
+    font-size: 1em;
+    line-height: 1.2;
+  }
+
+  .titleRule {
+    top: 2.1em;
+    right: 4em;
+    left: auto;
+    width: 4.26em;
+  }
+
+  .kwgLogo {
+    top: auto;
+    right: 4.5em;
+    bottom: 0.2em;
+    left: auto;
+    width: 2.4em;
+  }
+
+  .subhead {
+    order: 3;
+    position: static;
+    margin-top: 28px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .body {
+    order: 4;
+    position: static;
+    width: auto;
+    margin-top: 24px;
+    font-size: 14.8px;
+    line-height: 1.75;
+  }
+
+  .body p + p {
+    margin-top: 1.2em;
+  }
+}
+
+/* English flow layout: the fixed Arabic spread becomes a readable article. */
+.en .spread {
+  container-type: normal;
+  aspect-ratio: auto;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+.en .header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.en .logo {
+  position: static;
+  width: 120px;
+}
+
+.en .headerRule {
+  position: static;
+  flex: 1;
+  width: auto;
+}
+
+.en .star {
+  position: static;
+  width: 24px;
+  height: 24px;
+  transform: none;
+}
+
+.en .gutter {
+  display: none;
+}
+
+.en .photoBlock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.62fr);
+  gap: 32px;
+  position: relative;
+  height: auto;
+  margin-top: 32px;
+  font-size: 1rem;
+}
+
+.en .photo {
+  position: static;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+}
+
+.en .photoImg {
+  height: auto;
+  aspect-ratio: 1200 / 672;
+}
+
+.en .titleWrap {
+  position: static;
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 2.6rem;
+}
+
+.en .title {
+  font-size: 1em;
+  line-height: 1.15;
+  text-align: left;
+  white-space: normal;
+}
+
+.en .titleRule {
+  display: none;
+}
+
+.en .kwgLogo {
+  position: static;
+  grid-column: 1;
+  grid-row: 2;
+  width: 150px;
+  margin-top: 24px;
+}
+
+.en .subhead {
+  position: static;
+  margin-top: 32px;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.en .body {
+  position: static;
+  width: auto;
+  max-width: 760px;
+  margin-top: 24px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .en .photoBlock {
+    grid-template-columns: 1fr;
+  }
+
+  .en .photo {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 24px;
+  }
+
+  .en .titleWrap {
+    grid-row: 1;
+    font-size: 2.2rem;
+  }
+
+  .en .kwgLogo {
+    grid-row: 3;
+  }
+}
