@@ -1,0 +1,281 @@
+.section {
+  background: #272727;
+  color: #e0dedc;
+  overflow: hidden;
+}
+
+.spread {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  aspect-ratio: 2525 / 892;
+}
+
+.header {
+  display: contents;
+}
+
+.logo {
+  position: absolute;
+  left: 1.63cqw;
+  top: 1.96cqw;
+  width: 4.7cqw;
+  height: auto;
+}
+
+.headerRule {
+  position: absolute;
+  left: 7.7cqw;
+  top: 2.6cqw;
+  width: 87.3cqw;
+  height: 1px;
+  background: rgba(224, 222, 220, 0.5);
+}
+
+.star {
+  position: absolute;
+  left: 97.2cqw;
+  top: 2.6cqw;
+  width: 1.2cqw;
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.45));
+}
+
+.gutter {
+  position: absolute;
+  left: 50cqw;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(224, 222, 220, 0.5);
+}
+
+.photo {
+  position: absolute;
+  left: 1.63cqw;
+  top: 4.7cqw;
+  width: 45.9cqw;
+  height: 28.4cqw;
+  margin: 0;
+  overflow: hidden;
+}
+
+.photoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  top: 25.7cqw;
+  transform: translate(-50%, -50%);
+  width: 82%;
+  margin: 0;
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.95cqw;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.titleWrap {
+  position: absolute;
+  top: 4.8cqw;
+  right: 7.5cqw;
+  z-index: 2;
+  font-size: 4.16cqw;
+}
+
+.title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: #e0dedc;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 1em;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.titleRule {
+  position: absolute;
+  top: 1em;
+  left: 71%;
+  right: -7.5cqw;
+  z-index: 1;
+  height: 1px;
+  background: rgba(234, 221, 184, 0.6);
+}
+
+.subhead {
+  position: absolute;
+  top: 10.3cqw;
+  right: 14.5cqw;
+  z-index: 2;
+  margin: 0;
+  color: #eaddb8;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.body {
+  position: absolute;
+  top: 13.34cqw;
+  right: 6.7cqw;
+  width: 33.7cqw;
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.79cqw;
+  line-height: 1.17;
+  text-align: right;
+  direction: rtl;
+}
+
+.body p {
+  margin: 0;
+}
+
+.body p + p {
+  margin-top: calc(0.79cqw * 1.17);
+}
+
+.zarid {
+  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bodyEn {
+  direction: ltr;
+  text-align: left;
+  font-family: "DX Rigraf", system-ui, sans-serif;
+}
+
+@media (max-width: 1099px) {
+  .section {
+    padding: 0 20px;
+  }
+
+  .spread {
+    display: flex;
+    flex-direction: column;
+    max-width: 640px;
+    margin: 0 auto;
+    padding-top: 16px;
+    container-type: normal;
+    aspect-ratio: auto;
+  }
+
+  .header {
+    order: 1;
+    display: flex;
+    align-items: center;
+    direction: ltr;
+  }
+
+  .logo {
+    position: static;
+    width: 96px;
+  }
+
+  .headerRule {
+    position: static;
+    flex: 1;
+    width: auto;
+    margin: 0 16px;
+  }
+
+  .star {
+    position: static;
+    width: 20px;
+    height: 20px;
+    transform: none;
+  }
+
+  .gutter {
+    display: none;
+  }
+
+  .titleWrap {
+    order: 2;
+    position: relative;
+    top: auto;
+    right: auto;
+    width: fit-content;
+    margin-top: 28px;
+    margin-left: auto;
+    text-align: right;
+    font-size: clamp(44px, 14vw, 64px);
+  }
+
+  .title {
+    display: inline-block;
+    font-size: 1em;
+    line-height: 1.45;
+  }
+
+  .titleRule {
+    right: -20px;
+  }
+
+  .subhead {
+    order: 3;
+    position: static;
+    margin-top: 24px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .photo {
+    order: 4;
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    margin-top: 24px;
+  }
+
+  .photoImg {
+    height: auto;
+    aspect-ratio: 1030 / 638;
+  }
+
+  .caption {
+    top: auto;
+    bottom: 9%;
+    left: 0;
+    right: 0;
+    width: auto;
+    padding: 0 16px;
+    transform: none;
+    font-size: 13.5px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .body {
+    order: 5;
+    position: static;
+    width: auto;
+    margin-top: 28px;
+    font-size: 14.8px;
+    line-height: 1.75;
+  }
+
+  .body p + p {
+    margin-top: 1.2em;
+  }
+}
