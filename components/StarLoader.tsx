@@ -1,23 +1,49 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function StarLoader() {
   const pathname = usePathname();
+  const timers = useRef<number[]>([]);
   const [visible, setVisible] = useState(true);
   const [fading, setFading] = useState(false);
 
-  useEffect(() => {
+  const clearTimers = () => {
+    timers.current.forEach((timer) => window.clearTimeout(timer));
+    timers.current = [];
+  };
+
+  const show = () => {
+    clearTimers();
     setVisible(true);
     setFading(false);
+  };
+
+  useEffect(() => {
+    show();
     const fade = window.setTimeout(() => setFading(true), 480);
     const hide = window.setTimeout(() => setVisible(false), 780);
-    return () => {
-      window.clearTimeout(fade);
-      window.clearTimeout(hide);
-    };
+    timers.current = [fade, hide];
+    return clearTimers;
   }, [pathname]);
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as HTMLElement | null)?.closest("a");
+      if (!link) return;
+      if (link.target === "_blank" || link.hasAttribute("download")) return;
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#")) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname) return;
+      show();
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   if (!visible) return null;
 

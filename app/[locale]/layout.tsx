@@ -56,6 +56,7 @@ export default async function LocaleLayout({
         ))}
       </head>
       <body>
+        <StarLoader />
         <a href="#main" className="sr-only z-[100] bg-ink px-4 py-3 text-beige focus:not-sr-only focus:fixed focus:start-4 focus:top-4">
           {dict.common.skipToContent}
         </a>
@@ -63,7 +64,6 @@ export default async function LocaleLayout({
         <main id="main">{children}</main>
         <Footer locale={locale} dict={dict} />
         <WhatsAppButton locale={locale} label={`${dict.common.whatsapp}: ${dict.meta.siteName}`} />
-        <StarLoader />
         <ScrollToTop />
       </body>
     </html>
