@@ -324,3 +324,7 @@
   letter-spacing: 0;
   white-space: nowrap;
 }
+
+.hideLine {
+  display: none;
+}

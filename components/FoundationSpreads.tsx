@@ -26,7 +26,7 @@ function Header({ dark }: { dark: boolean }) {
         className={shared.logo}
         loading="eager"
       />
-      <span aria-hidden className={shared.headerRule} />
+      <span aria-hidden className={`${shared.headerRule} ${styles.hideLine}`} />
       <img
         src="/images/brand/star-roots.svg"
         alt=""
@@ -46,7 +46,7 @@ function Philosophy() {
     <section className={`${shared.section} ${shared.light}`} lang="ar" dir="rtl">
       <div className={shared.spread}>
         <Header dark={false} />
-        <span aria-hidden className={shared.gutter} />
+        <span aria-hidden className={`${shared.gutter} ${styles.hideLine}`} />
 
         <figure className={styles.philosophyPhoto}>
           <img
@@ -80,7 +80,7 @@ function VisionMission() {
     <section className={`${shared.section} ${shared.dark}`} lang="ar" dir="rtl">
       <div className={shared.spread}>
         <Header dark />
-        <span aria-hidden className={shared.gutter} />
+        <span aria-hidden className={`${shared.gutter} ${styles.hideLine}`} />
 
         <h1 className={styles.visionTitle}>{foundationSpreads.vision.title}</h1>
         <h2 className={styles.visionSubhead}>{foundationSpreads.vision.subhead}</h2>
@@ -119,7 +119,7 @@ function Values() {
     <section className={`${shared.section} ${shared.light}`} lang="ar" dir="rtl">
       <div className={shared.spread}>
         <Header dark={false} />
-        <span aria-hidden className={shared.gutter} />
+        <span aria-hidden className={`${shared.gutter} ${styles.hideLine}`} />
 
         <h1 className={styles.valuesTitle}>{content.title}</h1>
         <h2 className={styles.valuesSubhead}>{content.subhead}</h2>
