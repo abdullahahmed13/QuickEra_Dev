@@ -237,3 +237,6 @@
 
 /* remove shared header rules and gutters */
 .headerRule, .gutter { display: none; }
+
+/* remove internal spread header logo and star */
+.logo, .star { display: none; }
