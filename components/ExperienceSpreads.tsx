@@ -3,6 +3,11 @@ import {
   kuwaitEraSpread,
   projectCards,
 } from "@/lib/experienceSpreads";
+import {
+  centerClaimerSpread,
+  centerClients,
+  hopesSpread,
+} from "@/lib/experienceSpreads2";
 import styles from "./ExperienceSpreads.module.css";
 
 const LATIN_NAMES = /\b(KUWAIT ERA GROUP|QUICK ERA DEVELOPMENTS|KUWAIT ERA|K\.O\.C|KNPC|KOC|PIC|EQUATE|Baker Group|Best Crane)\b/g;
@@ -183,12 +188,172 @@ function ProjectsSection() {
   );
 }
 
+
+
+function HopesSection() {
+  return (
+    <section className={`${styles.section} ${styles.light}`} lang="ar" dir="rtl">
+      <div className={styles.spread}>
+        <Header dark={false} />
+        <span aria-hidden className={styles.gutter} />
+
+        <h1 className={styles.hopesTitle}>{hopesSpread.title}</h1>
+        <h2 className={styles.hopesSubhead}>{hopesSpread.subhead}</h2>
+        <figure className={styles.hopesPhoto}>
+          <img
+            src="/images/experience/hopes-building.webp"
+            alt="واجهة زجاجية خضراء لمبنى مع أشعة الشمس"
+            width={1600}
+            height={1066}
+            className={styles.hopesPhotoImg}
+            loading="lazy"
+          />
+        </figure>
+        <div className={styles.hopesBody}>
+          {hopesSpread.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{withLatin(paragraph)}</p>
+          ))}
+        </div>
+        <div className={styles.tagline}>
+          <h3 className={styles.tagHeading}>{hopesSpread.tagHeading}</h3>
+          <span aria-hidden className={styles.tagRule} />
+          <p className={styles.tagDescription}>{hopesSpread.tagDescription}</p>
+        </div>
+        <img
+          src="/images/group/hopes-international.jpg"
+          alt="HOPES INTERNATIONAL"
+          width={1024}
+          height={1024}
+          className={styles.hopesBadge}
+          loading="lazy"
+        />
+      </div>
+    </section>
+  );
+}
+
+function CenterClaimerSection() {
+  return (
+    <section className={`${styles.section} ${styles.dark}`} lang="ar" dir="rtl">
+      <div className={styles.spread}>
+        <Header dark />
+        <span aria-hidden className={styles.gutter} />
+
+        <img
+          src="/images/group/center-claimer-light.png"
+          alt="CENTER CLAIMER"
+          width={137}
+          height={95}
+          className={styles.centerLogo}
+          loading="lazy"
+        />
+        <h1 className={styles.centerTitle}>{centerClaimerSpread.title}</h1>
+        <h2 className={styles.centerSubhead}>{centerClaimerSpread.subhead}</h2>
+
+        <figure className={styles.centerPhoto}>
+          <img
+            src="/images/experience/meeting.png"
+            alt="اجتماع عمل مع مخططات ورسوم بيانية"
+            width={352}
+            height={414}
+            className={styles.centerPhotoImg}
+            loading="lazy"
+          />
+        </figure>
+
+        <div className={styles.centerBody}>
+          {centerClaimerSpread.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{withLatin(paragraph)}</p>
+          ))}
+        </div>
+
+        <h2 className={styles.centerLeftEyebrow}>{centerClaimerSpread.leftEyebrow}</h2>
+
+        <div className={styles.centerLeftBody}>
+          <p>{withLatin(centerClaimerSpread.intro)}</p>
+          <ul className={styles.centerBullets}>
+            {centerClaimerSpread.bullets.map((item) => (
+              <li key={item}>
+                <span aria-hidden className={styles.centerBullet}>•</span>
+                {withLatin(item)}
+              </li>
+            ))}
+          </ul>
+          <p className={styles.centerAfter}>{withLatin(centerClaimerSpread.afterIntro)}</p>
+          <p className={styles.centerAfter}>{withLatin(centerClaimerSpread.afterSecond)}</p>
+        </div>
+
+        <div className={styles.stripRow}>
+          <figure className={styles.stripRight}>
+            <img
+              src="/images/experience/strip-right.jpg"
+              alt="مبنى تحت الإنشاء"
+              width={141}
+              height={612}
+              className={styles.stripImg}
+              loading="lazy"
+            />
+          </figure>
+          <figure className={styles.stripLeft}>
+            <img
+              src="/images/experience/strip-left.jpg"
+              alt="مبنى تحت الإنشاء"
+              width={141}
+              height={544}
+              className={styles.stripImg}
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <h3 className={styles.centerBottomHeading}>{centerClaimerSpread.bottomHeading}</h3>
+        <p className={styles.centerBottomLine}>{centerClaimerSpread.bottomLine}</p>
+      </div>
+    </section>
+  );
+}
+
+function CenterClientsSection() {
+  return (
+    <section className={`${styles.section} ${styles.light}`} lang="ar" dir="rtl">
+      <div className={styles.spread}>
+        <Header dark={false} />
+        <span aria-hidden className={styles.gutter} />
+
+        <div className={styles.centerClientGrid}>
+          {centerClients.map((client, index) => (
+            <img
+              key={client.name}
+              src={client.src}
+              alt={client.name}
+              width={client.width}
+              height={client.height}
+              className={`${styles.centerClientLogo} ${index === centerClients.length - 1 ? styles.centerClientLast : ""}`}
+              loading="lazy"
+              style={{
+                ["--left" as string]: `${client.box[0]}cqw`,
+                ["--top" as string]: `${client.box[1]}cqw`,
+                ["--w" as string]: `${client.box[2]}cqw`,
+                ["--h" as string]: `${client.box[3]}cqw`,
+                ["--mw" as string]: client.mobileWidth,
+              }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function ExperienceSpreads() {
   return (
     <>
       <KuwaitEraSection />
       <ClientsSection />
       <ProjectsSection />
+      <HopesSection />
+      <CenterClaimerSection />
+      <CenterClientsSection />
     </>
   );
 }

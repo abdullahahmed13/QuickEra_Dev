@@ -512,3 +512,502 @@
     font-size: 14px;
   }
 }
+
+/* ---------- section 4: HOPES ---------- */
+.hopesTitle {
+  position: absolute;
+  top: 6.155cqw;
+  right: 56.55cqw;
+  z-index: 2;
+  margin: 0;
+  color: #44120c;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 3.29cqw;
+  line-height: 1;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.hopesSubhead {
+  position: absolute;
+  top: 10.2775cqw;
+  right: 57.23cqw;
+  z-index: 2;
+  margin: 0;
+  color: #44120c;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.hopesBody {
+  position: absolute;
+  top: 13.03cqw;
+  right: 57.23cqw;
+  width: 33.7cqw;
+  z-index: 2;
+  color: #000;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.79cqw;
+  line-height: 1.17;
+  text-align: right;
+  direction: rtl;
+}
+
+.hopesBody p { margin: 0; }
+.hopesBody p + p { margin-top: 0.93cqw; }
+
+.tagline { display: contents; }
+
+.tagHeading {
+  position: absolute;
+  top: 30.0075cqw;
+  right: 57.23cqw;
+  z-index: 2;
+  margin: 0;
+  color: #44120c;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.tagRule {
+  position: absolute;
+  top: 30.9cqw;
+  left: 29.1cqw;
+  width: 5.2cqw;
+  height: 1px;
+  background: #b6952f;
+}
+
+.tagDescription {
+  position: absolute;
+  top: 30.263cqw;
+  right: 71.5cqw;
+  z-index: 2;
+  margin: 0;
+  color: #000;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.91cqw;
+  line-height: 1.4;
+  text-align: right;
+  direction: rtl;
+}
+
+.hopesBadge {
+  position: absolute;
+  left: 2.14cqw;
+  top: 25.3cqw;
+  width: 7.9cqw;
+  height: 7.9cqw;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.hopesPhoto {
+  position: absolute;
+  left: 52.16cqw;
+  top: 4.75cqw;
+  width: 45.74cqw;
+  height: 28.55cqw;
+  margin: 0;
+  overflow: hidden;
+}
+
+.hopesPhotoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- section 5: CENTER CLAIMER ---------- */
+.centerLogo {
+  position: absolute;
+  left: 52.16cqw;
+  top: 4.36cqw;
+  width: 8cqw;
+  height: 5.5cqw;
+  object-fit: contain;
+}
+
+.centerTitle {
+  position: absolute;
+  top: 6.75cqw;
+  right: 7.52cqw;
+  z-index: 2;
+  margin: 0;
+  color: #e0dedc;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 3.29cqw;
+  line-height: 1;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.centerSubhead {
+  position: absolute;
+  top: 10.2775cqw;
+  right: 2.1cqw;
+  z-index: 2;
+  margin: 0;
+  color: #eaddb8;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.centerPhoto {
+  position: absolute;
+  left: 82.3cqw;
+  top: 13cqw;
+  width: 15.7cqw;
+  height: 18.5cqw;
+  margin: 0;
+  overflow: hidden;
+}
+
+.centerPhotoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.centerBody {
+  position: absolute;
+  top: 12.88cqw;
+  right: 19.96cqw;
+  width: 21.5cqw;
+  z-index: 2;
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.79cqw;
+  line-height: 1.17;
+  text-align: right;
+  direction: rtl;
+}
+
+.centerBody p { margin: 0; }
+.centerBody p + p { margin-top: 0.93cqw; }
+
+.centerLeftEyebrow {
+  position: absolute;
+  top: 6.43cqw;
+  right: 59.2cqw;
+  z-index: 2;
+  margin: 0;
+  color: #eaddb8;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.centerLeftBody {
+  position: absolute;
+  top: 9.13cqw;
+  right: 66.53cqw;
+  width: 28.6cqw;
+  z-index: 2;
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.79cqw;
+  line-height: 1.17;
+  text-align: right;
+  direction: rtl;
+}
+
+.centerLeftBody p { margin: 0; }
+.centerLeftBody p + p { margin-top: 0.93cqw; }
+
+.centerBullets {
+  margin: 0.93cqw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.centerBullets li {
+  position: relative;
+  padding-right: 0.83cqw;
+  line-height: 1.17;
+}
+
+.centerBullet {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: #e0dedc;
+  font-family: "Butler", Georgia, serif;
+}
+
+.centerAfter { margin-top: 0.93cqw !important; }
+.centerAfter + .centerAfter { margin-top: 0.93cqw !important; }
+
+.stripRow {
+  display: contents;
+}
+
+.stripRight,
+.stripLeft {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+}
+
+.stripRight {
+  left: 41.7cqw;
+  top: 6cqw;
+  width: 6.26cqw;
+  height: 27.25cqw;
+}
+
+.stripLeft {
+  left: 34.6cqw;
+  top: 9cqw;
+  width: 6.26cqw;
+  height: 24.2cqw;
+}
+
+.stripImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.centerBottomHeading {
+  position: absolute;
+  top: 30.7cqw;
+  right: 66.53cqw;
+  z-index: 2;
+  margin: 0;
+  color: #eaddb8;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.centerBottomLine {
+  position: absolute;
+  top: 32.5cqw;
+  right: 66.53cqw;
+  z-index: 2;
+  margin: 0;
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.95cqw;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ---------- section 6: CENTER CLAIMER clients ---------- */
+.centerClientGrid {
+  display: contents;
+}
+
+.centerClientLogo {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--w);
+  height: var(--h);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 1099px) {
+  .hopesTitle,
+  .centerTitle {
+    position: static;
+    order: 2;
+    margin-top: 28px;
+    font-size: min(calc((100vw - 40px) / 10.8), 42px);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .hopesTitle { direction: ltr; }
+  .centerTitle { direction: ltr; text-align: right; }
+
+  .hopesSubhead,
+  .centerSubhead {
+    position: static;
+    order: 3;
+    margin-top: 20px;
+    font-size: 17.5px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .hopesBody,
+  .centerBody {
+    position: static;
+    order: 5;
+    width: auto;
+    margin-top: 20px;
+    font-size: 14.8px;
+    line-height: 1.75;
+  }
+
+  .hopesBody p + p,
+  .centerBody p + p {
+    margin-top: 1.2em;
+  }
+
+  .hopesPhoto,
+  .centerPhoto {
+    position: static;
+    order: 4;
+    width: 100%;
+    height: auto;
+    margin-top: 24px;
+  }
+
+  .hopesPhotoImg { height: auto; aspect-ratio: 1.602; }
+  .centerPhoto { width: 60%; margin-left: auto; }
+  .centerPhotoImg { height: auto; aspect-ratio: 0.85; }
+
+  .hopesBadge {
+    position: static;
+    order: 7;
+    width: 96px;
+    height: 96px;
+    margin-top: 24px;
+    margin-right: auto;
+  }
+
+  .tagline {
+    order: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 24px;
+  }
+
+  .tagHeading {
+    position: static;
+    margin-top: 24px;
+    font-size: 17.5px;
+    white-space: normal;
+  }
+
+  .tagRule {
+    position: static;
+    display: block;
+    width: 60px;
+    height: 1px;
+    margin: 8px 0;
+  }
+
+  .tagDescription {
+    position: static;
+    margin-top: 4px;
+    font-size: 13.5px;
+    white-space: normal;
+  }
+
+  .centerLogo {
+    position: static;
+    order: 2;
+    width: 96px;
+    height: 66px;
+    margin: 24px 0 0 auto;
+  }
+
+  .centerLeftEyebrow {
+    position: static;
+    order: 6;
+    margin-top: 28px;
+    font-size: 17.5px;
+    white-space: normal;
+  }
+
+  .centerLeftBody {
+    position: static;
+    order: 7;
+    width: auto;
+    margin-top: 16px;
+    font-size: 14.8px;
+    line-height: 1.75;
+  }
+
+  .centerLeftBody p + p { margin-top: 1.2em; }
+
+  .centerBullets { margin-top: 1.2em; }
+  .centerBullets li { padding-right: 18px; line-height: 1.75; }
+  .centerBullets li + li { margin-top: 0.4em; }
+
+  .stripRow {
+    order: 8;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .stripRight,
+  .stripLeft {
+    position: static;
+    width: 24%;
+    margin: 0;
+  }
+
+  .stripRight { height: auto; }
+  .stripLeft { height: auto; }
+  .stripImg { height: auto; aspect-ratio: auto; }
+
+  .centerBottomHeading {
+    position: static;
+    order: 9;
+    margin-top: 28px;
+    font-size: 17.5px;
+    white-space: normal;
+  }
+
+  .centerBottomLine {
+    position: static;
+    order: 9;
+    margin-top: 8px;
+    font-size: 13.5px;
+    white-space: normal;
+  }
+
+  .centerClientGrid {
+    order: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+    margin-top: 40px;
+    align-items: center;
+    direction: rtl;
+  }
+
+  .centerClientLogo {
+    position: static;
+    left: auto;
+    top: auto;
+    width: var(--mw);
+    height: auto;
+    max-width: 100%;
+    max-height: 90px;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .centerClientLast {
+    grid-column: 1 / -1;
+  }
+}
