@@ -2,6 +2,19 @@ import { foundationSpreads } from "@/lib/foundationSpreads";
 import shared from "./ExperienceSpreads.module.css";
 import styles from "./FoundationSpreads.module.css";
 
+const LATIN_NAMES = /\b(QUICK ERA DEVELOPMENTS|KUWAIT ERA GROUP|KUWAIT ERA|BEST CRANE)\b/g;
+const LATIN_SET = new Set(["QUICK ERA DEVELOPMENTS", "KUWAIT ERA GROUP", "KUWAIT ERA", "BEST CRANE"]);
+
+function withLatin(text: string) {
+  return text.split(LATIN_NAMES).map((part, index) =>
+    LATIN_SET.has(part) ? (
+      <span key={index} className={styles.latin}>{part}</span>
+    ) : (
+      part
+    ),
+  );
+}
+
 function Header({ dark }: { dark: boolean }) {
   return (
     <header className={shared.header}>
@@ -54,7 +67,7 @@ function Philosophy() {
         <h2 className={styles.philosophySubhead}>{content.subhead}</h2>
         <div className={styles.philosophyBody}>
           {content.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>{withLatin(paragraph)}</p>
           ))}
         </div>
       </div>
@@ -73,7 +86,7 @@ function VisionMission() {
         <h2 className={styles.visionSubhead}>{foundationSpreads.vision.subhead}</h2>
         <div className={styles.visionBody}>
           {foundationSpreads.vision.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>{withLatin(paragraph)}</p>
           ))}
         </div>
 
@@ -81,7 +94,7 @@ function VisionMission() {
         <h2 className={styles.missionSubhead}>{foundationSpreads.mission.subhead}</h2>
         <div className={styles.missionBody}>
           {foundationSpreads.mission.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>{withLatin(paragraph)}</p>
           ))}
         </div>
 
@@ -112,7 +125,7 @@ function Values() {
         <h2 className={styles.valuesSubhead}>{content.subhead}</h2>
         <div className={styles.valuesBody}>
           {content.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>{withLatin(paragraph)}</p>
           ))}
         </div>
 
@@ -121,7 +134,7 @@ function Values() {
             <div key={item.title} className={styles.valueRow}>
               <h3 className={styles.valueTitle}>{item.title}</h3>
               <span aria-hidden className={styles.valueRule} />
-              <p className={styles.valueBody}>{item.body}</p>
+              <p className={styles.valueBody}>{withLatin(item.body)}</p>
             </div>
           ))}
         </div>
