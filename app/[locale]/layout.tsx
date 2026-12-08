@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import StarLoader from "@/components/StarLoader";
+import ScrollToTop from "@/components/ScrollToTop";
 import { SITE_URL } from "@/lib/config";
 import { getDictionary } from "@/lib/dictionary";
 import { dir, isLocale, locales, type Locale } from "@/lib/locale";
@@ -63,6 +64,7 @@ export default async function LocaleLayout({
         <Footer locale={locale} dict={dict} />
         <WhatsAppButton locale={locale} label={`${dict.common.whatsapp}: ${dict.meta.siteName}`} />
         <StarLoader />
+        <ScrollToTop />
       </body>
     </html>
   );
