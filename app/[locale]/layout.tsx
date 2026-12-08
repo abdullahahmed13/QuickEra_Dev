@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(SITE_URL),
     title: { default: `${dict.meta.siteName} — ${dict.meta.tagline}`, template: `%s · ${dict.meta.siteName}` },
     description: dict.meta.description,
-    icons: { icon: "/favicon-star.svg", shortcut: "/favicon-star.svg", apple: "/favicon-star.svg" },
+    icons: { icon: "/favicon-star-v2.svg", shortcut: "/favicon-star-v2.svg", apple: "/favicon-star-v2.svg" },
     openGraph: {
       siteName: dict.meta.siteName,
       title: dict.meta.siteName,
