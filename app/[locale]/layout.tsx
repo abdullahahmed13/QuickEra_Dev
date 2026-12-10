@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
+import ComingSoon from "@/components/ComingSoon";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import StarLoader from "@/components/StarLoader";
 import ScrollToTop from "@/components/ScrollToTop";
-import { SITE_URL } from "@/lib/config";
+import { config, SITE_URL } from "@/lib/config";
 import { getDictionary } from "@/lib/dictionary";
 import { dir, isLocale, locales, type Locale } from "@/lib/locale";
 
@@ -18,11 +19,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : "ar";
   const dict = getDictionary(safe);
+  const title = config.comingSoon
+    ? safe === "ar"
+      ? `قريباً — ${dict.meta.siteName}`
+      : `Coming Soon — ${dict.meta.siteName}`
+    : `${dict.meta.siteName} — ${dict.meta.tagline}`;
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: `${dict.meta.siteName} — ${dict.meta.tagline}`, template: `%s · ${dict.meta.siteName}` },
+    title: config.comingSoon ? title : { default: title, template: `%s · ${dict.meta.siteName}` },
     description: dict.meta.description,
     icons: { icon: "/favicon-star-v2.svg", shortcut: "/favicon-star-v2.svg", apple: "/favicon-star-v2.svg" },
+    ...(config.comingSoon ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       siteName: dict.meta.siteName,
       title: dict.meta.siteName,
@@ -47,6 +54,21 @@ export default async function LocaleLayout({
   const fonts = locale === "ar"
     ? ["/fonts/abdojoody-700.woff2", "/fonts/baghdad-400.woff2"]
     : ["/fonts/butler-300.woff2", "/fonts/dxrigraf-400.woff2"];
+
+  if (config.comingSoon) {
+    return (
+      <html lang={locale} dir={dir(locale)}>
+        <head>
+          {fonts.map((f) => (
+            <link key={f} rel="preload" href={f} as="font" type="font/woff2" crossOrigin="anonymous" />
+          ))}
+        </head>
+        <body>
+          <ComingSoon locale={locale} />
+        </body>
+      </html>
+    );
+  }
 
   return (
     <html lang={locale} dir={dir(locale)}>

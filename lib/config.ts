@@ -11,6 +11,7 @@ export const config = {
     en: "A New Era, Built on Experience.",
     ar: "عهد جديد، مبني على الخبرة.",
   },
+  comingSoon: true, // set to false at launch
   defaultLocale: "ar" as const,
   defaultCountry: "EG",
   defaultCurrency: "EGP",
