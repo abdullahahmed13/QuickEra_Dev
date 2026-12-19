@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Dictionary } from "./dictionary";
 import { getDictionary } from "./dictionary";
-import { isLocale, locales, type Locale } from "./locale";
+import { enabledLocales, isLocale, type Locale } from "./locale";
 
 export function localeParams() {
-  return locales.map((locale) => ({ locale }));
+  return enabledLocales.map((locale) => ({ locale }));
 }
 
 export async function resolvePage(params: Promise<{ locale: string }>): Promise<{ locale: Locale; dict: Dictionary }> {

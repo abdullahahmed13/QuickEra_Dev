@@ -12,6 +12,7 @@ export const config = {
     ar: "عهد جديد، مبني على الخبرة.",
   },
   comingSoon: true, // set to false at launch
+  englishEnabled: false, // set to true to reopen the English version
   defaultLocale: "ar" as const,
   defaultCountry: "EG",
   defaultCurrency: "EGP",

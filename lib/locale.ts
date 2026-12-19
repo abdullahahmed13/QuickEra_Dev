@@ -1,5 +1,10 @@
+import { config } from "./config";
+
 export const locales = ["ar", "en"] as const;
 export type Locale = (typeof locales)[number];
+
+/** Locales currently open to visitors. English can be switched off in config. */
+export const enabledLocales: readonly Locale[] = config.englishEnabled ? locales : locales.filter((l) => l !== "en");
 
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);

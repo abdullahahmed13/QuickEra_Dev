@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "./config";
-import type { Locale } from "./locale";
+import { config, SITE_URL } from "./config";
+import { enabledLocales, type Locale } from "./locale";
 
 export function pageMetadata({
   locale,
@@ -21,7 +21,11 @@ export function pageMetadata({
     description,
     alternates: {
       canonical: base,
-      languages: { "ar-EG": ar, "en-EG": en, "x-default": ar },
+      languages: {
+        "ar-EG": ar,
+        ...(config.englishEnabled && enabledLocales.includes("en") ? { "en-EG": en } : {}),
+        "x-default": ar,
+      },
     },
     openGraph: {
       title,

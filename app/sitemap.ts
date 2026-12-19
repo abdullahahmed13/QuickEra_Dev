@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/config";
-import { locales } from "@/lib/locale";
+import { config, SITE_URL } from "@/lib/config";
+import { enabledLocales } from "@/lib/locale";
 import { articles } from "@/lib/media";
 import { projects } from "@/lib/projects";
 
@@ -24,7 +24,7 @@ const paths = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-01T00:00:00+03:00");
   return paths.flatMap((path) =>
-    locales.map((locale) => ({
+    enabledLocales.map((locale) => ({
       url: `${SITE_URL}/${locale}${path}`,
       lastModified,
       changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: {
           "ar-EG": `${SITE_URL}/ar${path}`,
-          "en-EG": `${SITE_URL}/en${path}`,
+          ...(config.englishEnabled ? { "en-EG": `${SITE_URL}/en${path}` } : {}),
           "x-default": `${SITE_URL}/ar${path}`,
         },
       },

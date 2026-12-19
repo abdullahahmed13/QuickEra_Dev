@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import SiteImage from "@/components/SiteImage";
 import Reveal from "@/components/Reveal";
 import { formatDate } from "@/lib/format";
-import { locales } from "@/lib/locale";
 import { articles, getArticle } from "@/lib/media";
 import { localeParams, resolvePage } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";

@@ -9,10 +9,10 @@ import StarLoader from "@/components/StarLoader";
 import ScrollToTop from "@/components/ScrollToTop";
 import { config, SITE_URL } from "@/lib/config";
 import { getDictionary } from "@/lib/dictionary";
-import { dir, isLocale, locales, type Locale } from "@/lib/locale";
+import { dir, enabledLocales, isLocale, type Locale } from "@/lib/locale";
 
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+  return enabledLocales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {

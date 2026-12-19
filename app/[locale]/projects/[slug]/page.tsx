@@ -19,10 +19,10 @@ import { config } from "@/lib/config";
 import { localeParams, resolvePage } from "@/lib/page";
 import { getProject, projects, unitTypes } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
-import { locales } from "@/lib/locale";
+import { enabledLocales } from "@/lib/locale";
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => projects.map((project) => ({ locale, slug: project.slug })));
+  return enabledLocales.flatMap((locale) => projects.map((project) => ({ locale, slug: project.slug })));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
