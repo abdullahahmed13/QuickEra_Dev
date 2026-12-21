@@ -23,10 +23,9 @@ export default async function EServicesPage({ params }: { params: Promise<{ loca
     `${base}/contact?type=enquiry`,
     `${base}/contact?type=brochure`,
     null,
-    `${base}/brokers#form`,
     null,
   ];
-  const icons = ["mail", "building", "pin", "download", "phone", "shield", "settings"];
+  const icons = ["mail", "building", "pin", "download", "phone", "settings"];
 
   return (
     <>

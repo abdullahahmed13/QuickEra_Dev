@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({ locale, path: "/contact", title: dict.contact.title, description: dict.contact.lead });
 }
 
-const allowed: LeadType[] = ["enquiry", "register", "call_request", "brochure", "broker", "support", "contact"];
+const allowed: LeadType[] = ["enquiry", "register", "call_request", "brochure", "support", "contact"];
 
 export default async function ContactPage({
   params,
@@ -68,7 +68,6 @@ export default async function ContactPage({
             <p className="mt-5 text-[0.8rem] text-ink/75">{dict.contact.mapNote}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <CTAButton href={`/${locale}/register`} variant="outline">{dict.common.register}</CTAButton>
-              <CTAButton href={`/${locale}/brokers`} variant="outline">{dict.nav.brokers}</CTAButton>
             </div>
           </div>
           <div className="border border-ink/15 bg-white/30 p-5 sm:p-8">

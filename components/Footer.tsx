@@ -16,7 +16,6 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
     { label: dict.nav.experience, href: "/experience" },
     { label: dict.nav.foundation, href: "/foundation" },
     { label: dict.nav.eservices, href: "/e-services" },
-    { label: dict.nav.brokers, href: "/brokers" },
     { label: dict.nav.media, href: "/media" },
     { label: dict.nav.contact, href: "/contact" },
   ];

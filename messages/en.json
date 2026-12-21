@@ -11,7 +11,6 @@
     "foundation": "Quick Era Foundation",
     "projects": "Projects",
     "eservices": "E-Services",
-    "brokers": "Broker Relations",
     "media": "Media Room",
     "contact": "Contact"
   },
@@ -518,59 +517,11 @@
         "body": "Existing owners and tenants can reach our support team."
       },
       {
-        "title": "Broker Registration",
-        "body": "Register your agency to work with Quick Era Developments."
-      },
-      {
         "title": "Customer Service Request",
         "body": "Log a service request for an existing property."
       }
     ],
     "note": "Services marked “Coming soon” will be launched one at a time. For anything urgent, please call or use WhatsApp."
-  },
-  "brokers": {
-    "eyebrow": "Broker Relations",
-    "imageLabel": "Broker Relations — meeting",
-    "title": "A clear partnership, from the first introduction.",
-    "lead": "We work with registered brokers and agencies who value accurate information, responsive communication and a professional process.",
-    "introTitle": "Built for long-term relationships.",
-    "introBody": "Our broker programme is intentionally straightforward. Registered partners receive project information, unit availability and a named contact for each live opportunity.",
-    "benefitsTitle": "Why partner with Quick Era",
-    "benefits": [
-      {
-        "title": "Direct access",
-        "body": "A named contact for enquiries, availability and reservations."
-      },
-      {
-        "title": "Clear material",
-        "body": "Accurate project information, floor plans and pricing guidance."
-      },
-      {
-        "title": "Registered process",
-        "body": "Transparent registration of clients and broker involvement."
-      },
-      {
-        "title": "Long-term portfolio",
-        "body": "A growing pipeline of mixed-use projects across Egypt."
-      }
-    ],
-    "stepsTitle": "How it works",
-    "steps": [
-      {
-        "title": "Register your agency",
-        "body": "Submit your agency details, commercial licence and primary contact."
-      },
-      {
-        "title": "Receive an introduction",
-        "body": "Our team will confirm receipt and arrange a short onboarding call."
-      },
-      {
-        "title": "Work a live opportunity",
-        "body": "Registered brokers receive project material and a named contact for each opportunity."
-      }
-    ],
-    "formTitle": "Broker registration",
-    "formBody": "Tell us about your agency. Our team will contact you to complete registration."
   },
   "media": {
     "eyebrow": "Media Room",

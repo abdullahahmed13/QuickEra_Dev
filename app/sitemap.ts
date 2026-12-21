@@ -11,7 +11,6 @@ const paths = [
   "/foundation",
   "/projects",
   "/e-services",
-  "/brokers",
   "/media",
   "/contact",
   "/register",
