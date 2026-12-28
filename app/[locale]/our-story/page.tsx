@@ -38,17 +38,6 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <section className="section-dark bg-ink text-beige">
-        <div className="wrap py-14 sm:py-20 lg:py-24">
-          <p className="eyebrow flex animate-rise items-center gap-3 text-gold">
-            <span aria-hidden className="inline-block h-px w-8 bg-gold" />
-            {dict.story.hero.eyebrow}
-          </p>
-          <h1 className="display-1 mt-6 max-w-5xl animate-rise text-beige delay-1">{dict.story.hero.title}</h1>
-          <p className="lead mt-6 max-w-4xl animate-rise text-beige/75 delay-2">{dict.story.hero.lead}</p>
-        </div>
-      </section>
-
       <section className="relative bg-grey px-0 pb-6 pt-2">
         <div className="wrap">
           <div className="founder-spread">
