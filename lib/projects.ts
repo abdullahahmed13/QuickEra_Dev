@@ -16,6 +16,37 @@ export type Unit = {
   status: L;
 };
 
+export type PriceLocationKey = "front" | "plaza" | "side" | "back";
+
+export const priceLocations: { key: PriceLocationKey; label: L }[] = [
+  { key: "front", label: L("أمامي", "Front") },
+  { key: "plaza", label: L("بلازا", "Plaza") },
+  { key: "side", label: L("جانبي", "Side") },
+  { key: "back", label: L("خلفي", "Back") },
+];
+
+export type FloorPrice = {
+  floor: L;
+  prices: Partial<Record<PriceLocationKey, number>>;
+};
+
+export type PaymentPlan = {
+  years: number;
+  downPaymentPercent: number;
+};
+
+export type ProjectPricing = {
+  floors: FloorPrice[];
+  paymentPlans: PaymentPlan[];
+};
+
+const paymentPlans: PaymentPlan[] = [
+  { years: 8, downPaymentPercent: 5 },
+  { years: 9, downPaymentPercent: 10 },
+  { years: 10, downPaymentPercent: 15 },
+  { years: 3, downPaymentPercent: 30 },
+];
+
 export type Project = {
   slug: string;
   name: L;
@@ -43,6 +74,7 @@ export type Project = {
   medicalUnits: Unit[];
   amenities: L[];
   advantages: L[];
+  pricing: ProjectPricing;
   videoLabel: L;
 };
 
@@ -161,6 +193,27 @@ export const projects: Project[] = [
       L("واجهات تجارية عالية الظهور", "High-visibility retail frontage"),
       L("مرونة في تقسيم الوحدات وتجهيزها", "Flexible unit division and fit-out"),
     ],
+    pricing: {
+      floors: [
+        {
+          floor: L("بيزمنت 1", "Basement 1"),
+          prices: { plaza: 145000, side: 120000, back: 130000 },
+        },
+        {
+          floor: L("الطابق الأرضي", "Ground floor"),
+          prices: { front: 190000, plaza: 195000, side: 170000, back: 180000 },
+        },
+        {
+          floor: L("الطابق الأول", "First floor"),
+          prices: { front: 150000, plaza: 160000, side: 140000, back: 130000 },
+        },
+        {
+          floor: L("الطابق الثاني", "Second floor"),
+          prices: { front: 140000, plaza: 150000, side: 120000, back: 145000 },
+        },
+      ],
+      paymentPlans,
+    },
     videoLabel: L("جولة تعريفية بالمشروع", "Project walkthrough film"),
   },
   {
@@ -268,6 +321,23 @@ export const projects: Project[] = [
       L("توزيع داخلي مرن", "Flexible internal planning"),
       L("بيئة متكاملة للخدمات اليومية", "An integrated environment for daily services"),
     ],
+    pricing: {
+      floors: [
+        {
+          floor: L("الطابق الأرضي", "Ground floor"),
+          prices: { front: 168000, plaza: 160000, side: 160000, back: 170000 },
+        },
+        {
+          floor: L("الطابق الأول", "First floor"),
+          prices: { front: 135000, side: 120000, back: 135000 },
+        },
+        {
+          floor: L("الطابق الثاني", "Second floor"),
+          prices: { front: 80000, side: 70000, back: 80000 },
+        },
+      ],
+      paymentPlans,
+    },
     videoLabel: L("جولة تعريفية بالمشروع", "Project walkthrough film"),
   },
 ];

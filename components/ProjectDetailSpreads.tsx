@@ -6,6 +6,7 @@ import GoogleMap from "./GoogleMap";
 import Icon from "./Icon";
 import LeadForm from "./LeadForm";
 import MapViewer from "./MapViewer";
+import ProjectPricing from "./ProjectPricing";
 import TrackedLink from "./TrackedLink";
 import UnitTable from "./UnitTable";
 import { ltrIsolate } from "@/lib/bidi";
@@ -59,6 +60,7 @@ export default function ProjectDetailSpreads({
     ["site-map", sections.siteMap],
     ["commercial", sections.commercial],
     ["medical", sections.medical],
+    ["pricing", sections.pricing],
     ["amenities", sections.amenities],
     ["location", sections.location],
   ] as const;
@@ -258,6 +260,14 @@ export default function ProjectDetailSpreads({
             />
           </div>
           <p className={styles.unitsNote}>{dict.projects.unitsNote}</p>
+        </div>
+      </section>
+
+      {/* Pricing spread */}
+      <section id="pricing" className={`${styles.section} ${styles.light} ${styles.scrollAnchor}`} lang="ar" dir="rtl">
+        <div className={`${styles.spread} ${styles.spreadInner}`}>
+          <SectionHead eyebrow={dict.projects.pricingEyebrow} title={dict.projects.pricingTitle} body={dict.projects.pricingBody} />
+          <ProjectPricing pricing={project.pricing} locale={locale} dict={dict} variant="spread" />
         </div>
       </section>
 

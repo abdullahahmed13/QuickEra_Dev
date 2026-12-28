@@ -704,6 +704,157 @@
   opacity: 0.72;
 }
 
+/* ---------- detail: pricing ---------- */
+.pricingGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+  gap: 4.2cqw;
+  align-items: start;
+}
+
+.pricingBlock {
+  min-width: 0;
+}
+
+.pricingBlockHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8cqw;
+  margin-bottom: 1.1cqw;
+}
+
+.pricingSubhead {
+  margin: 0;
+  color: #44120c;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.28cqw;
+  line-height: 1.5;
+}
+
+.priceUnit {
+  color: rgba(68, 18, 12, 0.68);
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.9cqw;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.priceTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+}
+
+.priceTable thead th {
+  padding: 0.95cqw 0.5cqw;
+  border-top: 1px solid rgba(0, 0, 0, 0.28);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
+  color: #44120c;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 0.9cqw;
+  line-height: 1.45;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.priceTable thead th:first-child,
+.priceTable tbody th {
+  text-align: right;
+}
+
+.priceTable tbody th {
+  padding: 1.05cqw 0.5cqw;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  color: #44120c;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 500;
+  font-size: 1.02cqw;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.priceTable tbody td {
+  padding: 1.05cqw 0.5cqw;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  color: rgba(0, 0, 0, 0.78);
+  font-size: 1.05cqw;
+  line-height: 1.45;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.priceTable tbody tr:last-child th,
+.priceTable tbody tr:last-child td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+.priceTable .priceEmpty {
+  color: rgba(0, 0, 0, 0.32);
+}
+
+.mobilePriceList {
+  display: none;
+}
+
+.paymentGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paymentCard {
+  padding: 1.2cqw 1.25cqw;
+  border: 1px solid rgba(0, 0, 0, 0.17);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.paymentLabel {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.6);
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.88cqw;
+  line-height: 1.5;
+}
+
+.paymentValue {
+  margin: 0.2cqw 0 0;
+  color: #44120c;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 500;
+  font-size: 1.5cqw;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.paymentUnit {
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.78em;
+  font-weight: 400;
+}
+
+.paymentLabelDown {
+  margin-top: 0.9cqw;
+  padding-top: 0.75cqw;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.pricingNote {
+  margin: 2.1cqw 0 0;
+  color: rgba(0, 0, 0, 0.58);
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.86cqw;
+  line-height: 1.6;
+}
+
 /* ---------- detail: location ---------- */
 .locationGrid {
   display: grid;
@@ -1161,6 +1312,118 @@
   .unitsNote {
     margin-top: 16px;
     font-size: 15.5px;
+  }
+
+  /* pricing */
+  .pricingGrid {
+    display: block;
+  }
+
+  .pricingBlock + .pricingBlock {
+    margin-top: 28px;
+  }
+
+  .pricingBlockHead {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pricingSubhead {
+    font-size: 17.5px;
+  }
+
+  .priceUnit {
+    font-size: 14px;
+  }
+
+  .priceTable {
+    display: none;
+  }
+
+  .mobilePriceList {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .mobilePriceCard {
+    padding: 14px 14px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .mobilePriceFloor {
+    margin: 0 0 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.16);
+    color: #44120c;
+    font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .mobilePriceRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin: 0;
+  }
+
+  .mobilePriceLoc {
+    min-width: 0;
+  }
+
+  .mobilePriceLocLabel {
+    display: block;
+    color: rgba(0, 0, 0, 0.58);
+    font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .mobilePriceLocValue {
+    display: block;
+    margin: 2px 0 0;
+    color: #44120c;
+    font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .paymentGrid {
+    gap: 10px;
+  }
+
+  .paymentCard {
+    padding: 14px 13px;
+  }
+
+  .paymentLabel {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .paymentValue {
+    margin-top: 4px;
+    font-size: 22px;
+    line-height: 1.35;
+  }
+
+  .paymentUnit {
+    font-size: 14px;
+  }
+
+  .paymentLabelDown {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .pricingNote {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.6;
   }
 
   /* location */

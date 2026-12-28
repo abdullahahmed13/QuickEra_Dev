@@ -10,6 +10,7 @@ import MapViewer from "@/components/MapViewer";
 import GoogleMap from "@/components/GoogleMap";
 import PageHero from "@/components/PageHero";
 import ProjectDetailSpreads from "@/components/ProjectDetailSpreads";
+import ProjectPricing from "@/components/ProjectPricing";
 import SiteImage from "@/components/SiteImage";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -53,6 +54,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
     ["site-map", sections.siteMap],
     ["commercial", sections.commercial],
     ["medical", sections.medical],
+    ["pricing", sections.pricing],
     ["amenities", sections.amenities],
     ["location", sections.location],
   ] as const;
@@ -149,6 +151,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
           <SectionHeading eyebrow={dict.common.labels.medical} title={sections.medical} body={dict.projects.medicalIntro} />
           <div className="mt-8"><UnitTable units={project.medicalUnits} locale={locale} dict={dict} projectSlug={project.slug} /></div>
           <p className="mt-4 text-[0.75rem] text-ink/75">{dict.projects.unitsNote}</p>
+        </div>
+      </section>
+
+      <section id="pricing" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
+        <div className="wrap">
+          <SectionHeading eyebrow={dict.projects.pricingEyebrow} title={dict.projects.pricingTitle} body={dict.projects.pricingBody} />
+          <ProjectPricing pricing={project.pricing} locale={locale} dict={dict} variant="default" />
         </div>
       </section>
 
