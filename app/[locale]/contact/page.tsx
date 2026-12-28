@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ContactSpreads from "@/components/ContactSpreads";
 import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import LeadForm, { type LeadType } from "@/components/LeadForm";
@@ -31,6 +32,8 @@ export default async function ContactPage({
   const sp = await searchParams;
   const requested = typeof sp.type === "string" ? sp.type : "contact";
   const type: LeadType = (allowed as string[]).includes(requested) ? (requested as LeadType) : "contact";
+
+  if (locale === "ar") return <ContactSpreads locale={locale} dict={dict} type={type} />;
 
   return (
     <>

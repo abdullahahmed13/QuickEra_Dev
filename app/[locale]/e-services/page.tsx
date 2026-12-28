@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import CTAButton from "@/components/CTAButton";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import { config } from "@/lib/config";
 import { localeParams, resolvePage } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function EServicesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, dict } = await resolvePage(params);
   const base = `/${locale}`;
+  if (!config.eservicesEnabled) redirect(base);
   const links: (string | null)[] = [
     `${base}/contact?type=enquiry`,
     `${base}/register`,

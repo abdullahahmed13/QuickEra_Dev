@@ -23,7 +23,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
     { label: dict.nav.eservices, href: "/e-services" },
     { label: dict.nav.media, href: "/media" },
     { label: dict.nav.contact, href: "/contact" },
-  ];
+  ].filter((item) => item.href !== "/e-services" || config.eservicesEnabled);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";

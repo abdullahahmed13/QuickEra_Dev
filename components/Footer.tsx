@@ -18,7 +18,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
     { label: dict.nav.eservices, href: "/e-services" },
     { label: dict.nav.media, href: "/media" },
     { label: dict.nav.contact, href: "/contact" },
-  ];
+  ].filter((item) => item.href !== "/e-services" || config.eservicesEnabled);
   return (
     <footer className="section-dark bg-[#272727] pt-16 text-white sm:pt-20">
       <div className="wrap">

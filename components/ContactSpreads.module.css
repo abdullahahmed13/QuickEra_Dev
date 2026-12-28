@@ -1,0 +1,276 @@
+/* Contact page editorial spreads, sharing the base theme in ProjectSpreads.module.css. */
+
+.btnIcon {
+  flex: none;
+  width: 1.15cqw;
+  height: 1.15cqw;
+}
+
+.officesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5cqw;
+}
+
+.officeCard {
+  min-width: 0;
+  padding: 1.6cqw 1.7cqw;
+  border: 1px solid rgba(224, 222, 220, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.officeNum {
+  display: block;
+  color: #b6952f;
+  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 0.95cqw;
+  line-height: 1;
+}
+
+.officeName {
+  margin: 0.55cqw 0 0;
+  color: #eaddb8;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 500;
+  font-size: 1.45cqw;
+  line-height: 1.4;
+}
+
+.officeAddress {
+  margin: 0.85cqw 0 0;
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.98cqw;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.officeContacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6cqw 1.4cqw;
+  margin-top: 1.1cqw;
+}
+
+.officeContactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45cqw;
+  color: #eaddb8;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.95cqw;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.officeContactLink:hover {
+  color: #b6952f;
+}
+
+.officeContactLink svg {
+  flex: none;
+  width: 1.05cqw;
+  height: 1.05cqw;
+  color: #b6952f;
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  margin-top: 1.2cqw;
+  padding-bottom: 0.25cqw;
+  border-bottom: 1px solid rgba(182, 149, 47, 0.45);
+  color: #b6952f;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 0.9cqw;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.mapLink:hover {
+  color: #eaddb8;
+  border-color: #eaddb8;
+}
+
+.mapLink svg {
+  flex: none;
+  width: 1cqw;
+  height: 1cqw;
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 2.4cqw 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(224, 222, 220, 0.25);
+  border-bottom: 1px solid rgba(224, 222, 220, 0.25);
+}
+
+.channel {
+  min-width: 0;
+  padding: 1.2cqw 1.3cqw;
+}
+
+.channel + .channel {
+  border-inline-start: 1px solid rgba(224, 222, 220, 0.2);
+}
+
+.channelLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+  margin: 0;
+  color: #b6952f;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 0.95cqw;
+  line-height: 1.5;
+}
+
+.channelLabel svg {
+  flex: none;
+  width: 1.05cqw;
+  height: 1.05cqw;
+}
+
+.channelValue {
+  margin-top: 0.55cqw;
+  color: #e0dedc;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 1.35cqw;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.channelValue a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.channelValue a:hover {
+  color: #eaddb8;
+}
+
+@media (max-width: 1099px) {
+  .btnIcon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .officesGrid {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .officeCard {
+    padding: 18px 16px;
+  }
+
+  .officeCard + .officeCard {
+    margin-top: 14px;
+  }
+
+  .officeNum {
+    font-size: 14px;
+  }
+
+  .officeName {
+    margin-top: 8px;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .officeAddress {
+    margin-top: 12px;
+    font-size: 17.5px;
+    line-height: 1.75;
+  }
+
+  .officeContacts {
+    gap: 10px 18px;
+    margin-top: 16px;
+  }
+
+  .officeContactLink {
+    gap: 8px;
+    font-size: 16px;
+  }
+
+  .officeContactLink svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .mapLink {
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 16px;
+  }
+
+  .mapLink svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 24px;
+  }
+
+  .channel {
+    padding: 14px 12px;
+  }
+
+  .channel + .channel {
+    border-inline-start: none;
+  }
+
+  .channel:nth-child(even) {
+    border-inline-start: 1px solid rgba(224, 222, 220, 0.2);
+  }
+
+  .channel:nth-child(n + 3) {
+    border-top: 1px solid rgba(224, 222, 220, 0.2);
+  }
+
+  .channelLabel {
+    gap: 8px;
+    font-size: 15.5px;
+  }
+
+  .channelLabel svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .channelValue {
+    margin-top: 6px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .channels {
+    grid-template-columns: 1fr;
+  }
+
+  .channel:nth-child(even) {
+    border-inline-start: none;
+  }
+
+  .channel + .channel {
+    border-top: 1px solid rgba(224, 222, 220, 0.2);
+  }
+
+  .channelValue {
+    font-size: 18px;
+  }
+}

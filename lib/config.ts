@@ -13,6 +13,7 @@ export const config = {
   },
   comingSoon: false, // set to false at launch
   englishEnabled: false, // set to true to reopen the English version
+  eservicesEnabled: false, // set to true to restore E-Services links and page
   defaultLocale: "ar" as const,
   defaultCountry: "EG",
   defaultCurrency: "EGP",

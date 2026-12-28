@@ -4,7 +4,7 @@ import { enabledLocales } from "@/lib/locale";
 import { articles } from "@/lib/media";
 import { projects } from "@/lib/projects";
 
-const paths = [
+const basePaths = [
   "",
   "/our-story",
   "/experience",
@@ -19,6 +19,8 @@ const paths = [
   ...projects.map((p) => `/projects/${p.slug}`),
   ...articles.map((a) => `/media/${a.slug}`),
 ];
+
+const paths = basePaths.filter((path) => path !== "/e-services" || config.eservicesEnabled);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-01T00:00:00+03:00");

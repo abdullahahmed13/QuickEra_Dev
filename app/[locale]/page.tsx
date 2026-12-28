@@ -9,6 +9,7 @@ import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { formatDate } from "@/lib/format";
+import { config } from "@/lib/config";
 import { articles } from "@/lib/media";
 import { localeParams, resolvePage } from "@/lib/page";
 import { projects } from "@/lib/projects";
@@ -116,6 +117,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {config.eservicesEnabled && (
       <section className="bg-grey py-20 sm:py-24 lg:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
@@ -141,6 +143,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </ul>
         </div>
       </section>
+      )}
 
       <section className="bg-grey py-20 sm:py-24 lg:py-28">
         <div className="wrap">
