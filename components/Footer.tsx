@@ -20,7 +20,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
     { label: dict.nav.contact, href: "/contact" },
   ];
   return (
-    <footer className="section-dark bg-ink pt-16 text-beige sm:pt-20">
+    <footer className="section-dark bg-[#272727] pt-16 text-white sm:pt-20">
       <div className="wrap">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1fr]">
           <div>
@@ -31,10 +31,10 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
                 width={1406}
                 height={385}
                 sizes="200px"
-                className="h-11 w-auto"
+                className="h-11 w-auto brightness-0 invert"
               />
             </Link>
-            <p className="body-copy mt-6 max-w-sm text-beige/70">{dict.common.footer.about}</p>
+            <p className="body-copy mt-6 max-w-sm text-white/70">{dict.common.footer.about}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {config.contactLinks.map((link) => (
                 <a
@@ -44,7 +44,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
                   rel={link.external ? "noopener noreferrer" : undefined}
                   aria-label={link.label[locale]}
                   title={link.label[locale]}
-                  className="flex h-11 items-center gap-2 border border-beige/25 px-3 text-[0.68rem] font-medium text-beige/70 transition-colors hover:border-gold hover:text-beige"
+                  className="flex h-11 items-center gap-2 border border-white/25 px-3 text-[0.68rem] font-medium text-white/70 transition-colors hover:border-white hover:text-white"
                 >
                   <Icon name={link.icon} className="h-4 w-4" />
                   <span>{link.short[locale]}</span>
@@ -60,7 +60,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
                   rel="noopener noreferrer"
                   aria-label={social.label}
                   title={social.label}
-                  className="flex h-10 w-10 items-center justify-center border border-beige/25 text-beige/70 transition-colors hover:border-gold hover:text-gold"
+                  className="flex h-10 w-10 items-center justify-center border border-white/25 text-white/70 transition-colors hover:border-white hover:text-white"
                 >
                   <SocialIcon name={social.id} className="h-4 w-4" />
                 </a>
@@ -69,48 +69,48 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           </div>
 
           <nav aria-label={dict.common.footer.quickLinks}>
-            <h2 className="eyebrow text-beige/55">{dict.common.footer.quickLinks}</h2>
-            <ul className="mt-5 space-y-2.5 text-[0.9rem] text-beige/75">
-              <li><Link className="hover:text-beige" href={base}>{dict.nav.home}</Link></li>
-              {quick.map((q) => <li key={q.href}><Link className="hover:text-beige" href={`${base}${q.href}`}>{q.label}</Link></li>)}
-              <li><Link className="hover:text-beige" href={`${base}/register`}>{dict.common.register}</Link></li>
+            <h2 className="eyebrow text-white/55">{dict.common.footer.quickLinks}</h2>
+            <ul className="mt-5 space-y-2.5 text-[0.9rem] text-white/75">
+              <li><Link className="hover:text-white" href={base}>{dict.nav.home}</Link></li>
+              {quick.map((q) => <li key={q.href}><Link className="hover:text-white" href={`${base}${q.href}`}>{q.label}</Link></li>)}
+              <li><Link className="hover:text-white" href={`${base}/register`}>{dict.common.register}</Link></li>
             </ul>
           </nav>
 
           <nav aria-label={dict.common.footer.ourProjects}>
-            <h2 className="eyebrow text-beige/55">{dict.common.footer.ourProjects}</h2>
-            <ul className="mt-5 space-y-2.5 text-[0.9rem] text-beige/75">
+            <h2 className="eyebrow text-white/55">{dict.common.footer.ourProjects}</h2>
+            <ul className="mt-5 space-y-2.5 text-[0.9rem] text-white/75">
               {projects.map((p) => (
-                <li key={p.slug}><Link className="hover:text-beige" href={`${base}/projects/${p.slug}`}>{p.name[locale]}</Link></li>
+                <li key={p.slug}><Link className="hover:text-white" href={`${base}/projects/${p.slug}`}>{p.name[locale]}</Link></li>
               ))}
-              <li><Link className="hover:text-beige" href={`${base}/projects`}>{dict.common.viewAll}</Link></li>
+              <li><Link className="hover:text-white" href={`${base}/projects`}>{dict.common.viewAll}</Link></li>
             </ul>
           </nav>
 
           <div>
-            <h2 className="eyebrow text-beige/55">{dict.common.footer.contact}</h2>
-            <ul className="mt-5 space-y-3 text-[0.9rem] text-beige/75">
-              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><span>{config.address[locale]}</span></li>
-              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><span className="whitespace-pre-line">{config.offices[1].address[locale]}</span></li>
-              <li className="flex gap-2.5"><Icon name="phone" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><TrackedLink href={config.phoneHref} event="call_click" locale={locale} className="hover:text-beige">{ltrIsolate(config.phone)}</TrackedLink></li>
-              <li className="flex gap-2.5"><Icon name="whatsapp" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><TrackedLink href={config.whatsappHref} event="whatsapp_click" locale={locale} className="hover:text-beige" target="_blank" rel="noopener noreferrer">{ltrIsolate(config.whatsapp)}</TrackedLink></li>
-              <li className="flex gap-2.5"><Icon name="mail" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><a href={`mailto:${config.email}`} className="break-all hover:text-beige">{config.email}</a></li>
-              <li className="flex gap-2.5"><Icon name="clock" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-olive" /><span>{config.hours[locale]}</span></li>
+            <h2 className="eyebrow text-white/55">{dict.common.footer.contact}</h2>
+            <ul className="mt-5 space-y-3 text-[0.9rem] text-white/75">
+              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><span>{config.address[locale]}</span></li>
+              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><span className="whitespace-pre-line">{config.offices[1].address[locale]}</span></li>
+              <li className="flex gap-2.5"><Icon name="phone" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><TrackedLink href={config.phoneHref} event="call_click" locale={locale} className="hover:text-white">{ltrIsolate(config.phone)}</TrackedLink></li>
+              <li className="flex gap-2.5"><Icon name="whatsapp" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><TrackedLink href={config.whatsappHref} event="whatsapp_click" locale={locale} className="hover:text-white" target="_blank" rel="noopener noreferrer">{ltrIsolate(config.whatsapp)}</TrackedLink></li>
+              <li className="flex gap-2.5"><Icon name="mail" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><a href={`mailto:${config.email}`} className="break-all hover:text-white">{config.email}</a></li>
+              <li className="flex gap-2.5"><Icon name="clock" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><span>{config.hours[locale]}</span></li>
             </ul>
           </div>
         </div>
 
       </div>
-      <div className="mt-14 border-t border-beige/15 bg-ink py-6">
-        <div className="wrap flex flex-col gap-4 text-[0.8rem] text-beige/60 md:flex-row md:items-center md:justify-between">
+      <div className="mt-14 border-t border-white/15 bg-[#272727] py-6">
+        <div className="wrap flex flex-col gap-4 text-[0.8rem] text-white/60 md:flex-row md:items-center md:justify-between">
           <p>
             {dict.common.footer.groupLine}{" "}
-            <a href={config.group.url} target="_blank" rel="noopener noreferrer" className="link-underline text-beige/85">{dict.common.footer.groupLink}</a>
+            <a href={config.group.url} target="_blank" rel="noopener noreferrer" className="link-underline text-white/85">{dict.common.footer.groupLink}</a>
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href={`${base}/privacy`} className="hover:text-beige">{dict.common.footer.privacy}</Link>
-            <Link href={`${base}/terms`} className="hover:text-beige">{dict.common.footer.terms}</Link>
-            <span className="text-beige/60">{dict.common.footer.copyright}</span>
+            <Link href={`${base}/privacy`} className="hover:text-white">{dict.common.footer.privacy}</Link>
+            <Link href={`${base}/terms`} className="hover:text-white">{dict.common.footer.terms}</Link>
+            <span className="text-white/60">{dict.common.footer.copyright}</span>
           </div>
         </div>
       </div>
