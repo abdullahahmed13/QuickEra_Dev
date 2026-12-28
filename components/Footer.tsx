@@ -11,6 +11,8 @@ import TrackedLink from "./TrackedLink";
 
 export default function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const base = `/${locale}`;
+  const mainHref = config.homeEnabled ? base : `${base}/our-story`;
+  const mainLabel = config.homeEnabled ? dict.nav.home : dict.nav.story;
   const quick = [
     { label: dict.nav.story, href: "/our-story" },
     { label: dict.nav.experience, href: "/experience" },
@@ -24,7 +26,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
       <div className="wrap">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1fr]">
           <div>
-            <Link href={base} className="inline-flex" aria-label={`${config.brand.short.en} — ${dict.nav.home}`}>
+            <Link href={mainHref} className="inline-flex" aria-label={`${config.brand.short.en} — ${mainLabel}`}>
               <Image
                 src="/images/brand/quick-era-logo-light.png"
                 alt={`${config.brand.short.en} ${config.brand.descriptor}`}
@@ -71,7 +73,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           <nav aria-label={dict.common.footer.quickLinks}>
             <h2 className="eyebrow text-white/55">{dict.common.footer.quickLinks}</h2>
             <ul className="mt-5 space-y-2.5 text-[0.9rem] text-white/75">
-              <li><Link className="hover:text-white" href={base}>{dict.nav.home}</Link></li>
+              {config.homeEnabled && <li><Link className="hover:text-white" href={base}>{dict.nav.home}</Link></li>}
               {quick.map((q) => <li key={q.href}><Link className="hover:text-white" href={`${base}${q.href}`}>{q.label}</Link></li>)}
               <li><Link className="hover:text-white" href={`${base}/register`}>{dict.common.register}</Link></li>
             </ul>

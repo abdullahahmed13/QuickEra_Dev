@@ -14,6 +14,7 @@ export const config = {
   comingSoon: false, // set to false at launch
   englishEnabled: false, // set to true to reopen the English version
   eservicesEnabled: false, // set to true to restore E-Services links and page
+  homeEnabled: false, // set to true to restore the home page; Our Story is the main page for now
   defaultLocale: "ar" as const,
   defaultCountry: "EG",
   defaultCurrency: "EGP",

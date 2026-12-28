@@ -5,7 +5,7 @@ export function proxy(request: Request) {
   const url = new URL(request.url);
 
   if (url.pathname === "/") {
-    return NextResponse.redirect(new URL("/ar", url));
+    return NextResponse.redirect(new URL(siteConfig.homeEnabled ? "/ar" : "/ar/our-story", url));
   }
 
   const isEnglish = url.pathname === "/en" || url.pathname.startsWith("/en/");

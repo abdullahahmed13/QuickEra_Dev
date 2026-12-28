@@ -15,8 +15,10 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const base = `/${locale}`;
+  const mainHref = config.homeEnabled ? base : `${base}/our-story`;
+  const mainLabel = config.homeEnabled ? dict.nav.home : dict.nav.story;
   const items = [
-    { label: dict.nav.home, href: "" },
+    ...(config.homeEnabled ? [{ label: dict.nav.home, href: "" }] : []),
     { label: dict.nav.story, href: "/our-story" },
     { label: dict.nav.experience, href: "/experience" },
     { label: dict.nav.foundation, href: "/foundation" },
@@ -24,6 +26,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
     { label: dict.nav.media, href: "/media" },
     { label: dict.nav.contact, href: "/contact" },
   ].filter((item) => item.href !== "/e-services" || config.eservicesEnabled);
+  const leadingCount = config.homeEnabled ? 4 : 3;
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -46,7 +49,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
     <>
       <header className="sticky top-0 z-50 border-b border-ink/10 bg-grey">
         <div className="wrap flex h-[76px] items-center justify-between gap-6">
-          <Link href={base} className="flex items-center" aria-label={`${config.brand.short.en} — ${dict.nav.home}`}>
+          <Link href={mainHref} className="flex items-center" aria-label={`${config.brand.short.en} — ${mainLabel}`}>
             <Image
               src="/images/brand/quick-era-logo-ink.png"
               alt={`${config.brand.short.en} ${config.brand.descriptor}`}
@@ -58,8 +61,8 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
             />
           </Link>
 
-          <nav aria-label={dict.nav.home} className="hidden items-center gap-5 min-[1400px]:flex">
-            {items.slice(0, 4).map((item) => (
+          <nav aria-label={dict.common.menu} className="hidden items-center gap-5 min-[1400px]:flex">
+            {items.slice(0, leadingCount).map((item) => (
               <Link key={item.href} href={`${base}${item.href}`} className={`link-underline py-2 ${navText} font-bold transition-colors ${isActive(item.href) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80 hover:text-ink"}`}>
                 {item.label}
               </Link>
@@ -80,7 +83,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
                 </div>
               </details>
             </div>
-            {items.slice(4).map((item) => (
+            {items.slice(leadingCount).map((item) => (
               <Link key={item.href} href={`${base}${item.href}`} className={`link-underline py-2 ${navText} font-bold transition-colors ${isActive(item.href) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80 hover:text-ink"}`}>
                 {item.label}
               </Link>
@@ -104,7 +107,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
           <button type="button" onClick={() => setOpen(false)} className="px-2 py-3 text-[0.75rem] uppercase tracking-[0.08em]">{dict.common.close} ✕</button>
         </div>
         <nav aria-label={dict.common.menu} className="wrap mt-6 flex h-[calc(100svh-110px)] flex-col overflow-y-auto pb-16">
-          {items.slice(0, 4).map((item) => (
+          {items.slice(0, leadingCount).map((item) => (
             <Link key={item.href} href={`${base}${item.href}`} onClick={() => setOpen(false)} className="border-b border-beige/15 py-4 font-display text-[1.6rem] leading-tight">
               {item.label}
             </Link>
@@ -115,7 +118,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
               {p.name[locale]}
             </Link>
           ))}
-          {items.slice(4).map((item) => (
+          {items.slice(leadingCount).map((item) => (
             <Link key={item.href} href={`${base}${item.href}`} onClick={() => setOpen(false)} className="border-b border-beige/15 py-4 font-display text-[1.6rem] leading-tight">
               {item.label}
             </Link>

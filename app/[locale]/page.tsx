@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import CTAButton from "@/components/CTAButton";
 import CountUp from "@/components/CountUp";
 import LogoMarquee from "@/components/LogoMarquee";
@@ -19,11 +20,15 @@ export const generateStaticParams = localeParams;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale, dict } = await resolvePage(params);
+  if (!config.homeEnabled) {
+    return pageMetadata({ locale, path: "/our-story", title: dict.story.hero.title, description: dict.story.who.paragraphs[0] });
+  }
   return pageMetadata({ locale, path: "", title: `${dict.meta.siteName} — ${dict.meta.tagline}`, description: dict.meta.description });
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, dict } = await resolvePage(params);
+  if (!config.homeEnabled) redirect(`/${locale}/our-story`);
   const base = `/${locale}`;
 
   return (

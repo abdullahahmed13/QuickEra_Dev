@@ -5,7 +5,7 @@ import { articles } from "@/lib/media";
 import { projects } from "@/lib/projects";
 
 const basePaths = [
-  "",
+  ...(config.homeEnabled ? [""] : []),
   "/our-story",
   "/experience",
   "/foundation",
