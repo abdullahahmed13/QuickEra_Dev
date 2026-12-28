@@ -215,6 +215,17 @@ body {
   text-align: justify;
   text-align-last: right;
 }
+@media (max-width: 1099px) {
+  [dir="rtl"] .chairman-lead {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  [dir="rtl"] .chairman-body p {
+    font-size: 1.09375rem;
+    line-height: 1.8;
+    text-align: right;
+  }
+}
 
 .eyebrow {
   display: inline-block;

@@ -44,7 +44,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-ink/10 bg-grey/95 supports-[backdrop-filter]:bg-grey/80">
+      <header className="sticky top-0 z-50 border-b border-ink/10 bg-grey">
         <div className="wrap flex h-[76px] items-center justify-between gap-6">
           <Link href={base} className="flex items-center" aria-label={`${config.brand.short.en} — ${dict.nav.home}`}>
             <Image

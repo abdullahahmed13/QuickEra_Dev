@@ -135,7 +135,7 @@
   width: 35.2cqw;
   color: #e0dedc;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.90cqw;
+  font-size: 0.94cqw;
   line-height: 1.15;
   text-align: right;
   direction: rtl;
@@ -261,7 +261,7 @@
     width: auto;
     padding: 0 16px;
     transform: none;
-    font-size: 13.5px;
+    font-size: 14.5px;
     line-height: 1.5;
     white-space: normal;
   }
@@ -271,7 +271,7 @@
     position: static;
     width: auto;
     margin-top: 28px;
-    font-size: 16.5px;
+    font-size: 17.5px;
     line-height: 1.75;
   }
 
