@@ -165,16 +165,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </div>
       </section>
-
-      <section className="section-dark bg-ink py-20 text-beige sm:py-24 lg:py-28">
-        <div className="wrap flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading eyebrow={dict.home.cta.eyebrow} title={dict.home.cta.title} body={dict.home.cta.body} tone="dark" />
-          <div className="flex flex-wrap gap-3">
-            <CTAButton href={`${base}/register`}>{dict.common.registerInterest}</CTAButton>
-            <CTAButton href={`${base}/contact`} variant="outline" className="!border-beige/40 !text-beige hover:!border-beige hover:!bg-beige hover:!text-ink">{dict.nav.contact}</CTAButton>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

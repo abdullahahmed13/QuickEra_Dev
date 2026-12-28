@@ -90,13 +90,13 @@
   z-index: 2;
   color: #e0dedc;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.82cqw;
+  font-size: 0.90cqw;
   line-height: 1.17;
   text-align: right;
   direction: rtl;
 }
 
-.rightBody { right: 14.1cqw; width: 33.8cqw; }
+.rightBody { right: 13.2cqw; width: 35.9cqw; }
 .leftBody { right: 52.15cqw; width: 30.6cqw; }
 
 .rightBody p,
@@ -336,11 +336,11 @@
     position: static;
     margin: 4px 0 0;
     transform: none;
-    font-size: 13px;
+    font-size: 14px;
     white-space: normal;
   }
 
-  .captionZarid { font-size: 12.5px; }
+  .captionZarid { font-size: 13.5px; }
 
   .rightEyebrow,
   .leftEyebrow {
@@ -360,7 +360,7 @@
     position: static;
     width: auto;
     margin-top: 16px;
-    font-size: 15.2px;
+    font-size: 17.5px;
     line-height: 1.75;
   }
 
@@ -374,7 +374,7 @@
     position: static;
     width: auto;
     margin-top: 16px;
-    font-size: 15.2px;
+    font-size: 17.5px;
     line-height: 1.75;
   }
 
@@ -469,18 +469,18 @@
 
   .cardTitle {
     margin-top: 8px;
-    font-size: 15.5px;
+    font-size: 16px;
   }
 
-  .cardSmall { font-size: 11px; }
+  .cardSmall { font-size: 12px; }
 
   .cardDetails {
     margin-top: 6px;
-    font-size: 13.5px;
+    font-size: 14.5px;
     line-height: 1.6;
   }
 
-  .latinCard { font-size: 14px; }
+  .latinCard { font-size: 15px; }
 }
 
 @media (max-width: 599px) {
@@ -509,7 +509,8 @@
 
 @media (max-width: 1099px) {
   .cardTitleCompact {
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 1.25;
   }
 }
 
@@ -551,7 +552,7 @@
   z-index: 2;
   color: #000;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.82cqw;
+  font-size: 0.90cqw;
   line-height: 1.17;
   text-align: right;
   direction: rtl;
@@ -593,7 +594,7 @@
   margin: 0;
   color: #000;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.94cqw;
+  font-size: 1.02cqw;
   line-height: 1.4;
   text-align: right;
   direction: rtl;
@@ -687,11 +688,11 @@
   position: absolute;
   top: 12.88cqw;
   right: 19.96cqw;
-  width: 21.5cqw;
+  width: 24.5cqw;
   z-index: 2;
   color: #e0dedc;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.82cqw;
+  font-size: 0.90cqw;
   line-height: 1.17;
   text-align: right;
   direction: rtl;
@@ -718,11 +719,11 @@
   position: absolute;
   top: 9.13cqw;
   right: 66.53cqw;
-  width: 28.6cqw;
+  width: 30.5cqw;
   z-index: 2;
   color: #e0dedc;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.82cqw;
+  font-size: 0.89cqw;
   line-height: 1.17;
   text-align: right;
   direction: rtl;
@@ -808,7 +809,7 @@
   margin: 0;
   color: #e0dedc;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.95cqw;
+  font-size: 1.02cqw;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -858,7 +859,7 @@
     order: 5;
     width: auto;
     margin-top: 20px;
-    font-size: 15.2px;
+    font-size: 17.5px;
     line-height: 1.75;
   }
 
@@ -915,7 +916,7 @@
   .tagDescription {
     position: static;
     margin-top: 4px;
-    font-size: 13.5px;
+    font-size: 15.5px;
     white-space: normal;
   }
 
@@ -940,7 +941,7 @@
     order: 7;
     width: auto;
     margin-top: 16px;
-    font-size: 15.2px;
+    font-size: 17.5px;
     line-height: 1.75;
   }
 
@@ -981,7 +982,7 @@
     position: static;
     order: 9;
     margin-top: 8px;
-    font-size: 13.5px;
+    font-size: 15.5px;
     white-space: normal;
   }
 
