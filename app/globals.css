@@ -94,13 +94,10 @@ body {
   .story-hero .founder-copy {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     min-height: calc(100svh - 77px);
     padding-top: 0.75cqw;
     padding-bottom: 0.75cqw;
-  }
-
-  .story-hero .founder-copy > :last-child {
-    margin-top: auto;
   }
 }
 
