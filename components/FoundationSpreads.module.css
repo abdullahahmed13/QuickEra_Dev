@@ -53,7 +53,7 @@
   z-index: 2;
   color: #000;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.79cqw;
+  font-size: 0.88cqw;
   line-height: 1.17;
   text-align: right;
   direction: rtl;
@@ -103,7 +103,7 @@
   z-index: 2;
   color: #e0dedc;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.79cqw;
+  font-size: 0.88cqw;
   line-height: 1.17;
   text-align: right;
   direction: rtl;
@@ -164,7 +164,7 @@
   z-index: 2;
   color: #000;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.79cqw;
+  font-size: 0.88cqw;
   line-height: 1.17;
   text-align: right;
   direction: rtl;
@@ -212,7 +212,7 @@
   margin: 0;
   color: #000;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.79cqw;
+  font-size: 0.88cqw;
   line-height: 1.17;
   text-align: right;
 }
@@ -285,7 +285,7 @@
     position: static;
     width: auto;
     margin-top: 20px;
-    font-size: 15.2px;
+    font-size: 16.5px;
     line-height: 1.75;
   }
 
@@ -315,7 +315,7 @@
 
   .valueTitle { font-size: 17px; }
   .valueRule { width: 60px; margin: 2px 0; }
-  .valueBody { font-size: 14.5px; line-height: 1.7; }
+  .valueBody { font-size: 15.5px; line-height: 1.7; }
 }
 
 .latin {
