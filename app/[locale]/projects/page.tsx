@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ProjectCard from "@/components/ProjectCard";
+import ProjectsSpreads from "@/components/ProjectsSpreads";
 import ProjectSlider from "@/components/ProjectSlider";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, dict } = await resolvePage(params);
+  if (locale === "ar") return <ProjectsSpreads locale={locale} dict={dict} />;
   return (
     <>
       <PageHero eyebrow={dict.projects.eyebrow} title={dict.projects.title} lead={dict.projects.lead} imageLabel={dict.projects.imageLabel} image="/images/experience/construction.jpg" />

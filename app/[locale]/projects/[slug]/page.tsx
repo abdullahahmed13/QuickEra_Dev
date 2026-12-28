@@ -9,6 +9,7 @@ import LeadForm from "@/components/LeadForm";
 import MapViewer from "@/components/MapViewer";
 import GoogleMap from "@/components/GoogleMap";
 import PageHero from "@/components/PageHero";
+import ProjectDetailSpreads from "@/components/ProjectDetailSpreads";
 import SiteImage from "@/components/SiteImage";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -38,6 +39,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
+  if (locale === "ar") {
+    const index = projects.findIndex((item) => item.slug === project.slug);
+    return <ProjectDetailSpreads locale={locale} dict={dict} project={project} projectIndex={index < 0 ? 0 : index} />;
+  }
   const base = `/${locale}`;
   const sections = dict.common.projectSections;
   const nav = [

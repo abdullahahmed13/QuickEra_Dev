@@ -8,12 +8,30 @@ import type { L } from "@/lib/projects";
 import Icon from "./Icon";
 import SiteImage from "./SiteImage";
 
-export default function Gallery({ items, images, thumbs, locale, dict, note }: { items: L[]; images: string[]; thumbs?: string[]; locale: Locale; dict: Dictionary; note?: string }) {
+export default function Gallery({
+  items,
+  images,
+  thumbs,
+  locale,
+  dict,
+  note,
+  variant = "default",
+}: {
+  items: L[];
+  images: string[];
+  thumbs?: string[];
+  locale: Locale;
+  dict: Dictionary;
+  note?: string;
+  variant?: "default" | "spreadLight" | "spreadDark";
+}) {
   const [open, setOpen] = useState<number | null>(null);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(6);
   const [mounted, setMounted] = useState(false);
   const count = items.length;
+  const spread = variant !== "default";
+  const dark = variant === "spreadDark";
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -51,7 +69,7 @@ export default function Gallery({ items, images, thumbs, locale, dict, note }: {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <div className={spread ? "grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-6" : "grid grid-cols-2 gap-3 md:grid-cols-3"}>
         {items.slice(0, visibleCount).map((item, idx) => (
           <button
             key={`${item[locale]}-${idx}`}
@@ -66,16 +84,21 @@ export default function Gallery({ items, images, thumbs, locale, dict, note }: {
               className="aspect-[4/3] transition-opacity group-hover:opacity-90"
               sizes="(min-width: 768px) 33vw, 50vw"
             />
+            {spread && (
+              <span className={`mt-2 block text-[0.9rem] leading-relaxed ${dark ? "text-beige/70" : "text-ink/70"}`}>{item[locale]}</span>
+            )}
           </button>
         ))}
       </div>
 
       {count > visibleCount && (
-        <div className="mt-6 flex justify-center">
+        <div className={spread ? "mt-8 flex justify-center" : "mt-6 flex justify-center"}>
           <button
             type="button"
             onClick={() => setGalleryOpen(true)}
-            className="inline-flex min-h-11 items-center justify-center gap-2 border border-ink/25 bg-beige px-5 py-2.5 text-[0.8rem] font-medium text-ink transition-colors hover:bg-ink hover:text-beige"
+            className={spread
+              ? `inline-flex min-h-11 items-center justify-center gap-2 border px-6 py-3 text-[0.85rem] font-medium transition-colors ${dark ? "border-beige/35 text-beige hover:border-gold hover:bg-gold hover:text-ink" : "border-ink/35 text-ink hover:border-ink hover:bg-ink hover:text-beige"}`
+              : "inline-flex min-h-11 items-center justify-center gap-2 border border-ink/25 bg-beige px-5 py-2.5 text-[0.8rem] font-medium text-ink transition-colors hover:bg-ink hover:text-beige"}
           >
             {dict.common.showMore}
             <span className="text-[0.7rem] tabular-nums opacity-60">+{count - visibleCount}</span>
@@ -147,7 +170,10 @@ export default function Gallery({ items, images, thumbs, locale, dict, note }: {
         document.body,
       )}
       {(note ?? dict.projects.galleryNote) && (
-        <p className="mt-4 flex items-center gap-2 text-[0.8rem] text-ink/75"><Icon name="building" className="h-4 w-4 text-olive" />{note ?? dict.projects.galleryNote}</p>
+        <p className={spread ? `mt-5 flex items-start gap-2 text-[0.86rem] leading-relaxed ${dark ? "text-beige/65" : "text-ink/70"}` : "mt-4 flex items-center gap-2 text-[0.8rem] text-ink/75"}>
+          <Icon name="building" className={spread ? "mt-0.5 h-4 w-4 shrink-0 text-gold" : "h-4 w-4 text-olive"} />
+          {note ?? dict.projects.galleryNote}
+        </p>
       )}
     </>
   );

@@ -1,0 +1,1239 @@
+/* Editorial brand-book spreads for the Arabic projects pages. */
+
+.page {
+  background: #d2d3d5;
+}
+
+.page > section + section {
+  border-top: 0;
+}
+
+.section {
+  overflow: hidden;
+}
+
+.dark {
+  background: #2a2a2a;
+  color: #e0dedc;
+}
+
+.deep {
+  background: #272727;
+  color: #e0dedc;
+}
+
+.light {
+  background: #d2d3d5;
+  color: #000;
+}
+
+.scrollAnchor {
+  scroll-margin-top: 132px;
+}
+
+/* ---------- spread shells ---------- */
+.spread {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.ratioSpread {
+  aspect-ratio: 2525 / 892;
+}
+
+.spreadInner {
+  padding: 4.4cqw 3.8cqw 4.6cqw;
+}
+
+.photoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- typography ---------- */
+.title,
+.sTitle {
+  margin: 0;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  text-align: right;
+}
+
+.title {
+  font-size: 4.16cqw;
+  line-height: 1.18;
+}
+
+.sTitle {
+  font-size: 3.6cqw;
+  line-height: 1.2;
+}
+
+.light .title,
+.light .sTitle {
+  color: #44120c;
+}
+
+.dark .title,
+.dark .sTitle,
+.deep .title,
+.deep .sTitle {
+  color: #b6952f;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+  margin: 0;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 5.45cqw;
+  height: 1px;
+  background: #b6952f;
+}
+
+.light .eyebrow {
+  color: #44120c;
+}
+
+.dark .eyebrow,
+.deep .eyebrow {
+  color: #eaddb8;
+}
+
+.eyebrowIndex {
+  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 0.92em;
+  color: #b6952f;
+}
+
+.latinName {
+  margin: 0.45cqw 0 0;
+  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 1.12cqw;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
+.light .latinName {
+  color: #44120c;
+  opacity: 0.7;
+}
+
+.dark .latinName,
+.deep .latinName {
+  color: #eaddb8;
+  opacity: 0.85;
+}
+
+.bodyText {
+  margin: 0;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.95cqw;
+  line-height: 1.4;
+  text-align: right;
+  direction: rtl;
+}
+
+.bodyText p {
+  margin: 0;
+}
+
+.bodyText p + p {
+  margin-top: 0.93cqw;
+}
+
+.light .bodyText {
+  color: #111;
+}
+
+.dark .bodyText,
+.deep .bodyText {
+  color: #e0dedc;
+}
+
+.metaLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7cqw;
+  margin: 1.15cqw 0 0;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.95cqw;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.light .metaLine {
+  color: #44120c;
+}
+
+.dark .metaLine,
+.deep .metaLine {
+  color: #eaddb8;
+}
+
+.metaDot {
+  color: #b6952f;
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+/* ---------- buttons / links ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7cqw;
+  min-height: 2.9cqw;
+  padding: 0.72cqw 1.55cqw;
+  border: 1px solid transparent;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 0.93cqw;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btnPrimary {
+  background: #b6952f;
+  border-color: #b6952f;
+  color: #272726;
+}
+
+.btnPrimary:hover {
+  background: #e0dedc;
+  border-color: #e0dedc;
+  color: #272726;
+}
+
+.light .btnPrimary {
+  background: #44120c;
+  border-color: #44120c;
+  color: #eaddb8;
+}
+
+.light .btnPrimary:hover {
+  background: #b6952f;
+  border-color: #b6952f;
+  color: #272726;
+}
+
+.btnGhost {
+  background: transparent;
+  border-color: rgba(224, 222, 220, 0.42);
+  color: #e0dedc;
+}
+
+.btnGhost:hover {
+  background: #e0dedc;
+  border-color: #e0dedc;
+  color: #272726;
+}
+
+.light .btnGhost {
+  border-color: rgba(68, 18, 12, 0.4);
+  color: #44120c;
+}
+
+.light .btnGhost:hover {
+  background: #44120c;
+  border-color: #44120c;
+  color: #eaddb8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1cqw;
+  margin-top: 1.8cqw;
+}
+
+.goldRule {
+  display: block;
+  width: 5.45cqw;
+  height: 1px;
+  margin-bottom: 1.1cqw;
+  background: #b6952f;
+}
+
+/* ---------- listing: cover spread ---------- */
+.coverText {
+  position: absolute;
+  top: 4.3cqw;
+  right: 3.8cqw;
+  z-index: 2;
+  width: 42.5cqw;
+}
+
+.coverTitle {
+  margin-top: 1.2cqw;
+}
+
+.coverLead {
+  margin-top: 1.4cqw;
+  font-size: 1.02cqw;
+  line-height: 1.5;
+}
+
+.coverText .metaLine {
+  margin-top: 1cqw;
+  font-size: 0.92cqw;
+}
+
+.indexList {
+  margin: 1.8cqw 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(224, 222, 220, 0.25);
+}
+
+.indexList li {
+  border-bottom: 1px solid rgba(224, 222, 220, 0.25);
+}
+
+.indexLink {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  padding: 0.72cqw 0;
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.98cqw;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.indexLink:hover {
+  color: #eaddb8;
+}
+
+.indexNum {
+  flex: none;
+  width: 2cqw;
+  color: #b6952f;
+  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 0.88cqw;
+}
+
+.indexName {
+  flex: 1;
+  min-width: 0;
+}
+
+.indexLatin {
+  color: #eaddb8;
+  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
+  font-size: 0.84cqw;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.coverPhoto {
+  position: absolute;
+  left: 2.14cqw;
+  top: 4.6cqw;
+  width: 45.7cqw;
+  height: 28.6cqw;
+  margin: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ---------- listing: project spread cards ---------- */
+.cardText {
+  position: absolute;
+  top: 4.3cqw;
+  right: 3.8cqw;
+  z-index: 2;
+  width: 42.5cqw;
+}
+
+.cardTitle {
+  margin-top: 1cqw;
+}
+
+.cardTagline {
+  margin-top: 1.45cqw;
+  font-size: 1.02cqw;
+  line-height: 1.5;
+}
+
+.cardActions {
+  position: absolute;
+  right: 3.8cqw;
+  bottom: 4.3cqw;
+  z-index: 2;
+}
+
+.cardPhoto {
+  position: absolute;
+  left: 2.14cqw;
+  top: 4.6cqw;
+  width: 45.7cqw;
+  height: 28.6cqw;
+  margin: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cardAlt .cardText {
+  right: auto;
+  left: 3.8cqw;
+}
+
+.cardAlt .cardActions {
+  right: auto;
+  left: 3.8cqw;
+}
+
+.cardAlt .cardPhoto {
+  left: auto;
+  right: 2.14cqw;
+}
+
+/* ---------- detail: hero spread ---------- */
+.heroText {
+  position: absolute;
+  top: 4.3cqw;
+  right: 3.8cqw;
+  z-index: 2;
+  width: 42.5cqw;
+}
+
+.crumbLink {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.crumbLink:hover {
+  color: #b6952f;
+}
+
+.crumbSep {
+  color: #b6952f;
+}
+
+.heroTitle {
+  margin-top: 1.15cqw;
+}
+
+.heroTagline {
+  margin-top: 1.6cqw;
+  font-size: 1.02cqw;
+  line-height: 1.5;
+}
+
+.heroText .actions {
+  margin-top: 1.75cqw;
+}
+
+.heroPhoto {
+  position: absolute;
+  left: 2.14cqw;
+  top: 4.6cqw;
+  width: 45.7cqw;
+  height: 28.6cqw;
+  margin: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ---------- detail: sticky section nav ---------- */
+.subnav {
+  position: sticky;
+  top: 76px;
+  z-index: 30;
+  display: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(210, 211, 213, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.subnavInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 3.8vw, 56px);
+}
+
+.subnavList {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.subnavList::-webkit-scrollbar {
+  display: none;
+}
+
+.subnavLink {
+  display: inline-block;
+  padding: 14px 0;
+  color: rgba(39, 39, 38, 0.72);
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.subnavLink:hover {
+  color: #44120c;
+  border-bottom-color: #b6952f;
+}
+
+.subnavCta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 18px;
+  background: #b6952f;
+  color: #272726;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.subnavCta:hover {
+  background: #44120c;
+  color: #eaddb8;
+}
+
+/* ---------- detail: standard spread head ---------- */
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 4.5cqw;
+  align-items: end;
+  margin-bottom: 3.2cqw;
+}
+
+.headMain {
+  min-width: 0;
+}
+
+.headMain .sTitle {
+  margin-top: 1.1cqw;
+}
+
+.headAside {
+  min-width: 0;
+}
+
+.headAside .bodyText {
+  max-width: 38cqw;
+}
+
+/* ---------- detail: overview ---------- */
+.overviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 4.5cqw;
+  align-items: start;
+}
+
+.overviewMain {
+  min-width: 0;
+}
+
+.overviewMain .title {
+  margin-top: 1.1cqw;
+}
+
+.overviewMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7cqw;
+  margin: 1.6cqw 0 0;
+  color: #eaddb8;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.95cqw;
+  line-height: 1.5;
+}
+
+.overviewAside {
+  min-width: 0;
+  padding-top: 0.4cqw;
+}
+
+.overviewDescription {
+  font-size: 1.05cqw;
+  line-height: 1.55;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 3.4cqw 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(224, 222, 220, 0.25);
+  border-bottom: 1px solid rgba(224, 222, 220, 0.25);
+}
+
+.fact {
+  padding: 1.35cqw 1.3cqw;
+}
+
+.fact + .fact {
+  border-inline-start: 1px solid rgba(224, 222, 220, 0.2);
+}
+
+.factLabel {
+  margin: 0;
+  color: #b6952f;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 0.95cqw;
+  line-height: 1.5;
+}
+
+.factValue {
+  margin: 0.55cqw 0 0;
+  color: #e0dedc;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 2.1cqw;
+  line-height: 1.35;
+}
+
+/* ---------- detail: video ---------- */
+.videoWrap {
+  width: 78cqw;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.videoFigure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 8.5;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(39, 39, 39, 0.32);
+}
+
+.playBadge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  width: 5.5cqw;
+  height: 5.5cqw;
+  border: 1px solid rgba(234, 221, 184, 0.65);
+  border-radius: 999px;
+  background: rgba(39, 39, 39, 0.48);
+  color: #eaddb8;
+}
+
+.playBadge svg {
+  width: 2cqw;
+  height: 2cqw;
+}
+
+/* ---------- detail: floor plans ---------- */
+.plansWrap {
+  width: 76cqw;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- detail: site map ---------- */
+.mapWrap {
+  width: 62cqw;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- detail: tables / component wrappers ---------- */
+.componentWrap {
+  margin-top: 0;
+}
+
+.unitsNote {
+  margin: 1.5cqw 0 0;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.95cqw;
+  line-height: 1.5;
+  color: #e0dedc;
+  opacity: 0.72;
+}
+
+/* ---------- detail: location ---------- */
+.locationGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 4.5cqw;
+  align-items: start;
+}
+
+.mapColumn {
+  min-width: 0;
+}
+
+.mapFrame {
+  border: 1px solid rgba(224, 222, 220, 0.18);
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 1.25cqw;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(182, 149, 47, 0.65);
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.95cqw;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.mapLink:hover {
+  color: #eaddb8;
+}
+
+.mapLink svg {
+  width: 1.1cqw;
+  height: 1.1cqw;
+  color: #b6952f;
+}
+
+.advantagesColumn {
+  min-width: 0;
+}
+
+.advantagesTitle {
+  margin: 0 0 1.25cqw;
+  color: #eaddb8;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.19cqw;
+  line-height: 1.5;
+}
+
+.advantageList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(224, 222, 220, 0.2);
+}
+
+.advantageItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9cqw;
+  padding: 1.05cqw 0;
+  border-bottom: 1px solid rgba(224, 222, 220, 0.18);
+  color: #e0dedc;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 1.02cqw;
+  line-height: 1.5;
+}
+
+.advantageItem svg {
+  flex: none;
+  width: 1.15cqw;
+  height: 1.15cqw;
+  margin-top: 0.25cqw;
+  color: #b6952f;
+}
+
+/* ---------- detail: enquiry ---------- */
+.enquiryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 4.5cqw;
+  align-items: start;
+}
+
+.enquiryMain {
+  min-width: 0;
+}
+
+.enquiryMain .sTitle {
+  margin-top: 1.1cqw;
+  font-size: 3.2cqw;
+}
+
+.enquiryMain .bodyText {
+  margin-top: 1.3cqw;
+  font-size: 1cqw;
+  line-height: 1.55;
+}
+
+.contactRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2cqw 2cqw;
+  margin-top: 1.7cqw;
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65cqw;
+  color: #44120c;
+  font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.95cqw;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.contactLink:hover {
+  color: #b6952f;
+}
+
+.contactLink svg {
+  width: 1.05cqw;
+  height: 1.05cqw;
+  color: #b6952f;
+}
+
+.enquiryMain .actions {
+  margin-top: 1.7cqw;
+}
+
+.formPanel {
+  min-width: 0;
+  padding: 2.1cqw;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- mobile fixed bar ---------- */
+.mobileBar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(224, 222, 220, 0.18);
+  background: rgba(39, 39, 38, 0.97);
+}
+
+.mobileBarInner {
+  display: flex;
+  gap: 8px;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.mobileCall,
+.mobileEnquire {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.mobileCall {
+  flex: 1;
+  border: 1px solid rgba(224, 222, 220, 0.3);
+  color: #e0dedc;
+}
+
+.mobileEnquire {
+  flex: 1.6;
+  background: #b6952f;
+  color: #272726;
+}
+
+/* ---------- desktop-only nav visibility ---------- */
+@media (min-width: 640px) {
+  .subnav {
+    display: block;
+  }
+}
+
+@media (max-width: 639px) {
+  .mobileBar {
+    display: block;
+  }
+
+  .detailPage {
+    padding-bottom: 78px;
+  }
+}
+
+@media (min-width: 640px) {
+  .mobileBar {
+    display: none;
+  }
+}
+
+/* ---------- mobile / tablet flow layout ---------- */
+@media (max-width: 1099px) {
+  .scrollAnchor {
+    scroll-margin-top: 96px;
+  }
+
+  .spread {
+    container-type: normal;
+  }
+
+  .ratioSpread {
+    display: flex;
+    flex-direction: column;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px 20px 28px;
+    aspect-ratio: auto;
+  }
+
+  .spreadInner {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px 20px 30px;
+  }
+
+  .title {
+    font-size: clamp(34px, 10.6vw, 50px);
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .sTitle {
+    font-size: clamp(30px, 9.4vw, 44px);
+    line-height: 1.25;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    font-size: 17.5px;
+    line-height: 1.5;
+  }
+
+  .eyebrow::before {
+    width: 40px;
+  }
+
+  .latinName {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .bodyText {
+    font-size: 17.5px;
+    line-height: 1.75;
+  }
+
+  .bodyText p + p {
+    margin-top: 1.2em;
+  }
+
+  .metaLine {
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  .btn {
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 20px;
+    font-size: 15px;
+  }
+
+  .actions {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .goldRule {
+    width: 60px;
+    margin-bottom: 12px;
+  }
+
+  /* cover */
+  .coverText,
+  .cardText,
+  .heroText {
+    position: static;
+    width: auto;
+  }
+
+  .coverTitle {
+    margin-top: 12px;
+  }
+
+  .coverLead,
+  .cardTagline,
+  .heroTagline {
+    margin-top: 16px;
+    font-size: 17.5px;
+    line-height: 1.75;
+  }
+
+  .coverText .metaLine {
+    font-size: 15.5px;
+  }
+
+  .indexList {
+    margin-top: 22px;
+  }
+
+  .indexLink {
+    gap: 10px;
+    padding: 12px 0;
+    font-size: 16.5px;
+  }
+
+  .indexNum {
+    width: 26px;
+    font-size: 13.5px;
+  }
+
+  .indexLatin {
+    display: none;
+  }
+
+  .coverPhoto,
+  .cardPhoto,
+  .heroPhoto {
+    position: static;
+    width: 100%;
+    height: auto;
+    margin-top: 24px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .cardTitle,
+  .heroTitle {
+    margin-top: 12px;
+  }
+
+  .cardActions {
+    position: static;
+    margin-top: 20px;
+  }
+
+  /* section head */
+  .sectionHead {
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  .headMain .sTitle {
+    margin-top: 12px;
+  }
+
+  .headAside {
+    margin-top: 18px;
+  }
+
+  .headAside .bodyText {
+    max-width: none;
+  }
+
+  /* overview */
+  .overviewGrid {
+    display: block;
+  }
+
+  .overviewMain .title {
+    margin-top: 12px;
+  }
+
+  .overviewMeta {
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 15.5px;
+  }
+
+  .overviewAside {
+    margin-top: 20px;
+  }
+
+  .overviewDescription {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 26px;
+  }
+
+  .fact {
+    padding: 14px 12px;
+  }
+
+  .fact:nth-child(3) {
+    border-inline-start: none;
+  }
+
+  .fact:nth-child(n + 3) {
+    border-top: 1px solid rgba(224, 222, 220, 0.2);
+  }
+
+  .factLabel {
+    font-size: 14px;
+  }
+
+  .factValue {
+    margin-top: 6px;
+    font-size: 24px;
+  }
+
+  /* video */
+  .videoWrap,
+  .plansWrap {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .videoFigure {
+    aspect-ratio: 16 / 10;
+  }
+
+  .playBadge {
+    width: 64px;
+    height: 64px;
+  }
+
+  .playBadge svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* site map */
+  .mapWrap {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .unitsNote {
+    margin-top: 16px;
+    font-size: 15.5px;
+  }
+
+  /* location */
+  .locationGrid {
+    display: block;
+  }
+
+  .mapLink {
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 15.5px;
+  }
+
+  .mapLink svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .advantagesColumn {
+    margin-top: 28px;
+  }
+
+  .advantagesTitle {
+    margin-bottom: 14px;
+    font-size: 17.5px;
+  }
+
+  .advantageItem {
+    gap: 10px;
+    padding: 13px 0;
+    font-size: 17.5px;
+    line-height: 1.7;
+  }
+
+  .advantageItem svg {
+    width: 17px;
+    height: 17px;
+    margin-top: 4px;
+  }
+
+  /* enquiry */
+  .enquiryGrid {
+    display: block;
+  }
+
+  .enquiryMain .sTitle {
+    margin-top: 12px;
+    font-size: clamp(28px, 8.6vw, 40px);
+  }
+
+  .enquiryMain .bodyText {
+    margin-top: 16px;
+    font-size: 17.5px;
+    line-height: 1.75;
+  }
+
+  .contactRow {
+    gap: 14px 22px;
+    margin-top: 20px;
+  }
+
+  .contactLink {
+    gap: 8px;
+    font-size: 16px;
+  }
+
+  .contactLink svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .formPanel {
+    margin-top: 26px;
+    padding: 18px 16px;
+  }
+}
