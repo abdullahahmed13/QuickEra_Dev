@@ -95,7 +95,6 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
               <li className="flex gap-2.5"><Icon name="phone" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><TrackedLink href={config.phoneHref} event="call_click" locale={locale} className="hover:text-white">{ltrIsolate(config.phone)}</TrackedLink></li>
               <li className="flex gap-2.5"><Icon name="whatsapp" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><TrackedLink href={config.whatsappHref} event="whatsapp_click" locale={locale} className="hover:text-white" target="_blank" rel="noopener noreferrer">{ltrIsolate(config.whatsapp)}</TrackedLink></li>
               <li className="flex gap-2.5"><Icon name="mail" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><a href={`mailto:${config.email}`} className="break-all hover:text-white">{config.email}</a></li>
-              <li className="flex gap-2.5"><Icon name="clock" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><span>{config.hours[locale]}</span></li>
             </ul>
           </div>
         </div>
