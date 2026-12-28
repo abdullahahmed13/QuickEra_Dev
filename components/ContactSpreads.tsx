@@ -46,7 +46,6 @@ export default function ContactSpreads({
     { label: dict.common.hotline, icon: "phone" },
     { label: dict.common.whatsapp, icon: "whatsapp" },
     { label: dict.common.email, icon: "mail" },
-    { label: dict.common.workingHours, icon: "clock" },
   ] as const;
 
   return (
@@ -159,7 +158,6 @@ export default function ContactSpreads({
                     </TrackedLink>
                   )}
                   {idx === 2 && <a href={`mailto:${config.email}`} dir="ltr">{config.email}</a>}
-                  {idx === 3 && <span>{config.hours[locale]}</span>}
                 </div>
               </li>
             ))}

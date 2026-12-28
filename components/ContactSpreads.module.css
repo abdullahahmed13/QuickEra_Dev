@@ -105,7 +105,7 @@
 
 .channels {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 2.4cqw 0 0;
   padding: 0;
   list-style: none;
@@ -239,6 +239,10 @@
 
   .channel:nth-child(n + 3) {
     border-top: 1px solid rgba(224, 222, 220, 0.2);
+  }
+
+  .channel:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .channelLabel {

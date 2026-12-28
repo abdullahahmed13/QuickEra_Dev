@@ -44,7 +44,7 @@ export default async function ContactPage({
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {config.offices.map((office) => <OfficeCard key={office.id} office={office} locale={locale} dict={dict} />)}
           </div>
-          <div className="mt-6 grid gap-px border border-ink/15 bg-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-px border border-ink/15 bg-ink/15 sm:grid-cols-2 lg:grid-cols-3">
             <div className="bg-beige p-5">
               <p className="flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.06em] text-ink/75"><Icon name="phone" className="h-4 w-4 text-olive" />{dict.common.hotline}</p>
               <TrackedLink href={config.phoneHref} event="call_click" locale={locale} className="mt-2 block font-medium hover:underline">{ltrIsolate(config.phone)}</TrackedLink>
@@ -56,10 +56,6 @@ export default async function ContactPage({
             <div className="bg-beige p-5">
               <p className="flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.06em] text-ink/75"><Icon name="mail" className="h-4 w-4 text-olive" />{dict.common.email}</p>
               <a href={`mailto:${config.email}`} className="mt-2 block break-all font-medium hover:underline">{config.email}</a>
-            </div>
-            <div className="bg-beige p-5">
-              <p className="flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.06em] text-ink/75"><Icon name="clock" className="h-4 w-4 text-olive" />{dict.common.workingHours}</p>
-              <p className="mt-2 font-medium">{config.hours[locale]}</p>
             </div>
           </div>
         </div>

@@ -27,7 +27,6 @@ export default function OfficeCard({ office, locale, dict }: { office: Office; l
             <TrackedLink href={`tel:${office.phone.replace(/\s/g, "")}`} event="call_click" locale={locale} className="link-underline">{ltrIsolate(office.phone)}</TrackedLink>
           </li>
           <li className="flex gap-3"><Icon name="mail" className="mt-0.5 h-5 w-5 shrink-0 text-olive" /><a href={`mailto:${office.email}`} className="link-underline">{office.email}</a></li>
-          <li className="flex gap-3"><Icon name="clock" className="mt-0.5 h-5 w-5 shrink-0 text-olive" /><span>{config.hours[locale]}</span></li>
         </ul>
       </div>
     </article>
