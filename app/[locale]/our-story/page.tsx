@@ -38,7 +38,7 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <section className="relative bg-grey px-0 pb-2 pt-0">
+      <section className="story-hero relative bg-grey px-0 pb-0 pt-0">
         <div className="wrap">
           <div className="founder-spread">
             <div className="founder-media">
