@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Gallery from "./Gallery";
 import Icon from "./Icon";
 import MediaGrid from "./MediaGrid";
 import TrackedLink from "./TrackedLink";
@@ -8,7 +7,6 @@ import { config } from "@/lib/config";
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/locale";
 import { articles, type Article } from "@/lib/media";
-import { L } from "@/lib/projects";
 import shared from "./ProjectSpreads.module.css";
 import styles from "./MediaSpreads.module.css";
 
@@ -42,23 +40,6 @@ export default function MediaSpreads({
   locale: Locale;
   dict: Dictionary;
 }) {
-  const galleryItems = [
-    L("بوابة — حملة العلامة", "Gate — brand campaign"),
-    L("ظل — حملة العلامة", "Shadow — brand campaign"),
-    L("جذور — حملة العلامة", "Roots — brand campaign"),
-    L("دراسة مواد", "Material study"),
-    L("ورشة تخطيط", "Planning workshop"),
-    L("برج مريم — مشروع للمجموعة", "Mariam Tower — group project"),
-  ];
-  const galleryImages = [
-    "/images/brand/gate.jpg",
-    "/images/brand/shadow.jpg",
-    "/images/brand/roots.jpg",
-    "/images/textures/stone.jpg",
-    "/images/experience/planning.jpg",
-    "/images/group/mariam-tower.jpg",
-  ];
-
   return (
     <div className={shared.page}>
       {/* Cover spread */}
@@ -102,68 +83,6 @@ export default function MediaSpreads({
         <div className={`${shared.spread} ${shared.spreadInner}`}>
           <SectionHead eyebrow={dict.media.eyebrow} title={dict.media.latestTitle} />
           <MediaGrid articles={articles} locale={locale} dict={dict} variant="spread" />
-        </div>
-      </section>
-
-      {/* Visual archive spread */}
-      <section className={`${shared.section} ${shared.dark}`} lang="ar" dir="rtl">
-        <div className={`${shared.spread} ${shared.spreadInner}`}>
-          <SectionHead eyebrow={dict.media.galleryEyebrow} title={dict.media.galleryTitle} body={dict.media.galleryBody} />
-          <div className={shared.componentWrap}>
-            <Gallery
-              items={galleryItems}
-              images={galleryImages}
-              locale={locale}
-              dict={dict}
-              note=""
-              variant="spreadDark"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Press kit + contact spread */}
-      <section className={`${shared.section} ${shared.light}`} lang="ar" dir="rtl">
-        <div className={`${shared.spread} ${shared.spreadInner}`}>
-          <SectionHead eyebrow={dict.media.mediaKitEyebrow} title={dict.media.mediaKitTitle} body={dict.media.mediaKitBody} />
-          <div className={styles.kitGrid}>
-            <div className={styles.kitAction}>
-              <TrackedLink
-                href={config.mediaKitHref}
-                download
-                event="brochure_download"
-                locale={locale}
-                className={`${shared.btn} ${shared.btnPrimary}`}
-              >
-                <Icon name="download" className={styles.btnIcon} />
-                {dict.media.kitCta}
-              </TrackedLink>
-            </div>
-            <div className={styles.kitContact}>
-              <h3 className={styles.kitContactTitle}>{dict.media.contactTitle}</h3>
-              <ul className={styles.contactPills}>
-                {config.contactLinks.map((link) => (
-                  <li key={link.id}>
-                    <a
-                      href={link.href}
-                      target={link.external ? "_blank" : undefined}
-                      rel={link.external ? "noopener noreferrer" : undefined}
-                      className={styles.contactPill}
-                    >
-                      <Icon name={link.icon} />
-                      {link.label[locale]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <div className={shared.actions}>
-                <Link href={`/${locale}/contact`} className={`${shared.btn} ${shared.btnGhost}`}>
-                  {dict.nav.contact}
-                  <span aria-hidden className="rtl-flip-inline">→</span>
-                </Link>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
     </div>

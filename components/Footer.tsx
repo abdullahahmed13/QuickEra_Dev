@@ -36,7 +36,6 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
                 className="h-11 w-auto brightness-0 invert"
               />
             </Link>
-            <p className="body-copy mt-6 max-w-sm text-white/70">{dict.common.footer.about}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {config.contactLinks.map((link) => (
                 <a
