@@ -7,13 +7,69 @@ import { formatDate } from "@/lib/format";
 import type { Locale } from "@/lib/locale";
 import { articleCategories, type Article } from "@/lib/media";
 import SiteImage from "./SiteImage";
+import spread from "./MediaSpreads.module.css";
 
 type Filter = "all" | Article["category"];
 
-export default function MediaGrid({ articles, locale, dict }: { articles: Article[]; locale: Locale; dict: Dictionary }) {
+export default function MediaGrid({
+  articles,
+  locale,
+  dict,
+  variant = "default",
+}: {
+  articles: Article[];
+  locale: Locale;
+  dict: Dictionary;
+  variant?: "default" | "spread";
+}) {
   const [filter, setFilter] = useState<Filter>("all");
   const list = useMemo(() => filter === "all" ? articles : articles.filter((a) => a.category === filter), [filter, articles]);
   const filters: Filter[] = ["all", ...articleCategories];
+
+  if (variant === "spread") {
+    return (
+      <div>
+        <div className={spread.filters} role="group" aria-label={dict.common.labels.category}>
+          {filters.map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setFilter(f)}
+              aria-pressed={filter === f}
+              className={`${spread.filterBtn} ${filter === f ? spread.filterActive : ""}`}
+            >
+              {dict.media.filters[f]}
+            </button>
+          ))}
+        </div>
+
+        <div className={spread.newsGrid}>
+          {list.map((a) => (
+            <article key={a.slug} className={spread.articleCard}>
+              <Link href={`/${locale}/media/${a.slug}`} className={spread.articleLink}>
+                <figure className={spread.articlePhoto}>
+                  <img src={a.image} alt={a.imageLabel[locale]} loading="lazy" />
+                </figure>
+                <div className={spread.articleBody}>
+                  <p className={spread.articleMeta}>
+                    <span>{dict.media.filters[a.category]}</span>
+                    <span aria-hidden>·</span>
+                    <time dateTime={a.date} className={spread.articleDate}><bdi>{formatDate(a.date, locale)}</bdi></time>
+                  </p>
+                  <h3 className={spread.articleTitle}>{a.title[locale]}</h3>
+                  <p className={spread.articleExcerpt}>{a.excerpt[locale]}</p>
+                  <span className={spread.articleMore}>
+                    {dict.common.readMore}
+                    <span aria-hidden className="rtl-flip-inline">→</span>
+                  </span>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>

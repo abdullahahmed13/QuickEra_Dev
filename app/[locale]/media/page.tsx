@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CTAButton from "@/components/CTAButton";
 import Gallery from "@/components/Gallery";
 import MediaGrid from "@/components/MediaGrid";
+import MediaSpreads from "@/components/MediaSpreads";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function MediaPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, dict } = await resolvePage(params);
+  if (locale === "ar") return <MediaSpreads locale={locale} dict={dict} />;
   const galleryItems = [
     L("بوابة — حملة العلامة", "Gate — brand campaign"),
     L("ظل — حملة العلامة", "Shadow — brand campaign"),

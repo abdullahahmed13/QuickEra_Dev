@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MediaArticleSpreads } from "@/components/MediaSpreads";
 import SiteImage from "@/components/SiteImage";
 import Reveal from "@/components/Reveal";
 import { formatDate } from "@/lib/format";
@@ -23,6 +24,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) notFound();
+  if (locale === "ar") return <MediaArticleSpreads locale={locale} dict={dict} article={article} />;
   const base = `/${locale}`;
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
 
