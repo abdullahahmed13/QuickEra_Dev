@@ -80,6 +80,13 @@ body {
   line-height: 1.3;
 }
 /* ---------- chairman statement (company profile treatment) ---------- */
+/* ---------- footer typography ---------- */
+.footer-bold,
+.footer-bold * {
+  font-weight: 700;
+  font-synthesis: weight;
+}
+
 /* first section on Our Story fills the viewport below the sticky header */
 .story-hero {
   min-height: calc(100svh - 77px);

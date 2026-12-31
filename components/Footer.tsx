@@ -22,7 +22,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
     { label: dict.nav.contact, href: "/contact" },
   ].filter((item) => item.href !== "/e-services" || config.eservicesEnabled);
   return (
-    <footer className="section-dark bg-[#272727] pt-16 text-white sm:pt-20">
+    <footer className="footer-bold section-dark bg-[#272727] pt-16 text-white sm:pt-20">
       <div className="wrap">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1fr]">
           <div>

@@ -36,6 +36,36 @@ function loadMaps() {
   return mapsPromise;
 }
 
+const lightMapStyles = [
+  { elementType: "geometry", stylers: [{ color: "#e8e5de" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#3a3a39" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#f4f1eb" }] },
+  { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#d5d0c8" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#c8ccc7" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#d8dccd" }] },
+  { featureType: "transit", stylers: [{ visibility: "off" }] },
+];
+
+const darkMapStyles = [
+  { elementType: "geometry", stylers: [{ color: "#2a2a2a" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#c9c5be" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#1f1f1e" }] },
+  { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#5a5752" }] },
+  { featureType: "administrative.land_parcel", stylers: [{ visibility: "off" }] },
+  { featureType: "poi", elementType: "geometry", stylers: [{ color: "#323230" }] },
+  { featureType: "poi", elementType: "labels.text.fill", stylers: [{ color: "#9c978e" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#283026" }] },
+  { featureType: "road", elementType: "geometry", stylers: [{ color: "#444440" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#2f2f2d" }] },
+  { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#bdb8ae" }] },
+  { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: "#4d4b46" }] },
+  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#5d584e" }] },
+  { featureType: "transit", stylers: [{ visibility: "off" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#1f2b2c" }] },
+  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#8a9896" }] },
+];
+
 export default function GoogleMap({
   lat,
   lng,
@@ -44,6 +74,7 @@ export default function GoogleMap({
   loadingLabel,
   fallbackHref,
   className = "aspect-[16/10] w-full",
+  theme = "light",
 }: {
   lat: number;
   lng: number;
@@ -52,10 +83,17 @@ export default function GoogleMap({
   loadingLabel?: string;
   fallbackHref?: string;
   className?: string;
+  theme?: "light" | "dark";
 }) {
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
+  const isDark = theme === "dark";
+  const frameClass = isDark ? "border border-beige/20 bg-[#272727]" : "border border-ink/15 bg-grey";
+  const overlayClass = isDark ? "bg-[#272727]/85" : "bg-grey/85";
+  const badgeClass = isDark
+    ? "border border-beige/25 bg-ink/90 text-beige/80"
+    : "border border-ink/15 bg-beige/90 text-ink/75";
 
   useEffect(() => {
     const node = container.current;
@@ -86,16 +124,7 @@ export default function GoogleMap({
           disableDoubleClickZoom: true,
           keyboardShortcuts: false,
           clickableIcons: false,
-          styles: [
-            { elementType: "geometry", stylers: [{ color: "#e8e5de" }] },
-            { elementType: "labels.text.fill", stylers: [{ color: "#3a3a39" }] },
-            { elementType: "labels.text.stroke", stylers: [{ color: "#f4f1eb" }] },
-            { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-            { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#d5d0c8" }] },
-            { featureType: "water", elementType: "geometry", stylers: [{ color: "#c8ccc7" }] },
-            { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#d8dccd" }] },
-            { featureType: "transit", stylers: [{ visibility: "off" }] },
-          ],
+          styles: isDark ? darkMapStyles : lightMapStyles,
         });
         new google.maps.Marker({
           position: { lat, lng },
@@ -106,7 +135,7 @@ export default function GoogleMap({
             scale: 10,
             fillColor: "#b6942f",
             fillOpacity: 1,
-            strokeColor: "#272726",
+            strokeColor: isDark ? "#eaddb8" : "#272726",
             strokeWeight: 2,
           },
         });
@@ -137,11 +166,11 @@ export default function GoogleMap({
       if (fallbackTimer) window.clearTimeout(fallbackTimer);
       observer.disconnect();
     };
-  }, [lat, lng, zoom, label]);
+  }, [lat, lng, zoom, label, isDark]);
 
   if (failed) {
     return (
-      <div className={`relative overflow-hidden border border-ink/15 bg-grey ${className}`}>
+      <div className={`relative overflow-hidden ${frameClass} ${className}`}>
         <iframe
           title={label}
           src={`https://www.google.com/maps?q=${lat},${lng}&z=${zoom}&output=embed`}
@@ -165,10 +194,10 @@ export default function GoogleMap({
 
   return (
     <div className={`relative ${className}`}>
-      <div ref={container} role="region" aria-label={label} aria-busy={loading} className="h-full w-full border border-ink/15 bg-grey" />
+      <div ref={container} role="region" aria-label={label} aria-busy={loading} className={`h-full w-full ${frameClass}`} />
       {loading && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-grey/85">
-          <span className="flex items-center gap-2 border border-ink/15 bg-beige/90 px-4 py-2 text-[0.72rem] font-medium text-ink/75">
+        <div className={`pointer-events-none absolute inset-0 flex items-center justify-center ${overlayClass}`}>
+          <span className={`flex items-center gap-2 px-4 py-2 text-[0.72rem] font-medium ${badgeClass}`}>
             <span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-gold" />
             {loadingLabel ?? label}
           </span>
