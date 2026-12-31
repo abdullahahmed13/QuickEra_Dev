@@ -92,9 +92,16 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             <h2 className="eyebrow text-white/55">{dict.common.footer.offices}</h2>
             <ul className="mt-5 space-y-5 text-[0.9rem] text-white/75">
               {config.offices.map((office) => (
-                <li key={office.id} className="flex gap-2.5">
-                  <Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" />
-                  <span className="whitespace-pre-line">{`${office.name[locale]}\n${office.address[locale]}`}</span>
+                <li key={office.id}>
+                  <a
+                    href={office.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex gap-2.5 transition-colors hover:text-white"
+                  >
+                    <Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" />
+                    <span className="whitespace-pre-line">{`${office.name[locale]}\n${office.address[locale]}`}</span>
+                  </a>
                 </li>
               ))}
             </ul>
