@@ -95,6 +95,36 @@ function KuwaitEraSection() {
   );
 }
 
+function LogoSlider({
+  logos,
+  reverse = false,
+}: {
+  logos: readonly { name: string; src: string }[];
+  reverse?: boolean;
+}) {
+  return (
+    <div className={`${styles.logoSlider} ${reverse ? styles.logoSliderReverse : ""}`} dir="ltr">
+      <div className={styles.logoSliderTrack}>
+        {[0, 1].map((group) => (
+          <ul key={group} className={styles.logoSliderGroup} aria-hidden={group === 1 || undefined}>
+            {logos.map((logo) => (
+              <li key={`${logo.name}-${group}`} className={styles.logoSliderItem}>
+                <img
+                  src={logo.src}
+                  alt={group === 0 ? logo.name : ""}
+                  className={styles.logoSliderImg}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ClientsSection() {
   return (
     <section className={`${styles.section} ${styles.light}`} lang="ar" dir="rtl">
@@ -103,28 +133,7 @@ function ClientsSection() {
         <span aria-hidden className={styles.gutter} />
 
         <h1 className={styles.clientsTitle}>العملاء</h1>
-
-        <div className={styles.clientGrid}>
-          {clientLogos.map((client) => (
-            <img
-              key={client.name}
-              src={client.src}
-              alt={client.name}
-              width={client.width}
-              height={client.height}
-              className={styles.clientLogo}
-              loading="eager"
-              style={{
-                objectFit: (client as { fit?: "cover" | "contain" }).fit ?? "contain",
-                ["--left" as string]: `${client.box[0]}cqw`,
-                ["--top" as string]: `${client.box[1]}cqw`,
-                ["--w" as string]: `${client.box[2]}cqw`,
-                ["--h" as string]: `${client.box[3]}cqw`,
-                ["--mw" as string]: client.mobileWidth,
-              }}
-            />
-          ))}
-        </div>
+        <LogoSlider logos={clientLogos} />
       </div>
     </section>
   );
@@ -297,26 +306,7 @@ function CenterClientsSection() {
         <Header dark={false} />
         <span aria-hidden className={styles.gutter} />
 
-        <div className={styles.centerClientGrid}>
-          {centerClients.map((client, index) => (
-            <img
-              key={client.name}
-              src={client.src}
-              alt={client.name}
-              width={client.width}
-              height={client.height}
-              className={`${styles.centerClientLogo} ${index === centerClients.length - 1 ? styles.centerClientLast : ""}`}
-              loading="lazy"
-              style={{
-                ["--left" as string]: `${client.box[0]}cqw`,
-                ["--top" as string]: `${client.box[1]}cqw`,
-                ["--w" as string]: `${client.box[2]}cqw`,
-                ["--h" as string]: `${client.box[3]}cqw`,
-                ["--mw" as string]: client.mobileWidth,
-              }}
-            />
-          ))}
-        </div>
+        <LogoSlider logos={centerClients} reverse />
       </div>
     </section>
   );

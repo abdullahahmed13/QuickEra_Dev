@@ -168,18 +168,75 @@
   white-space: nowrap;
 }
 
-.clientGrid {
-  display: contents;
+/* ---------- logo sliders (clients + center client) ---------- */
+.logoSlider {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  overflow: hidden;
+  padding-block: 1.2cqw;
+  background: #d2d3d5;
+  transform: translateY(-50%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
 
-.clientLogo {
-  position: absolute;
-  left: var(--left);
-  top: var(--top);
-  width: var(--w);
-  height: var(--h);
-  object-fit: contain;
+.logoSliderTrack {
+  display: flex;
+  width: max-content;
   mix-blend-mode: multiply;
+  animation: logo-slider-marquee 42s linear infinite;
+}
+
+.logoSliderReverse .logoSliderTrack {
+  animation-direction: reverse;
+}
+
+.logoSliderGroup {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5.2cqw;
+  margin: 0;
+  padding: 0 5.2cqw 0 0;
+  list-style: none;
+}
+
+.logoSliderItem {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 12.5cqw;
+  height: 9.5cqw;
+}
+
+.logoSliderImg {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@keyframes logo-slider-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoSlider {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .logoSliderTrack {
+    animation: none;
+  }
 }
 
 /* ---------- section 3: projects ---------- */
@@ -356,26 +413,25 @@
     font-size: clamp(40px, 12vw, 56px);
   }
 
-  .clientGrid {
+  .logoSlider {
+    position: static;
     order: 3;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 24px;
-    margin-top: 40px;
-    align-items: center;
+    width: calc(100% + 40px);
+    margin: 36px -20px 0;
+    padding-block: 0;
+    transform: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   }
 
-  .clientLogo {
-    position: static;
-    display: block;
-    left: auto;
-    top: auto;
-    width: var(--mw);
-    height: auto;
-    max-width: 100%;
-    max-height: 90px;
-    margin: 0 auto;
-    object-fit: contain;
+  .logoSliderGroup {
+    gap: 22px;
+    padding: 0 22px 0 0;
+  }
+
+  .logoSliderItem {
+    width: 132px;
+    height: 84px;
   }
 
   /* section 3 */
@@ -734,20 +790,6 @@
 }
 
 /* ---------- section 6: CENTER CLAIMER clients ---------- */
-.centerClientGrid {
-  display: contents;
-}
-
-.centerClientLogo {
-  position: absolute;
-  left: var(--left);
-  top: var(--top);
-  width: var(--w);
-  height: var(--h);
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
 @media (max-width: 1099px) {
   .hopesTitle,
   .centerTitle {
@@ -900,35 +942,8 @@
     font-size: 15.5px;
     white-space: normal;
   }
-
-  .centerClientGrid {
-    order: 3;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 24px;
-    margin-top: 40px;
-    align-items: center;
-    direction: rtl;
-  }
-
-  .centerClientLogo {
-    position: static;
-    left: auto;
-    top: auto;
-    width: var(--mw);
-    height: auto;
-    max-width: 100%;
-    max-height: 90px;
-    margin: 0 auto;
-    object-fit: contain;
-  }
-
-  .centerClientLast {
-    grid-column: 1 / -1;
-  }
 }
 
-/* remove shared header rules and gutters */
 .headerRule, .gutter { display: none; }
 
 /* remove internal spread header logo and star */
