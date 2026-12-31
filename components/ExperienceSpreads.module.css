@@ -670,27 +670,8 @@
 .centerLeftBody p { margin: 0; }
 .centerLeftBody p + p { margin-top: 0.93cqw; }
 
-.centerBullets {
-  margin: 0.93cqw 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.centerBullets li {
-  position: relative;
-  padding-right: 0.83cqw;
-  line-height: 1.17;
-}
-
-.centerBullet {
-  position: absolute;
-  right: 0;
-  top: 0;
-  color: #e0dedc;
-  font-family: "Butler", Georgia, serif;
-}
-
 .centerAfter { margin-top: 0.93cqw !important; }
+.centerAfter:first-child { margin-top: 0 !important; }
 .centerAfter + .centerAfter { margin-top: 0.93cqw !important; }
 
 .stripRow {
@@ -884,10 +865,6 @@
   }
 
   .centerLeftBody p + p { margin-top: 1.2em; }
-
-  .centerBullets { margin-top: 1.2em; }
-  .centerBullets li { padding-right: 18px; line-height: 1.75; }
-  .centerBullets li + li { margin-top: 0.4em; }
 
   .stripRow {
     order: 8;

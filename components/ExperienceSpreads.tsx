@@ -256,15 +256,6 @@ function CenterClaimerSection() {
         <h2 className={styles.centerLeftEyebrow}>{centerClaimerSpread.leftEyebrow}</h2>
 
         <div className={styles.centerLeftBody}>
-          <p>{withLatin(centerClaimerSpread.intro)}</p>
-          <ul className={styles.centerBullets}>
-            {centerClaimerSpread.bullets.map((item) => (
-              <li key={item}>
-                <span aria-hidden className={styles.centerBullet}>•</span>
-                {withLatin(item)}
-              </li>
-            ))}
-          </ul>
           <p className={styles.centerAfter}>{withLatin(centerClaimerSpread.afterIntro)}</p>
           <p className={styles.centerAfter}>{withLatin(centerClaimerSpread.afterSecond)}</p>
         </div>
