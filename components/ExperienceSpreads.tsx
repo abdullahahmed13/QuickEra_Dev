@@ -143,7 +143,7 @@ function ClientsSection() {
 function ProjectsSection() {
   const ordered = projectOrder
     .map((id) => projectCards.find((card) => card.id === id))
-    .filter((card) => Boolean(card));
+    .filter((card): card is (typeof projectCards)[number] => Boolean(card));
 
   return (
     <section className={`${styles.section} ${styles.light}`} lang="ar" dir="rtl">
