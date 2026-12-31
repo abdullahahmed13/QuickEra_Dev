@@ -367,7 +367,7 @@
   display: flex;
   width: 400%;
   height: 100%;
-  animation: cover-slider 14s ease-in-out infinite;
+  animation: cover-slider 5s ease-in-out infinite;
 }
 
 .coverSliderSlide {
@@ -377,8 +377,8 @@
 }
 
 @keyframes cover-slider {
-  0%, 38% { transform: translateX(0); }
-  50%, 88% { transform: translateX(-25%); }
+  0%, 40% { transform: translateX(0); }
+  50%, 90% { transform: translateX(-25%); }
   100% { transform: translateX(-50%); }
 }
 
