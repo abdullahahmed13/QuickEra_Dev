@@ -21,7 +21,7 @@ export default function OfficeCard({ office, locale, dict }: { office: Office; l
       <div className="p-6 sm:p-8">
         <h3 className="display-4 text-burgundy">{office.name[locale]}</h3>
         <ul className="mt-5 space-y-3 text-[0.9375rem] text-ink/75">
-          <li className="flex gap-3"><Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-olive" /><span>{office.address[locale]}</span></li>
+          <li className="flex gap-3"><Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-olive" /><span className="whitespace-pre-line">{office.address[locale]}</span></li>
           <li className="flex gap-3">
             <Icon name="phone" className="mt-0.5 h-5 w-5 shrink-0 text-olive" />
             <TrackedLink href={`tel:${office.phone.replace(/\s/g, "")}`} event="call_click" locale={locale} className="link-underline">{ltrIsolate(office.phone)}</TrackedLink>

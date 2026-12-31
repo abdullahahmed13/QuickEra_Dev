@@ -91,8 +91,8 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           <div>
             <h2 className="eyebrow text-white/55">{dict.common.footer.contact}</h2>
             <ul className="mt-5 space-y-3 text-[0.9rem] text-white/75">
-              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><span>{config.address[locale]}</span></li>
-              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><span className="whitespace-pre-line">{config.offices[1].address[locale]}</span></li>
+              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><span className="whitespace-pre-line">{`${config.offices[0].name[locale]}\n${config.offices[0].address[locale]}`}</span></li>
+              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><span className="whitespace-pre-line">{`${config.offices[1].name[locale]}\n${config.offices[1].address[locale]}`}</span></li>
               <li className="flex gap-2.5"><Icon name="phone" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><TrackedLink href={config.phoneHref} event="call_click" locale={locale} className="hover:text-white">{ltrIsolate(config.phone)}</TrackedLink></li>
               <li className="flex gap-2.5"><Icon name="whatsapp" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><TrackedLink href={config.whatsappHref} event="whatsapp_click" locale={locale} className="hover:text-white" target="_blank" rel="noopener noreferrer">{ltrIsolate(config.whatsapp)}</TrackedLink></li>
               <li className="flex gap-2.5"><Icon name="mail" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><a href={`mailto:${config.email}`} className="break-all hover:text-white">{config.email}</a></li>

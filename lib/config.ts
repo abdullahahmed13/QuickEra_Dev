@@ -25,8 +25,8 @@ export const config = {
   whatsappHref: "https://wa.me/201000000000",
   email: "info@quickeradevelopments.com",
   address: {
-    en: "Southgate Building, 335 South Teseen Street, New Cairo, Egypt",
-    ar: "مبنى ساوث جيت، 335 شارع التسعين الجنوبي، القاهرة الجديدة، مصر",
+    en: "New Cairo Office\nOffice 410, Southgate Building\n335 South Teseen Street\nNew Cairo, Cairo, Egypt",
+    ar: "مكتب القاهرة الجديدة\nمكتب 410، مبنى ساوث جيت\nشارع التسعين الجنوبي، رقم 335\nالقاهرة الجديدة، القاهرة، مصر",
   },
   hours: {
     en: "Sunday–Thursday, [hours]",
@@ -39,10 +39,10 @@ export const config = {
   offices: [
     {
       id: "new-cairo",
-      name: { en: "Corporate HQ — New Cairo", ar: "المقر الرئيسي — القاهرة الجديدة" },
+      name: { en: "New Cairo Office", ar: "مكتب القاهرة الجديدة" },
       address: {
-        en: "Office 410, Southgate Building, 335 South Teseen Street, New Cairo, Egypt",
-        ar: "مكتب 410، مبنى ساوث جيت، 335 شارع التسعين الجنوبي، القاهرة الجديدة، مصر",
+        en: "Office 410, Southgate Building\n335 South Teseen Street\nNew Cairo, Cairo, Egypt",
+        ar: "مكتب 410، مبنى ساوث جيت\nشارع التسعين الجنوبي، رقم 335\nالقاهرة الجديدة، القاهرة، مصر",
       },
       phone: "17988",
       email: "info@quickeradevelopments.com",
