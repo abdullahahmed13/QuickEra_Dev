@@ -8,6 +8,7 @@ import {
   centerClients,
   hopesSpread,
 } from "@/lib/experienceSpreads2";
+import ProjectsCarousel from "./ProjectsCarousel";
 import styles from "./ExperienceSpreads.module.css";
 
 const LATIN_NAMES = /\b(KUWAIT ERA GROUP|QUICK ERA DEVELOPMENTS|KUWAIT ERA|K\.O\.C|KNPC|KOC|PIC|EQUATE|Baker Group|Best Crane)\b/g;
@@ -139,47 +140,10 @@ function ClientsSection() {
   );
 }
 
-function ProjectsSlider({ cards }: { cards: typeof projectCards }) {
-  return (
-    <div className={styles.projectsSlider} dir="ltr">
-      <div className={styles.projectsSliderTrack}>
-        {[0, 1].map((group) => (
-          <div key={group} className={styles.projectsSliderGroup} aria-hidden={group === 1 || undefined}>
-            {cards.map((card) => (
-              <article key={`${card.id}-${group}`} className={styles.projectCard} dir="rtl">
-                <img
-                  src={card.src}
-                  alt={group === 0 ? card.title : ""}
-                  width={card.width}
-                  height={card.height}
-                  className={styles.cardImage}
-                  loading="lazy"
-                />
-                <h3 className={`${styles.cardTitle} ${card.id === "knpc" ? styles.cardTitleCompact : ""}`}>
-                  {withLatin(card.title)}
-                  {card.titleSmall && <> <span className={styles.cardSmall}>{card.titleSmall}</span></>}
-                </h3>
-                <p className={styles.cardDetails}>
-                  {card.scope ? (
-                    <>نطاق الأعمال: {withLatin(card.scope, true)} | </>
-                  ) : (
-                    <>المالك: {withLatin(card.owner ?? "", true)} | </>
-                  )}
-                  المنطقة: {card.area} | الحالة: {card.status}
-                </p>
-              </article>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function ProjectsSection() {
   const ordered = projectOrder
     .map((id) => projectCards.find((card) => card.id === id))
-    .filter((card) => Boolean(card)) as typeof projectCards;
+    .filter((card) => Boolean(card));
 
   return (
     <section className={`${styles.section} ${styles.light}`} lang="ar" dir="rtl">
@@ -188,7 +152,7 @@ function ProjectsSection() {
         <span aria-hidden className={styles.gutter} />
 
         <h1 className={styles.projectsTitle}>المشروعات</h1>
-        <ProjectsSlider cards={ordered} />
+        <ProjectsCarousel cards={ordered} />
       </div>
     </section>
   );
