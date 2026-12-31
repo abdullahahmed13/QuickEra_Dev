@@ -37,7 +37,7 @@ export default function ComingSoon({ locale }: { locale: Locale }) {
 
         <p
           className={`mt-4 text-beige/55 ${isArabic ? "text-[1.05rem]" : "text-[0.95rem] uppercase tracking-[0.24em]"}`}
-          style={{ fontFamily: isArabic ? '"Butler", Georgia, serif' : '"Baghdad", "Neo Sans Arabic", Tahoma, sans-serif' }}
+          style={{ fontFamily: isArabic ? '"Butler", Georgia, serif' : '"Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif' }}
         >
           {isArabic ? "Coming Soon" : "قريباً"}
         </p>
