@@ -30,11 +30,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function StoryPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, dict } = await resolvePage(params);
   const chairmanParagraphs = dict.story.chairman.paragraphs;
-  const chairmanBody = [
-    chairmanParagraphs.slice(1, 3).join(" "),
-    chairmanParagraphs.slice(3, 6).join(" "),
-    chairmanParagraphs.slice(6).join(" "),
-  ];
 
   return (
     <>
@@ -65,7 +60,7 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
             <Reveal delay={140} className="founder-copy">
               <p className="chairman-lead text-gold">{withLatinNames(dict.story.chairman.paragraphs[0])}</p>
               <div className="chairman-body mt-4 space-y-1.5">
-                {chairmanBody.map((paragraph) => (
+                {chairmanParagraphs.slice(1).map((paragraph) => (
                   <p key={paragraph} className="body-copy text-ink">{withLatinNames(paragraph)}</p>
                 ))}
               </div>
