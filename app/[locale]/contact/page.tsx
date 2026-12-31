@@ -64,7 +64,6 @@ export default async function ContactPage({
         <div className="wrap grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
             <SectionHeading eyebrow={dict.contact.eyebrow} title={dict.contact.formTitle} body={dict.contact.formBody} />
-            <p className="mt-5 text-[0.8rem] text-ink/75">{dict.contact.mapNote}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <CTAButton href={`/${locale}/register`} variant="outline">{dict.common.register}</CTAButton>
             </div>

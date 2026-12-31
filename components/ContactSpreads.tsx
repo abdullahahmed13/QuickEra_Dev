@@ -96,7 +96,7 @@ export default function ContactSpreads({
       {/* Offices + direct channels spread */}
       <section className={`${shared.section} ${shared.dark}`} lang="ar" dir="rtl">
         <div className={`${shared.spread} ${shared.spreadInner}`}>
-          <SectionHead eyebrow={dict.contact.eyebrow} title={dict.contact.officesTitle} body={dict.contact.mapNote} />
+          <SectionHead eyebrow={dict.contact.eyebrow} title={dict.contact.officesTitle} />
 
           <div className={styles.officesGrid}>
             {config.offices.map((office, idx) => (
