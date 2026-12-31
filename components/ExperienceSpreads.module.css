@@ -66,10 +66,10 @@
 .light .gutter { background: rgba(110, 110, 110, 0.6); }
 
 /* ---------- section 1: KUWAIT ERA ---------- */
-.rightEyebrow,
-.leftEyebrow {
+.rightEyebrow {
   position: absolute;
   top: 5.17cqw;
+  right: 14.1cqw;
   z-index: 2;
   margin: 0;
   color: #eaddb8;
@@ -80,14 +80,12 @@
   white-space: nowrap;
 }
 
-.rightEyebrow { right: 14.1cqw; }
-.leftEyebrow { right: 52.1cqw; }
-
-.rightBody,
-.leftBody {
+.rightBody {
   position: absolute;
   top: 8.2cqw;
+  right: 13.2cqw;
   z-index: 2;
+  width: 72cqw;
   color: #e0dedc;
   font-family: "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.90cqw;
@@ -96,40 +94,13 @@
   direction: rtl;
 }
 
-.rightBody { right: 13.2cqw; width: 35.9cqw; }
-.leftBody { right: 52.15cqw; width: 30.6cqw; }
-
-.rightBody p,
-.leftBody p {
+.rightBody p {
   margin: 0;
 }
 
-.rightBody p + p,
-.leftBody p + p {
+.rightBody p + p {
   margin-top: 0.93cqw;
 }
-
-.bullets {
-  margin: 0.93cqw 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.bullets li {
-  position: relative;
-  padding-right: 0.8cqw;
-  line-height: 1.17;
-}
-
-.bullet {
-  position: absolute;
-  right: 0;
-  top: 0;
-  color: #e0dedc;
-  font-family: "Butler", Georgia, serif;
-}
-
-.closing { margin-top: 0.93cqw !important; }
 
 .goldLogoWrap {
   position: absolute;
@@ -342,15 +313,11 @@
 
   .captionZarid { font-size: 13.5px; }
 
-  .rightEyebrow,
-  .leftEyebrow {
+  .rightEyebrow {
     position: static;
     font-size: 17.5px;
     line-height: 1.5;
     white-space: normal;
-  }
-
-  .rightEyebrow {
     order: 4;
     margin-top: 24px;
   }
@@ -364,37 +331,8 @@
     line-height: 1.75;
   }
 
-  .leftEyebrow {
-    order: 6;
-    margin-top: 28px;
-  }
-
-  .leftBody {
-    order: 7;
-    position: static;
-    width: auto;
-    margin-top: 16px;
-    font-size: 17.5px;
-    line-height: 1.75;
-  }
-
-  .rightBody p + p,
-  .leftBody p + p,
-  .closing {
+  .rightBody p + p {
     margin-top: 1.2em !important;
-  }
-
-  .bullets {
-    margin-top: 1.2em;
-  }
-
-  .bullets li {
-    padding-right: 18px;
-    line-height: 1.75;
-  }
-
-  .bullets li + li {
-    margin-top: 0.4em;
   }
 
   .wave {

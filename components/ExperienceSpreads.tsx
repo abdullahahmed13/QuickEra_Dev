@@ -80,20 +80,6 @@ function KuwaitEraSection() {
           ))}
         </div>
 
-        <h2 className={styles.leftEyebrow}>{kuwaitEraSpread.leftEyebrow}</h2>
-        <div className={styles.leftBody}>
-          <p>{withLatin(kuwaitEraSpread.intro)}</p>
-          <ul className={styles.bullets}>
-            {kuwaitEraSpread.bullets.map((item) => (
-              <li key={item}>
-                <span aria-hidden className={styles.bullet}>•</span>
-                {withLatin(item)}
-              </li>
-            ))}
-          </ul>
-          <p className={styles.closing}>{withLatin(kuwaitEraSpread.closing)}</p>
-        </div>
-
         <figure className={styles.wave}>
           <img
             src="/images/experience/wave.jpg"
