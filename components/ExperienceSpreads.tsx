@@ -139,10 +139,47 @@ function ClientsSection() {
   );
 }
 
+function ProjectsSlider({ cards }: { cards: typeof projectCards }) {
+  return (
+    <div className={styles.projectsSlider} dir="ltr">
+      <div className={styles.projectsSliderTrack}>
+        {[0, 1].map((group) => (
+          <div key={group} className={styles.projectsSliderGroup} aria-hidden={group === 1 || undefined}>
+            {cards.map((card) => (
+              <article key={`${card.id}-${group}`} className={styles.projectCard} dir="rtl">
+                <img
+                  src={card.src}
+                  alt={group === 0 ? card.title : ""}
+                  width={card.width}
+                  height={card.height}
+                  className={styles.cardImage}
+                  loading="lazy"
+                />
+                <h3 className={`${styles.cardTitle} ${card.id === "knpc" ? styles.cardTitleCompact : ""}`}>
+                  {withLatin(card.title)}
+                  {card.titleSmall && <> <span className={styles.cardSmall}>{card.titleSmall}</span></>}
+                </h3>
+                <p className={styles.cardDetails}>
+                  {card.scope ? (
+                    <>نطاق الأعمال: {withLatin(card.scope, true)} | </>
+                  ) : (
+                    <>المالك: {withLatin(card.owner ?? "", true)} | </>
+                  )}
+                  المنطقة: {card.area} | الحالة: {card.status}
+                </p>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ProjectsSection() {
   const ordered = projectOrder
     .map((id) => projectCards.find((card) => card.id === id))
-    .filter((card) => Boolean(card));
+    .filter((card) => Boolean(card)) as typeof projectCards;
 
   return (
     <section className={`${styles.section} ${styles.light}`} lang="ar" dir="rtl">
@@ -151,33 +188,7 @@ function ProjectsSection() {
         <span aria-hidden className={styles.gutter} />
 
         <h1 className={styles.projectsTitle}>المشروعات</h1>
-
-        <div className={styles.projectGrid}>
-          {ordered.map((card) => (
-            <article key={card!.id} className={styles.projectCard} style={{ left: `${card!.left}cqw`, top: `${card!.top}cqw` }}>
-              <img
-                src={card!.src}
-                alt={card!.title}
-                width={card!.width}
-                height={card!.height}
-                className={styles.cardImage}
-                loading="lazy"
-              />
-              <h3 className={`${styles.cardTitle} ${card!.id === "knpc" ? styles.cardTitleCompact : ""}`}>
-                {withLatin(card!.title)}
-                {card!.titleSmall && <> <span className={styles.cardSmall}>{card!.titleSmall}</span></>}
-              </h3>
-              <p className={styles.cardDetails}>
-                {card!.scope ? (
-                  <>نطاق الأعمال: {withLatin(card!.scope, true)} | </>
-                ) : (
-                  <>المالك: {withLatin(card!.owner ?? "", true)} | </>
-                )}
-                المنطقة: {card!.area} | الحالة: {card!.status}
-              </p>
-            </article>
-          ))}
-        </div>
+        <ProjectsSlider cards={ordered} />
       </div>
     </section>
   );
