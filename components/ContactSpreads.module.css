@@ -6,6 +6,69 @@
   height: 1.15cqw;
 }
 
+.smallHeader {
+  padding: 2.4cqw 3.8cqw 2.6cqw;
+}
+
+.smallHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5cqw;
+  margin-top: 0.85cqw;
+}
+
+.smallHeaderText {
+  min-width: 0;
+}
+
+.smallHeader .smallHeaderTitle {
+  font-size: 3.3cqw;
+  line-height: 1.2;
+}
+
+.smallHeader .smallHeaderLead {
+  margin-top: 0.75cqw;
+  max-width: 52cqw;
+  font-size: 1cqw;
+  line-height: 1.5;
+}
+
+.smallHeader .smallHeaderActions {
+  flex: none;
+  margin-top: 0;
+}
+
+@media (max-width: 1099px) {
+  .smallHeader {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px 20px 24px;
+  }
+
+  .smallHeaderRow {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .smallHeader .smallHeaderTitle {
+    font-size: clamp(30px, 9vw, 42px);
+    line-height: 1.25;
+  }
+
+  .smallHeader .smallHeaderLead {
+    margin-top: 12px;
+    max-width: none;
+    font-size: 17.5px;
+    line-height: 1.75;
+  }
+
+  .smallHeader .smallHeaderActions {
+    gap: 10px;
+    margin-top: 18px;
+  }
+}
+
 .officesGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

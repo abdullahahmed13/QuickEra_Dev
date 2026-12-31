@@ -50,14 +50,16 @@ export default function ContactSpreads({
 
   return (
     <div className={shared.page}>
-      {/* Cover spread */}
+      {/* Compact header */}
       <section className={`${shared.section} ${shared.light}`} lang="ar" dir="rtl">
-        <div className={`${shared.spread} ${shared.ratioSpread}`}>
-          <div className={shared.heroText}>
-            <p className={shared.eyebrow}><span>{dict.contact.eyebrow}</span></p>
-            <h1 className={`${shared.title} ${shared.heroTitle}`}>{dict.contact.title}</h1>
-            <p className={`${shared.bodyText} ${shared.heroTagline}`}>{dict.contact.lead}</p>
-            <div className={shared.actions}>
+        <div className={`${shared.spread} ${styles.smallHeader}`}>
+          <p className={shared.eyebrow}><span>{dict.contact.eyebrow}</span></p>
+          <div className={styles.smallHeaderRow}>
+            <div className={styles.smallHeaderText}>
+              <h1 className={`${shared.title} ${styles.smallHeaderTitle}`}>{dict.contact.title}</h1>
+              <p className={`${shared.bodyText} ${styles.smallHeaderLead}`}>{dict.contact.lead}</p>
+            </div>
+            <div className={`${shared.actions} ${styles.smallHeaderActions}`}>
               <TrackedLink
                 href={config.phoneHref}
                 event="call_click"
@@ -80,16 +82,6 @@ export default function ContactSpreads({
               </TrackedLink>
             </div>
           </div>
-          <figure className={shared.heroPhoto}>
-            <img
-              src="/images/group/mariam-tower.jpg"
-              alt={dict.contact.imageLabel}
-              width={1600}
-              height={900}
-              className={shared.photoImg}
-              loading="eager"
-            />
-          </figure>
         </div>
       </section>
 
