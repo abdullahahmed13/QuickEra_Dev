@@ -10,33 +10,7 @@ declare global {
   }
 }
 
-let mapsPromise: Promise<void> | null = null;
-const authFailureHandlers = new Set<() => void>();
-
-function loadMaps() {
-  if (typeof window === "undefined") return Promise.reject(new Error("Browser only"));
-  if (window.google?.maps) return Promise.resolve();
-  if (mapsPromise) return mapsPromise;
-
-  mapsPromise = new Promise<void>((resolve, reject) => {
-    const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "AIzaSyC_poY9u57toWlNmTpIQmEjM7dw2zUJjh4";
-    if (!key) {
-      reject(new Error("Missing Google Maps API key"));
-      return;
-    }
-    window.__initQuickEraMaps = () => resolve();
-    const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${key}&loading=async&callback=__initQuickEraMaps`;
-    script.async = true;
-    script.defer = true;
-    script.onerror = () => reject(new Error("Google Maps failed to load"));
-    document.head.appendChild(script);
-  });
-
-  return mapsPromise;
-}
-
-const lightMapStyles = [
+const LIGHT_MAP_STYLES = [
   { elementType: "geometry", stylers: [{ color: "#e8e5de" }] },
   { elementType: "labels.text.fill", stylers: [{ color: "#3a3a39" }] },
   { elementType: "labels.text.stroke", stylers: [{ color: "#f4f1eb" }] },
@@ -47,7 +21,7 @@ const lightMapStyles = [
   { featureType: "transit", stylers: [{ visibility: "off" }] },
 ];
 
-const darkMapStyles = [
+const DARK_MAP_STYLES = [
   { elementType: "geometry", stylers: [{ color: "#2a2a2a" }] },
   { elementType: "labels.text.fill", stylers: [{ color: "#c9c5be" }] },
   { elementType: "labels.text.stroke", stylers: [{ color: "#1f1f1e" }] },
@@ -66,6 +40,57 @@ const darkMapStyles = [
   { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#8a9896" }] },
 ];
 
+let mapsPromise: Promise<void> | null = null;
+let mapsScript: HTMLScriptElement | null = null;
+const authFailureHandlers = new Set<() => void>();
+
+function loadMaps() {
+  if (typeof window === "undefined") return Promise.reject(new Error("Browser only"));
+  if (window.google?.maps) return Promise.resolve();
+  if (mapsPromise) return mapsPromise;
+
+  mapsPromise = new Promise<void>((resolve, reject) => {
+    const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "AIzaSyC_poY9u57toWlNmTpIQmEjM7dw2zUJjh4";
+    if (!key) {
+      mapsPromise = null;
+      reject(new Error("Missing Google Maps API key"));
+      return;
+    }
+
+    const cleanup = () => {
+      if (mapsScript) {
+        mapsScript.remove();
+        mapsScript = null;
+      }
+      mapsPromise = null;
+    };
+
+    const timeout = window.setTimeout(() => {
+      cleanup();
+      reject(new Error("Google Maps timed out"));
+    }, 6000);
+
+    window.__initQuickEraMaps = () => {
+      window.clearTimeout(timeout);
+      resolve();
+    };
+
+    const script = document.createElement("script");
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&loading=async&callback=__initQuickEraMaps`;
+    script.async = true;
+    script.defer = true;
+    script.onerror = () => {
+      window.clearTimeout(timeout);
+      cleanup();
+      reject(new Error("Google Maps failed to load"));
+    };
+    mapsScript = script;
+    document.head.appendChild(script);
+  });
+
+  return mapsPromise;
+}
+
 export default function GoogleMap({
   lat,
   lng,
@@ -74,7 +99,7 @@ export default function GoogleMap({
   loadingLabel,
   fallbackHref,
   className = "aspect-[16/10] w-full",
-  theme = "light",
+  mapStyle = "light",
 }: {
   lat: number;
   lng: number;
@@ -83,17 +108,12 @@ export default function GoogleMap({
   loadingLabel?: string;
   fallbackHref?: string;
   className?: string;
-  theme?: "light" | "dark";
+  mapStyle?: "light" | "dark";
 }) {
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
-  const isDark = theme === "dark";
-  const frameClass = isDark ? "border border-beige/20 bg-[#272727]" : "border border-ink/15 bg-grey";
-  const overlayClass = isDark ? "bg-[#272727]/85" : "bg-grey/85";
-  const badgeClass = isDark
-    ? "border border-beige/25 bg-ink/90 text-beige/80"
-    : "border border-ink/15 bg-beige/90 text-ink/75";
+  const dark = mapStyle === "dark";
 
   useEffect(() => {
     const node = container.current;
@@ -124,7 +144,7 @@ export default function GoogleMap({
           disableDoubleClickZoom: true,
           keyboardShortcuts: false,
           clickableIcons: false,
-          styles: isDark ? darkMapStyles : lightMapStyles,
+          styles: dark ? DARK_MAP_STYLES : LIGHT_MAP_STYLES,
         });
         new google.maps.Marker({
           position: { lat, lng },
@@ -135,7 +155,7 @@ export default function GoogleMap({
             scale: 10,
             fillColor: "#b6942f",
             fillOpacity: 1,
-            strokeColor: isDark ? "#eaddb8" : "#272726",
+            strokeColor: dark ? "#eaddb8" : "#272726",
             strokeWeight: 2,
           },
         });
@@ -166,15 +186,15 @@ export default function GoogleMap({
       if (fallbackTimer) window.clearTimeout(fallbackTimer);
       observer.disconnect();
     };
-  }, [lat, lng, zoom, label, isDark]);
+  }, [lat, lng, zoom, label, dark]);
 
   if (failed) {
     return (
-      <div className={`relative overflow-hidden ${frameClass} ${className}`}>
+      <div className={`relative overflow-hidden border border-ink/15 bg-grey ${className}`}>
         <iframe
           title={label}
           src={`https://www.google.com/maps?q=${lat},${lng}&z=${zoom}&output=embed`}
-          className="pointer-events-none h-full w-full border-0"
+          className={`pointer-events-none h-full w-full border-0 ${dark ? "map-iframe-dark" : ""}`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
@@ -194,10 +214,10 @@ export default function GoogleMap({
 
   return (
     <div className={`relative ${className}`}>
-      <div ref={container} role="region" aria-label={label} aria-busy={loading} className={`h-full w-full ${frameClass}`} />
+      <div ref={container} role="region" aria-label={label} aria-busy={loading} className="h-full w-full border border-ink/15 bg-grey" />
       {loading && (
-        <div className={`pointer-events-none absolute inset-0 flex items-center justify-center ${overlayClass}`}>
-          <span className={`flex items-center gap-2 px-4 py-2 text-[0.72rem] font-medium ${badgeClass}`}>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-grey/85">
+          <span className="flex items-center gap-2 border border-ink/15 bg-beige/90 px-4 py-2 text-[0.72rem] font-medium text-ink/75">
             <span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-gold" />
             {loadingLabel ?? label}
           </span>

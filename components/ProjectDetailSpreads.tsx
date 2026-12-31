@@ -295,7 +295,7 @@ export default function ProjectDetailSpreads({
                   label={`${project.name[locale]} — ${sections.location}`}
                   loadingLabel={dict.common.loadingMap}
                   fallbackHref={project.mapUrl}
-                  theme="dark"
+                  mapStyle="dark"
                   className="aspect-[16/10] w-full"
                 />
               </div>

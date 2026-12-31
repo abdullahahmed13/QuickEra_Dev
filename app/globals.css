@@ -80,6 +80,11 @@ body {
   line-height: 1.3;
 }
 /* ---------- chairman statement (company profile treatment) ---------- */
+/* dark-mode filter for the keyless Google Maps embed fallback */
+.map-iframe-dark {
+  filter: invert(92%) hue-rotate(180deg) brightness(0.92) contrast(0.9);
+}
+
 /* ---------- footer typography ---------- */
 .footer-bold,
 .footer-bold * {
