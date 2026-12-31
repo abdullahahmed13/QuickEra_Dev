@@ -7,7 +7,15 @@ import styles from "./ProjectSpreads.module.css";
 const cardImageIndices = [12, 4];
 
 export default function ProjectsSpreads({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const cover = projects[0];
+  const coverSlides = projects.map((project, idx) => {
+    const imageIdx = cardImageIndices[idx] ?? 0;
+    return {
+      slug: project.slug,
+      src: project.renderImages[imageIdx] ?? project.renderImages[0],
+      alt: `${project.name[locale]} — ${(project.renderLabels[imageIdx] ?? project.renderLabels[0])[locale]}`,
+    };
+  });
+  const coverCarousel = [...coverSlides, ...coverSlides];
   return (
     <div className={styles.page}>
       <section className={`${styles.section} ${styles.dark}`} lang="ar" dir="rtl">
@@ -31,14 +39,20 @@ export default function ProjectsSpreads({ locale, dict }: { locale: Locale; dict
             </ul>
           </div>
           <figure className={styles.coverPhoto}>
-            <img
-              src={cover.renderImages[0]}
-              alt={`${cover.name[locale]} — ${cover.renderLabels[0][locale]}`}
-              width={1600}
-              height={900}
-              className={styles.photoImg}
-              loading="eager"
-            />
+            <div className={styles.coverSliderTrack}>
+              {coverCarousel.map((slide, idx) => (
+                <div key={`${slide.slug}-${idx}`} className={styles.coverSliderSlide} aria-hidden={idx >= coverSlides.length || undefined}>
+                  <img
+                    src={slide.src}
+                    alt={idx < coverSlides.length ? slide.alt : ""}
+                    width={1600}
+                    height={900}
+                    className={styles.photoImg}
+                    loading="eager"
+                  />
+                </div>
+              ))}
+            </div>
           </figure>
         </div>
       </section>

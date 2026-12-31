@@ -360,6 +360,34 @@
   z-index: 1;
 }
 
+.coverSliderTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 400%;
+  height: 100%;
+  animation: cover-slider 14s ease-in-out infinite;
+}
+
+.coverSliderSlide {
+  flex: 0 0 25%;
+  height: 100%;
+  overflow: hidden;
+}
+
+@keyframes cover-slider {
+  0%, 38% { transform: translateX(0); }
+  50%, 88% { transform: translateX(-25%); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverSliderTrack {
+    animation: none;
+  }
+}
+
 /* ---------- listing: project spread cards ---------- */
 .cardText {
   position: absolute;
@@ -1498,5 +1526,11 @@
   .formPanel {
     margin-top: 26px;
     padding: 18px 16px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .coverPhoto {
+    position: relative;
   }
 }
