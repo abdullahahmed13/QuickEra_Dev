@@ -24,7 +24,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
   return (
     <footer className="footer-bold section-dark bg-[#272727] pt-16 text-white sm:pt-20">
       <div className="wrap">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1fr]">
+        <div className="grid gap-x-5 gap-y-12 md:grid-cols-2 xl:grid-cols-[1.2fr_0.7fr_0.8fr_1.5fr_1.15fr]">
           <div>
             <Link href={mainHref} className="inline-flex" aria-label={`${config.brand.short.en} — ${mainLabel}`}>
               <Image
@@ -89,10 +89,20 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           </nav>
 
           <div>
+            <h2 className="eyebrow text-white/55">{dict.common.footer.offices}</h2>
+            <ul className="mt-5 space-y-5 text-[0.9rem] text-white/75">
+              {config.offices.map((office) => (
+                <li key={office.id} className="flex gap-2.5">
+                  <Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" />
+                  <span className="whitespace-pre-line">{`${office.name[locale]}\n${office.address[locale]}`}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
             <h2 className="eyebrow text-white/55">{dict.common.footer.contact}</h2>
             <ul className="mt-5 space-y-3 text-[0.9rem] text-white/75">
-              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><span className="whitespace-pre-line">{`${config.offices[0].name[locale]}\n${config.offices[0].address[locale]}`}</span></li>
-              <li className="flex gap-2.5"><Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><span className="whitespace-pre-line">{`${config.offices[1].name[locale]}\n${config.offices[1].address[locale]}`}</span></li>
               <li className="flex gap-2.5"><Icon name="phone" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><TrackedLink href={config.phoneHref} event="call_click" locale={locale} className="hover:text-white">{ltrIsolate(config.phone)}</TrackedLink></li>
               <li className="flex gap-2.5"><Icon name="whatsapp" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><TrackedLink href={config.whatsappHref} event="whatsapp_click" locale={locale} className="hover:text-white" target="_blank" rel="noopener noreferrer">{ltrIsolate(config.whatsapp)}</TrackedLink></li>
               <li className="flex gap-2.5"><Icon name="mail" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><a href={`mailto:${config.email}`} className="break-all hover:text-white">{config.email}</a></li>
