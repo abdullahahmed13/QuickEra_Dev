@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { config } from "@/lib/config";
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/locale";
@@ -13,6 +13,8 @@ import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const [open, setOpen] = useState(false);
+  const [projectsOpen, setProjectsOpen] = useState(false);
+  const projectsMenuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const base = `/${locale}`;
   const mainHref = config.homeEnabled ? base : `${base}/our-story`;
@@ -38,6 +40,30 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  useEffect(() => {
+    setProjectsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!projectsOpen) return;
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      if (projectsMenuRef.current && !projectsMenuRef.current.contains(event.target as Node)) {
+        setProjectsOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setProjectsOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [projectsOpen]);
 
   const navText = locale === "ar"
     ? "font-display text-[0.9rem]"
@@ -67,16 +93,20 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
                 {item.label}
               </Link>
             ))}
-            <div className="relative">
-              <details className="group">
+            <div ref={projectsMenuRef} className="relative">
+              <details
+                className="group"
+                open={projectsOpen}
+                onToggle={(event) => setProjectsOpen(event.currentTarget.open)}
+              >
                 <summary className={`flex cursor-pointer list-none items-center gap-1.5 py-2 ${navText} font-bold ${pathname.startsWith(`${base}/projects`) ? "text-burgundy underline decoration-burgundy/60 decoration-2 underline-offset-4" : "text-ink/80"}`}>
                   {dict.nav.projects}
                   <span aria-hidden className="text-[0.6rem] transition-transform group-open:rotate-180">▾</span>
                 </summary>
                 <div className="absolute start-0 top-full z-50 mt-2 w-64 border border-ink/15 bg-grey p-2">
-                  <Link href={`${base}/projects`} className="block px-3 py-2.5 text-[0.8125rem] hover:bg-ink hover:text-beige">{dict.nav.projects}</Link>
+                  <Link href={`${base}/projects`} onClick={() => setProjectsOpen(false)} className="block px-3 py-2.5 text-[0.8125rem] hover:bg-ink hover:text-beige">{dict.nav.projects}</Link>
                   {projects.map((p) => (
-                    <Link key={p.slug} href={`${base}/projects/${p.slug}`} className="block px-3 py-2.5 text-[0.8125rem] hover:bg-ink hover:text-beige">
+                    <Link key={p.slug} href={`${base}/projects/${p.slug}`} onClick={() => setProjectsOpen(false)} className="block px-3 py-2.5 text-[0.8125rem] hover:bg-ink hover:text-beige">
                       {p.name[locale]}
                     </Link>
                   ))}
