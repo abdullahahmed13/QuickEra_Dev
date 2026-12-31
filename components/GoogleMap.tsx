@@ -10,38 +10,7 @@ declare global {
   }
 }
 
-const LIGHT_MAP_STYLES = [
-  { elementType: "geometry", stylers: [{ color: "#e8e5de" }] },
-  { elementType: "labels.text.fill", stylers: [{ color: "#3a3a39" }] },
-  { elementType: "labels.text.stroke", stylers: [{ color: "#f4f1eb" }] },
-  { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#d5d0c8" }] },
-  { featureType: "water", elementType: "geometry", stylers: [{ color: "#c8ccc7" }] },
-  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#d8dccd" }] },
-  { featureType: "transit", stylers: [{ visibility: "off" }] },
-];
-
-const DARK_MAP_STYLES = [
-  { elementType: "geometry", stylers: [{ color: "#2a2a2a" }] },
-  { elementType: "labels.text.fill", stylers: [{ color: "#c9c5be" }] },
-  { elementType: "labels.text.stroke", stylers: [{ color: "#1f1f1e" }] },
-  { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#5a5752" }] },
-  { featureType: "administrative.land_parcel", stylers: [{ visibility: "off" }] },
-  { featureType: "poi", elementType: "geometry", stylers: [{ color: "#323230" }] },
-  { featureType: "poi", elementType: "labels.text.fill", stylers: [{ color: "#9c978e" }] },
-  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#283026" }] },
-  { featureType: "road", elementType: "geometry", stylers: [{ color: "#444440" }] },
-  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#2f2f2d" }] },
-  { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#bdb8ae" }] },
-  { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: "#4d4b46" }] },
-  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#5d584e" }] },
-  { featureType: "transit", stylers: [{ visibility: "off" }] },
-  { featureType: "water", elementType: "geometry", stylers: [{ color: "#1f2b2c" }] },
-  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#8a9896" }] },
-];
-
 let mapsPromise: Promise<void> | null = null;
-let mapsScript: HTMLScriptElement | null = null;
 const authFailureHandlers = new Set<() => void>();
 
 function loadMaps() {
@@ -52,39 +21,15 @@ function loadMaps() {
   mapsPromise = new Promise<void>((resolve, reject) => {
     const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "AIzaSyC_poY9u57toWlNmTpIQmEjM7dw2zUJjh4";
     if (!key) {
-      mapsPromise = null;
       reject(new Error("Missing Google Maps API key"));
       return;
     }
-
-    const cleanup = () => {
-      if (mapsScript) {
-        mapsScript.remove();
-        mapsScript = null;
-      }
-      mapsPromise = null;
-    };
-
-    const timeout = window.setTimeout(() => {
-      cleanup();
-      reject(new Error("Google Maps timed out"));
-    }, 6000);
-
-    window.__initQuickEraMaps = () => {
-      window.clearTimeout(timeout);
-      resolve();
-    };
-
+    window.__initQuickEraMaps = () => resolve();
     const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&loading=async&callback=__initQuickEraMaps`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${key}&loading=async&callback=__initQuickEraMaps`;
     script.async = true;
     script.defer = true;
-    script.onerror = () => {
-      window.clearTimeout(timeout);
-      cleanup();
-      reject(new Error("Google Maps failed to load"));
-    };
-    mapsScript = script;
+    script.onerror = () => reject(new Error("Google Maps failed to load"));
     document.head.appendChild(script);
   });
 
@@ -99,7 +44,6 @@ export default function GoogleMap({
   loadingLabel,
   fallbackHref,
   className = "aspect-[16/10] w-full",
-  mapStyle = "light",
 }: {
   lat: number;
   lng: number;
@@ -108,12 +52,10 @@ export default function GoogleMap({
   loadingLabel?: string;
   fallbackHref?: string;
   className?: string;
-  mapStyle?: "light" | "dark";
 }) {
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
-  const dark = mapStyle === "dark";
 
   useEffect(() => {
     const node = container.current;
@@ -144,7 +86,16 @@ export default function GoogleMap({
           disableDoubleClickZoom: true,
           keyboardShortcuts: false,
           clickableIcons: false,
-          styles: dark ? DARK_MAP_STYLES : LIGHT_MAP_STYLES,
+          styles: [
+            { elementType: "geometry", stylers: [{ color: "#e8e5de" }] },
+            { elementType: "labels.text.fill", stylers: [{ color: "#3a3a39" }] },
+            { elementType: "labels.text.stroke", stylers: [{ color: "#f4f1eb" }] },
+            { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
+            { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#d5d0c8" }] },
+            { featureType: "water", elementType: "geometry", stylers: [{ color: "#c8ccc7" }] },
+            { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#d8dccd" }] },
+            { featureType: "transit", stylers: [{ visibility: "off" }] },
+          ],
         });
         new google.maps.Marker({
           position: { lat, lng },
@@ -155,7 +106,7 @@ export default function GoogleMap({
             scale: 10,
             fillColor: "#b6942f",
             fillOpacity: 1,
-            strokeColor: dark ? "#eaddb8" : "#272726",
+            strokeColor: "#272726",
             strokeWeight: 2,
           },
         });
@@ -186,7 +137,7 @@ export default function GoogleMap({
       if (fallbackTimer) window.clearTimeout(fallbackTimer);
       observer.disconnect();
     };
-  }, [lat, lng, zoom, label, dark]);
+  }, [lat, lng, zoom, label]);
 
   if (failed) {
     return (
@@ -194,7 +145,7 @@ export default function GoogleMap({
         <iframe
           title={label}
           src={`https://www.google.com/maps?q=${lat},${lng}&z=${zoom}&output=embed`}
-          className={`pointer-events-none h-full w-full border-0 ${dark ? "map-iframe-dark" : ""}`}
+          className="pointer-events-none h-full w-full border-0"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
