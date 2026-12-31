@@ -138,18 +138,15 @@ export default function ProjectDetailSpreads({
           <SectionHead eyebrow={sections.video} title={project.videoLabel[locale]} body={dict.projects.videoNote} />
           <div className={styles.videoWrap}>
             <figure className={styles.videoFigure}>
-              <img
-                src={project.renderImages[1] ?? project.hero}
-                alt={project.videoLabel[locale]}
-                width={1600}
-                height={900}
-                className={styles.photoImg}
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${project.videoId}?rel=0`}
+                title={`${project.name[locale]} — ${project.videoLabel[locale]}`}
+                className={styles.videoFrame}
                 loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
               />
-              <div aria-hidden className={styles.videoOverlay} />
-              <span aria-hidden className={styles.playBadge}>
-                <Icon name="play" />
-              </span>
             </figure>
           </div>
         </div>

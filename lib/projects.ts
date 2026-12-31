@@ -76,7 +76,9 @@ export type Project = {
   advantages: L[];
   pricing: ProjectPricing;
   videoLabel: L;
+  videoId: string;
 };
+
 
 const goldenLocation = L("القاهرة الجديدة، مصر", "New Cairo, Egypt");
 const eraLocation = L("حدائق أكتوبر، الجيزة", "October Gardens, Giza");
@@ -215,6 +217,7 @@ export const projects: Project[] = [
       paymentPlans,
     },
     videoLabel: L("جولة تعريفية بالمشروع", "Project walkthrough film"),
+    videoId: "UexE_B3sFWU",
   },
   {
     slug: "era-plaza",
@@ -339,6 +342,7 @@ export const projects: Project[] = [
       paymentPlans,
     },
     videoLabel: L("جولة تعريفية بالمشروع", "Project walkthrough film"),
+    videoId: "XeQyDHIoJJY",
   },
 ];
 

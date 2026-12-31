@@ -11,7 +11,6 @@ import GoogleMap from "@/components/GoogleMap";
 import PageHero from "@/components/PageHero";
 import ProjectDetailSpreads from "@/components/ProjectDetailSpreads";
 import ProjectPricing from "@/components/ProjectPricing";
-import SiteImage from "@/components/SiteImage";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import TrackedLink from "@/components/TrackedLink";
@@ -87,12 +86,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
       <section id="video" className="scroll-mt-32 bg-grey py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <SectionHeading eyebrow={sections.video} title={project.videoLabel[locale]} body={dict.projects.videoNote} />
-          <div className="relative mt-8">
-            <SiteImage src={project.hero} alt={project.videoLabel[locale]} className="aspect-video w-full" sizes="(min-width: 1024px) 80vw, 100vw" />
-            <div aria-hidden className="absolute inset-0 bg-ink/45" />
-            <span aria-hidden className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full border border-beige/40 bg-ink/40 text-beige">
-              <Icon name="play" className="h-6 w-6" />
-            </span>
+          <div className="relative mt-8 aspect-video w-full overflow-hidden border border-ink/15 bg-ink">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${project.videoId}?rel=0`}
+              title={`${project.name[locale]} — ${project.videoLabel[locale]}`}
+              className="h-full w-full border-0"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
         </div>
       </section>
