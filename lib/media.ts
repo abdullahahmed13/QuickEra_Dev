@@ -9,9 +9,74 @@ export type Article = {
   body: Localized[];
   imageLabel: Localized;
   image: string;
+  gallery?: string[];
 };
 
 const articleList: Article[] = [
+  {
+    slug: "quick-era-launches-queen-era-and-golden-era",
+    category: "news",
+    date: "2026-12-18",
+    title: L(
+      "تصميمات أوروبية وأسعار تنافسية.. كويك ايرا للتطوير العقاري تطلق مشروعي «كوين ايرا وجولدن ايرا» بـ 6 أكتوبر والقاهرة الجديدة",
+      "European designs and competitive prices: Quick Era Developments launches Queen Era and Golden Era projects in 6th of October and New Cairo",
+    ),
+    excerpt: L(
+      "نظمت شركة «كويك ايرا» للتطوير العقاري حفلًا في القاهرة للإعلان عن إطلاق مشروعي «كوين ايرا بلازا» و«جولدن ايرا» في 6 أكتوبر والقاهرة الجديدة.",
+      "Quick Era Developments held a ceremony in Cairo to announce the launch of Queen Era Plaza and Golden Era in 6th of October and New Cairo.",
+    ),
+    body: [
+      L(
+        "نظمت شركة «كويك ايرا» للتطوير العقاري حفل ضخم فى أحد الفنادق الشهيرة بالقاهرة، للإعلان عن إطلاق أحدث مشروعاتها التجارية الطبية داخل مصر، وهما مشروعي «كوين ايرا بلازا وجولدن ايرا» فى مدينة 6 أكتوبر والقاهرة الجديدة، وذلك ضمن خطتها الاستراتيجية لتعزيز تواجدها فى السوق العقاري المصري، حيث شهد الحفل تألق الفنانة اللبنانية هيفاء وهبي وسط حضور كبير من نجوم الفن وعملاء الشركة وأسرهم.",
+        "Quick Era Developments held a grand ceremony at a renowned hotel in Cairo to announce its latest commercial and medical projects in Egypt — Queen Era Plaza and Golden Era in 6th of October and New Cairo — as part of its strategic plan to strengthen its presence in the Egyptian real estate market. Lebanese star Haifa Wehbe attended alongside a large gathering of celebrities, clients, and their families.",
+      ),
+      L(
+        "وقال المهندس محمود حشيش، رئيس مجلس إدارة مجموعة شركات كويت ايرا، إن شركة «كويك ايرا» تمتلك محفظة أراضي واسعة وخبرة تمتد لـ 30 سنة فى دولة الكويت، واليوم نحتفل بعودة الاستثمار في مصر من خلال اطلاق مشروع «كوين ايرا مول» تجاري وطبي على مساحة 4000 متر بتصميم يضم دورًا أرضيًا و3 أدوار علوية فى الحي الإيطالي وبالقرب من محور النهر الأخضر والممشى السياحي في حدائق أكتوبر، ومشروع جولدن ايرا فى في الحي الثالث بالقاهرة الجديدة، الذي يعتبر من أهم الأحياء التي تتميز بالكثافة السكانية وهو ما يعزز النجاح الذي يمكن أن تحققه من خلال هذا المشروع، كما أن المشروع يتمتع بأنه من المشروعات التي تقع في وسط 71 ألف أسرة، ويقترب من الطرق الرئيسية، والأماكن الترفيهية مثل السيرك الإيطالي.",
+        "Eng. Mahmoud Hashish, Chairman of Kuwait Era Group of Companies, said Quick Era owns a wide land portfolio and 30 years of experience in Kuwait. The company is celebrating its return to investing in Egypt with Queen Era Mall — a commercial and medical project on 4,000 sqm with a ground floor and three upper floors in the Italian District, near the Green River axis and the tourist promenade in October Gardens — alongside Golden Era in the Third District of New Cairo, one of the most densely populated districts, which strengthens the project's prospects; it sits among 71,000 families and is close to major roads and entertainment destinations such as the Italian Circus.",
+      ),
+      L(
+        "وتقدم رجل الأعمال محمود حشيش بالشكر للرئيس عبدالفتاح السيسي على تسهيل إجراءات الاستثمار، مؤكدا أن عدد من الشركاء الكويتيين جاءوا للاستثمار فى مصر، وسيشترون أراضى لإنشاء مشروعات عقارية مميزة خلال الفترة القادمة، وأن شركة «كوين ايرا» ستحدث طفرة كبيرة في السوق العقاري المصري من خلال مشروعات بتصميمات أوربية وأسعار تنافسية.",
+        "Businessman Mahmoud Hashish thanked President Abdel Fattah El-Sisi for facilitating investment procedures, noting that a number of Kuwaiti partners have come to invest in Egypt and will buy land to develop distinguished real estate projects in the coming period, and that Quick Era will create a major leap in the Egyptian real estate market through projects with European designs and competitive prices.",
+      ),
+      L(
+        "من جانبه، أكد الشيخ عبدالله العنزي نائب رئيس مجلس إدارة شركة «كويك ايرا» للتطوير العقاري، أنهم يخوضون تجربة استثمارية جديدة داخل مصر لأنهم يؤمنون بأن السوق العقاري المصري سوق شاب وواعد، وأن الشركة فارس مجتهد ولكل مجتهد نصيب، ولديها من الخطط والإمكانات التي تؤهلها لتقديم بصمة مميزة على أرض الواقع، وتقدم بالشكر للحكومة على إتاحة تسهيلات لجذب المستثمرين الأجانب والعرب من مجلس التعاون الخليجي.",
+        "For his part, Sheikh Abdullah Al-Anzi, Vice Chairman of Quick Era Developments, said the company is embarking on a new investment experience in Egypt, believing the Egyptian real estate market is young and promising. He described the company as a diligent competitor with plans and capabilities that qualify it to deliver a distinctive mark on the ground, and thanked the government for facilitating incentives to attract foreign and Gulf Cooperation Council investors.",
+      ),
+      L(
+        "وكشف المهندس محمد حافظ، رئيس مجلس إدارة مكتب حافظ للإستشارات الهندسية، أن الموقع المميز لمشروعي «كوين ايرا وجولدن ايرا» ساعدهم بشكل كبير فى بناء فكرة معمارية فريدة، وأن شركة «كويك ايرا» تمتلك إمكانات كبيرة وستقدم منتج عالمي بتصميمات أوروبية لعملاءها.",
+        "Eng. Mohamed Hafez, Chairman of Hafez Engineering Consultancy, said the distinguished location of Queen Era and Golden Era helped the firm build a unique architectural idea, and that Quick Era has substantial capabilities and will deliver a world-class product with European designs for its clients.",
+      ),
+      L(
+        "جدير بالذكر أن شركة «كويك إيرا» للتطوير العقاري صاحبة خبرة تمتد لـ 30 سنة فى السوق وتمتلك محفظة أراضى واسعة، وتقوم بتنفيذ هذه المشروعات المميزة بالاعتماد على أفضل الاستشارات الهندسية ومكاتب التصميم وتقدم مع هذه المشروعات أفضل الأسعار التنافسية وتسهيلات التقسيط المرنة، وقدمت مشروعات سابقة فى التجمع الخامس مثل مول إيتاج ومول تراياد بيزنس بارك ومول في تراس.",
+        "It is worth noting that Quick Era Developments has 30 years of market experience and a wide land portfolio. It is executing these projects through leading engineering consultancies and design offices, offering competitive prices and flexible instalment plans. Its previous projects in the Fifth Settlement include Itaj Mall, Triad Business Park Mall, and V Terrace Mall.",
+      ),
+    ],
+    imageLabel: L("جانب من الحفل", "Attendees at the launch ceremony"),
+    image: "/images/media/besraha-launch/00.webp",
+    gallery: [
+      "/images/media/besraha-launch/01.webp",
+      "/images/media/besraha-launch/02.webp",
+      "/images/media/besraha-launch/03.webp",
+      "/images/media/besraha-launch/04.webp",
+      "/images/media/besraha-launch/05.webp",
+      "/images/media/besraha-launch/06.webp",
+      "/images/media/besraha-launch/07.webp",
+      "/images/media/besraha-launch/08.webp",
+      "/images/media/besraha-launch/09.webp",
+      "/images/media/besraha-launch/10.webp",
+      "/images/media/besraha-launch/11.webp",
+      "/images/media/besraha-launch/12.webp",
+      "/images/media/besraha-launch/13.webp",
+      "/images/media/besraha-launch/14.webp",
+      "/images/media/besraha-launch/15.webp",
+      "/images/media/besraha-launch/16.webp",
+      "/images/media/besraha-launch/17.webp",
+      "/images/media/besraha-launch/18.webp",
+      "/images/media/besraha-launch/19.webp",
+      "/images/media/besraha-launch/20.webp",
+      "/images/media/besraha-launch/23.webp",
+    ],
+  },
   {
     slug: "experience-and-background",
     category: "press",

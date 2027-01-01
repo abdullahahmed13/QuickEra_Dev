@@ -277,6 +277,25 @@
   margin-top: 1.1cqw;
 }
 
+.articleGallery {
+  margin-top: 2.4cqw;
+  columns: 2;
+  column-gap: 1.2cqw;
+}
+
+.articleGalleryItem {
+  margin: 0 0 1.2cqw;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.06);
+  break-inside: avoid;
+}
+
+.articleGalleryItem img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .relatedAside {
   min-width: 0;
   padding-inline-start: 2.4cqw;
@@ -468,6 +487,15 @@
 
   .articleCopy p + p {
     margin-top: 1.2em;
+  }
+
+  .articleGallery {
+    margin-top: 24px;
+    columns: 1;
+  }
+
+  .articleGalleryItem {
+    margin-bottom: 14px;
   }
 
   .relatedAside {

@@ -149,6 +149,19 @@ export function MediaArticleSpreads({
                   <p key={idx}>{paragraph[locale]}</p>
                 ))}
               </div>
+              {article.gallery?.length ? (
+                <div className={styles.articleGallery}>
+                  {article.gallery.map((src, idx) => (
+                    <figure key={src} className={styles.articleGalleryItem}>
+                      <img
+                        src={src}
+                        alt={`${article.imageLabel[locale]} ${idx + 2}`}
+                        loading="lazy"
+                      />
+                    </figure>
+                  ))}
+                </div>
+              ) : null}
             </div>
             <aside className={styles.relatedAside}>
               <h2 className={styles.relatedTitle}>{dict.media.relatedTitle}</h2>
