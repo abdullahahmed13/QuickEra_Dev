@@ -6,8 +6,6 @@ export default function GroupCompaniesSection({ locale }: { locale: Locale }) {
   return (
     <section className={styles.section} lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <div className={styles.spread}>
-        <p className={styles.count} dir="ltr">3 companies</p>
-
         <div className={styles.cards}>
           {groupCompanies.map((company) => (
             <a
@@ -28,10 +26,6 @@ export default function GroupCompaniesSection({ locale }: { locale: Locale }) {
                   className={styles.logo}
                   loading="eager"
                 />
-              </span>
-              <span className={styles.copy}>
-                <span className={styles.name}>{company.name}</span>
-                <span className={styles.industry}>{company.industry}</span>
               </span>
             </a>
           ))}

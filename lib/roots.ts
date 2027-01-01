@@ -44,10 +44,10 @@ export const groupCompanies: GroupCompany[] = [
     id: "kuwait-era",
     name: "KUWAIT ERA",
     industry: "Construction & Industrial Services",
-    logo: "/images/group/kuwait-era.png",
+    logo: "/images/group/kuwait-era-new-logo.webp",
     logoAlt: "KUWAIT ERA",
-    width: 855,
-    height: 974,
+    width: 720,
+    height: 520,
     href: "#",
   },
   {
