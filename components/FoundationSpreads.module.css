@@ -52,7 +52,7 @@
   width: 29.2cqw;
   z-index: 2;
   color: #000;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.93cqw;
   line-height: 1.17;
   text-align: right;
@@ -102,7 +102,7 @@
   top: 10.5cqw;
   z-index: 2;
   color: #e0dedc;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.93cqw;
   line-height: 1.17;
   text-align: right;
@@ -163,7 +163,7 @@
   width: 40.7cqw;
   z-index: 2;
   color: #000;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.9cqw;
   line-height: 1.17;
   text-align: right;
@@ -211,7 +211,7 @@
   flex: 1;
   margin: 0;
   color: #000;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.93cqw;
   line-height: 1.17;
   text-align: right;
@@ -319,8 +319,8 @@
 }
 
 .latin {
-  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
-  font-size: 1.18em;
+  font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  font-size: 1em;
   line-height: 0.95;
   letter-spacing: 0;
   white-space: nowrap;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MediaArticleSpreads } from "@/components/MediaSpreads";
@@ -46,20 +47,22 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
             <SiteImage src={article.image} alt={article.imageLabel[locale]} className="aspect-[16/9] w-full" sizes="(min-width: 1024px) 60vw, 100vw" priority />
             <div className="mx-auto mt-10 max-w-3xl space-y-5">
               <p className="lead text-ink/80">{article.excerpt[locale]}</p>
-              {article.body.map((p, idx) => <p key={idx} className="body-copy text-ink/75">{p[locale]}</p>)}
-              {article.gallery?.length ? (
-                <div className="grid grid-cols-2 gap-4 pt-5">
-                  {article.gallery.map((src, idx) => (
-                    <img
-                      key={src}
-                      src={src}
-                      alt={`${article.imageLabel[locale]} ${idx + 2}`}
-                      className="h-auto w-full"
-                      loading="lazy"
-                    />
-                  ))}
-                </div>
-              ) : null}
+              {article.body.map((p, idx) => (
+                <Fragment key={idx}>
+                  <p className="body-copy text-ink/75">{p[locale]}</p>
+                  {article.inlineMedia
+                    ?.filter((media) => media.afterParagraph === idx)
+                    .map((media, mediaIdx) => (
+                      <img
+                        key={`${media.src}-${mediaIdx}`}
+                        src={media.src}
+                        alt={media.alt?.[locale] ?? article.imageLabel[locale]}
+                        className="h-auto w-full"
+                        loading="lazy"
+                      />
+                    ))}
+                </Fragment>
+              ))}
             </div>
           </div>
           <aside className="border-t border-ink/15 pt-6 lg:border-s lg:border-t-0 lg:ps-8 lg:pt-0">

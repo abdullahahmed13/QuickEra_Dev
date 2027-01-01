@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Icon from "./Icon";
 import MediaGrid from "./MediaGrid";
@@ -146,22 +147,22 @@ export function MediaArticleSpreads({
               <span aria-hidden className={styles.articleRule} />
               <div className={styles.articleCopy}>
                 {article.body.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph[locale]}</p>
+                  <Fragment key={idx}>
+                    <p>{paragraph[locale]}</p>
+                    {article.inlineMedia
+                      ?.filter((media) => media.afterParagraph === idx)
+                      .map((media, mediaIdx) => (
+                        <figure key={`${media.src}-${mediaIdx}`} className={styles.articleFigure}>
+                          <img
+                            src={media.src}
+                            alt={media.alt?.[locale] ?? article.imageLabel[locale]}
+                            loading="lazy"
+                          />
+                        </figure>
+                      ))}
+                  </Fragment>
                 ))}
               </div>
-              {article.gallery?.length ? (
-                <div className={styles.articleGallery}>
-                  {article.gallery.map((src, idx) => (
-                    <figure key={src} className={styles.articleGalleryItem}>
-                      <img
-                        src={src}
-                        alt={`${article.imageLabel[locale]} ${idx + 2}`}
-                        loading="lazy"
-                      />
-                    </figure>
-                  ))}
-                </div>
-              ) : null}
             </div>
             <aside className={styles.relatedAside}>
               <h2 className={styles.relatedTitle}>{dict.media.relatedTitle}</h2>

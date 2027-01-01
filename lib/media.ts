@@ -9,7 +9,13 @@ export type Article = {
   body: Localized[];
   imageLabel: Localized;
   image: string;
-  gallery?: string[];
+  inlineMedia?: ArticleMedia[];
+};
+
+export type ArticleMedia = {
+  afterParagraph: number;
+  src: string;
+  alt?: Localized;
 };
 
 const articleList: Article[] = [
@@ -53,28 +59,30 @@ const articleList: Article[] = [
     ],
     imageLabel: L("جانب من الحفل", "Attendees at the launch ceremony"),
     image: "/images/media/besraha-launch/00.webp",
-    gallery: [
-      "/images/media/besraha-launch/01.webp",
-      "/images/media/besraha-launch/02.webp",
-      "/images/media/besraha-launch/03.webp",
-      "/images/media/besraha-launch/04.webp",
-      "/images/media/besraha-launch/05.webp",
-      "/images/media/besraha-launch/06.webp",
-      "/images/media/besraha-launch/07.webp",
-      "/images/media/besraha-launch/08.webp",
-      "/images/media/besraha-launch/09.webp",
-      "/images/media/besraha-launch/10.webp",
-      "/images/media/besraha-launch/11.webp",
-      "/images/media/besraha-launch/12.webp",
-      "/images/media/besraha-launch/13.webp",
-      "/images/media/besraha-launch/14.webp",
-      "/images/media/besraha-launch/15.webp",
-      "/images/media/besraha-launch/16.webp",
-      "/images/media/besraha-launch/17.webp",
-      "/images/media/besraha-launch/18.webp",
-      "/images/media/besraha-launch/19.webp",
-      "/images/media/besraha-launch/20.webp",
-      "/images/media/besraha-launch/23.webp",
+    inlineMedia: [
+      { afterParagraph: 0, src: "/images/media/besraha-launch/01.webp" },
+      { afterParagraph: 0, src: "/images/media/besraha-launch/02.webp" },
+      { afterParagraph: 1, src: "/images/media/besraha-launch/03.webp" },
+      { afterParagraph: 2, src: "/images/media/besraha-launch/04.webp" },
+      { afterParagraph: 2, src: "/images/media/besraha-launch/05.webp" },
+      { afterParagraph: 2, src: "/images/media/besraha-launch/06.webp" },
+      { afterParagraph: 3, src: "/images/media/besraha-launch/07.webp" },
+      { afterParagraph: 3, src: "/images/media/besraha-launch/08.webp" },
+      { afterParagraph: 4, src: "/images/media/besraha-launch/09.webp" },
+      { afterParagraph: 4, src: "/images/media/besraha-launch/10.webp" },
+      { afterParagraph: 4, src: "/images/media/besraha-launch/11.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/12.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/13.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/14.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/15.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/16.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/17.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/18.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/19.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/20.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/21.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/22.webp" },
+      { afterParagraph: 5, src: "/images/media/besraha-launch/23.webp" },
     ],
   },
   {

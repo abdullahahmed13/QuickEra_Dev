@@ -87,7 +87,7 @@
   z-index: 2;
   width: 72cqw;
   color: #e0dedc;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.90cqw;
   line-height: 1.17;
   text-align: right;
@@ -133,8 +133,8 @@
 }
 
 .captionZarid {
-  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
-  font-size: 1.08em;
+  font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  font-size: 1em;
   line-height: 1;
 }
 
@@ -325,7 +325,7 @@
 .cardTitle {
   margin: 0.45cqw 0 0;
   color: #000;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 1.32cqw;
   font-weight: 400;
   line-height: 1.4;
@@ -339,7 +339,7 @@
 .cardDetails {
   margin: 0.25cqw 0 0;
   color: #000;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 1.02cqw;
   line-height: 1.6;
   text-align: right;
@@ -352,8 +352,8 @@
 }
 
 .latin {
-  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
-  font-size: 1.18em;
+  font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  font-size: 1em;
   line-height: 0.95;
   white-space: nowrap;
   unicode-bidi: isolate;
@@ -361,8 +361,8 @@
 }
 
 .latinCard {
-  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
-  font-size: 1.18em;
+  font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  font-size: 1em;
   line-height: 1;
   white-space: nowrap;
   unicode-bidi: isolate;
@@ -432,7 +432,7 @@
     white-space: normal;
   }
 
-  .captionZarid { font-size: 13.5px; }
+  .captionZarid { font-size: 1em; }
 
   .rightEyebrow {
     position: static;
@@ -551,7 +551,7 @@
     line-height: 1.65;
   }
 
-  .latinCard { font-size: 1.18em; }
+  .latinCard { font-size: 1em; }
 }
 
 .projectsSpread {
@@ -620,7 +620,7 @@
   width: 33.7cqw;
   z-index: 2;
   color: #000;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.90cqw;
   line-height: 1.17;
   text-align: right;
@@ -662,7 +662,7 @@
   z-index: 2;
   margin: 0;
   color: #000;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 1.02cqw;
   line-height: 1.4;
   text-align: right;
@@ -760,7 +760,7 @@
   width: 24.5cqw;
   z-index: 2;
   color: #e0dedc;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.90cqw;
   line-height: 1.17;
   text-align: right;
@@ -791,7 +791,7 @@
   width: 30.5cqw;
   z-index: 2;
   color: #e0dedc;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.89cqw;
   line-height: 1.17;
   text-align: right;
@@ -858,7 +858,7 @@
   z-index: 2;
   margin: 0;
   color: #e0dedc;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 1.02cqw;
   line-height: 1.4;
   white-space: nowrap;

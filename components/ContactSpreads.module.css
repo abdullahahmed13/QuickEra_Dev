@@ -102,7 +102,7 @@
 .officeAddress {
   margin: 0.85cqw 0 0;
   color: #e0dedc;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.98cqw;
   line-height: 1.55;
   white-space: pre-line;
@@ -121,7 +121,7 @@
   align-items: center;
   gap: 0.45cqw;
   color: #eaddb8;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.95cqw;
   line-height: 1.5;
   text-decoration: none;

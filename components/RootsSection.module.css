@@ -135,7 +135,7 @@
   right: 56.6cqw;
   width: 35cqw;
   color: #000;
-  font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.95cqw;
   line-height: 1.16;
   text-align: right;
@@ -157,8 +157,8 @@
 }
 
 .zarid {
-  font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
-  font-size: 1.18em;
+  font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  font-size: 1em;
   line-height: 0.95;
   white-space: nowrap;
   unicode-bidi: isolate;
