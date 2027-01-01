@@ -54,7 +54,7 @@
 .photo {
   position: absolute;
   left: 1.63cqw;
-  top: 4.7cqw;
+  top: 3.46cqw;
   width: 45.9cqw;
   height: 28.4cqw;
   margin: 0;
@@ -86,7 +86,7 @@
 
 .titleWrap {
   position: absolute;
-  top: 2.38cqw;
+  top: 1.2cqw;
   right: 7.5cqw;
   z-index: 2;
   font-size: 4.16cqw;
@@ -116,7 +116,7 @@
 
 .subhead {
   position: absolute;
-  top: 7.88cqw;
+  top: 6.7cqw;
   right: 14.5cqw;
   z-index: 2;
   margin: 0;
@@ -130,7 +130,7 @@
 
 .body {
   position: absolute;
-  top: 10.32cqw;
+  top: 9.14cqw;
   right: 6.7cqw;
   width: 35.2cqw;
   color: #e0dedc;

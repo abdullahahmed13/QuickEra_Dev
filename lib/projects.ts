@@ -69,7 +69,7 @@ export type Project = {
   galleryImages: string[];
   renderImages: string[];
   renderLabels: L[];
-  floorPlans: { key: string; label: L; imageLabel: L }[];
+  floorPlans: { key: string; label: L; imageLabel: L; image: string }[];
   commercialUnits: Unit[];
   medicalUnits: Unit[];
   amenities: L[];
@@ -162,10 +162,13 @@ export const projects: Project[] = [
       L("المدخل الرئيسي", "Main entrance"),
     ],
     floorPlans: [
-      { key: "ground", label: L("الطابق الأرضي", "Ground floor"), imageLabel: L("مخطط الطابق الأرضي", "Ground floor plan") },
-      { key: "first", label: L("الطابق الأول", "First floor"), imageLabel: L("مخطط الطابق الأول", "First floor plan") },
-      { key: "typical", label: L("الطابق النموذجي", "Typical floor"), imageLabel: L("مخطط الطابق النموذجي", "Typical floor plan") },
-      { key: "roof", label: L("السطح", "Roof"), imageLabel: L("مخطط السطح", "Roof plan") },
+      { key: "ground", label: L("الطابق الأرضي", "Ground floor"), imageLabel: L("مخطط الطابق الأرضي", "Ground floor plan"), image: "/images/plans/golden-era/ground.webp" },
+      { key: "first", label: L("الطابق الأول", "First floor"), imageLabel: L("مخطط الطابق الأول", "First floor plan"), image: "/images/plans/golden-era/first.webp" },
+      { key: "second", label: L("الطابق الثاني", "Second floor"), imageLabel: L("مخطط الطابق الثاني", "Second floor plan"), image: "/images/plans/golden-era/second.webp" },
+      { key: "third", label: L("الطابق الثالث", "Third floor"), imageLabel: L("مخطط الطابق الثالث", "Third floor plan"), image: "/images/plans/golden-era/third.webp" },
+      { key: "basement-1", label: L("بيزمنت 1", "Basement 1"), imageLabel: L("مخطط بيزمنت 1", "Basement 1 plan"), image: "/images/plans/golden-era/basement-1.webp" },
+      { key: "basement-2", label: L("بيزمنت 2", "Basement 2"), imageLabel: L("مخطط بيزمنت 2", "Basement 2 plan"), image: "/images/plans/golden-era/basement-2.webp" },
+      { key: "basement-3", label: L("بيزمنت 3", "Basement 3"), imageLabel: L("مخطط بيزمنت 3", "Basement 3 plan"), image: "/images/plans/golden-era/basement-3.webp" },
     ],
     commercialUnits: [
       { type: L("محل تجاري – واجهة", "Retail – Frontage"), size: "45–90", price: null, status: available },
@@ -292,9 +295,12 @@ export const projects: Project[] = [
       L("الواجهة مساءً", "Evening facade"),
     ],
     floorPlans: [
-      { key: "ground", label: L("الطابق الأرضي", "Ground floor"), imageLabel: L("مخطط الطابق الأرضي", "Ground floor plan") },
-      { key: "first", label: L("الطابق الأول", "First floor"), imageLabel: L("مخطط الطابق الأول", "First floor plan") },
-      { key: "typical", label: L("الطابق النموذجي", "Typical floor"), imageLabel: L("مخطط الطابق النموذجي", "Typical floor plan") },
+      { key: "ground", label: L("الطابق الأرضي", "Ground floor"), imageLabel: L("مخطط الطابق الأرضي", "Ground floor plan"), image: "/images/plans/twin-era/ground.webp" },
+      { key: "first", label: L("الطابق الأول", "First floor"), imageLabel: L("مخطط الطابق الأول", "First floor plan"), image: "/images/plans/twin-era/first.webp" },
+      { key: "second", label: L("الطابق الثاني", "Second floor"), imageLabel: L("مخطط الطابق الثاني", "Second floor plan"), image: "/images/plans/twin-era/second.webp" },
+      { key: "third", label: L("الطابق الثالث", "Third floor"), imageLabel: L("مخطط الطابق الثالث", "Third floor plan"), image: "/images/plans/twin-era/third.webp" },
+      { key: "basement-1", label: L("بيزمنت 1", "Basement 1"), imageLabel: L("مخطط بيزمنت 1", "Basement 1 plan"), image: "/images/plans/twin-era/basement-1.webp" },
+      { key: "basement-2", label: L("بيزمنت 2", "Basement 2"), imageLabel: L("مخطط بيزمنت 2", "Basement 2 plan"), image: "/images/plans/twin-era/basement-2.webp" },
     ],
     commercialUnits: [
       { type: L("محل تجاري", "Retail unit"), size: "35–75", price: null, status: available },

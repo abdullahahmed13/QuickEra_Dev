@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { config } from "@/lib/config";
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/locale";
 import type { Project } from "@/lib/projects";
-import Placeholder from "./Placeholder";
 import TrackedLink from "./TrackedLink";
 import Icon from "./Icon";
 
@@ -52,10 +50,19 @@ export default function FloorPlanTabs({
         ))}
       </div>
       <div role="tabpanel" id={`plan-panel-${plan.key}`} aria-labelledby={`plan-tab-${plan.key}`} className={spread ? "mt-7" : "mt-6"}>
-        <Placeholder label={plan.imageLabel[locale]} note={dict.common.placeholderNote} className="aspect-[16/10] w-full" />
+        <figure className="m-0 overflow-hidden border border-ink/15 bg-white">
+          <img
+            src={plan.image}
+            alt={plan.imageLabel[locale]}
+            width={2200}
+            height={1238}
+            className="block h-auto w-full"
+            loading="lazy"
+          />
+        </figure>
         <div className={spread ? "mt-7 flex flex-wrap items-center gap-5" : "mt-6 flex flex-wrap items-center gap-4"}>
           <TrackedLink
-            href={`${config.floorPlanHref}#${project.slug}-${plan.key}`}
+            href={plan.image}
             event="brochure_download"
             project={project.slug}
             locale={locale}
@@ -65,7 +72,7 @@ export default function FloorPlanTabs({
               : "inline-flex min-h-11 items-center gap-2 border border-ink/30 px-5 py-2.5 text-[0.8125rem] font-medium transition-colors hover:bg-ink hover:text-beige"}
           >
             <Icon name="download" className="h-4 w-4" />
-            {dict.common.downloadPdf}
+            {dict.common.downloadPlan}
           </TrackedLink>
           {!spread && <p className="text-[0.8rem] text-ink/75">{dict.projects.floorPlanNote}</p>}
         </div>
