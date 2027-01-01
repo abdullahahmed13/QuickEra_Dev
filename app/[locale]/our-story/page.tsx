@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AboutSection from "@/components/AboutSection";
 import RootsSection from "@/components/RootsSection";
-import LogoGridSection from "@/components/LogoGridSection";
+import GroupCompaniesSection from "@/components/GroupCompaniesSection";
 import Reveal from "@/components/Reveal";
 import { localeParams, resolvePage } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -59,12 +59,12 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
 
             <Reveal delay={140} className="founder-copy">
               <p className="chairman-lead text-gold">{withLatinNames(dict.story.chairman.paragraphs[0])}</p>
-              <div className="chairman-body mt-4 space-y-1.5">
+              <div className="chairman-body mt-5 space-y-2.5">
                 {chairmanParagraphs.slice(1).map((paragraph) => (
                   <p key={paragraph} className="body-copy text-ink">{withLatinNames(paragraph)}</p>
                 ))}
               </div>
-              <div className="mt-4 flex items-center gap-4">
+              <div className="mt-5 flex items-center gap-4">
                 <span aria-hidden className="h-px w-10 bg-gold" />
                 <div>
                   <p className="font-signature text-[1.6rem] leading-tight text-gold">{dict.story.chairman.name}</p>
@@ -78,7 +78,7 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
 
       <AboutSection locale={locale} />
       <RootsSection locale={locale} />
-      <LogoGridSection locale={locale} />
+      <GroupCompaniesSection locale={locale} />
     </>
   );
 }

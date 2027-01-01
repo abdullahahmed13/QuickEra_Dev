@@ -320,9 +320,12 @@
 
 .latin {
   font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
-  font-size: 1em;
+  font-size: 1.18em;
+  line-height: 0.95;
   letter-spacing: 0;
   white-space: nowrap;
+  unicode-bidi: isolate;
+  direction: ltr;
 }
 
 .hideLine {

@@ -134,7 +134,8 @@
 
 .captionZarid {
   font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
-  font-size: 0.91cqw;
+  font-size: 1.08em;
+  line-height: 1;
 }
 
 .wave {
@@ -352,14 +353,20 @@
 
 .latin {
   font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
-  font-size: 1em;
+  font-size: 1.18em;
+  line-height: 0.95;
   white-space: nowrap;
+  unicode-bidi: isolate;
+  direction: ltr;
 }
 
 .latinCard {
   font-family: "29LT Zarid Display", "Cormorant Garamond", Georgia, serif;
-  font-size: 1.05cqw;
+  font-size: 1.18em;
+  line-height: 1;
   white-space: nowrap;
+  unicode-bidi: isolate;
+  direction: ltr;
 }
 
 @media (max-width: 1099px) {
@@ -544,7 +551,7 @@
     line-height: 1.65;
   }
 
-  .latinCard { font-size: 15px; }
+  .latinCard { font-size: 1.18em; }
 }
 
 .projectsSpread {

@@ -12,10 +12,10 @@
 @font-face { font-family: "Baghdad"; src: url("/fonts/baghdad-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Neo Sans Arabic"; src: url("/fonts/neosansarabic-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Abdo Joody"; src: url("/fonts/abdojoody-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Cochin"; src: url("/fonts/cochin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cochin"; src: url("/fonts/cochin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; size-adjust: 108%; }
 @font-face { font-family: "29LT Zarid Display"; src: url("/fonts/zarid-display.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Minion Pro"; src: url("/fonts/minion-pro.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Cochin"; src: url("/fonts/cochin-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cochin"; src: url("/fonts/cochin-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; size-adjust: 108%; }
 
 @theme {
   --color-ink: #272726;        /* dark grey */
@@ -41,7 +41,8 @@
   --font-body: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
 }
 [dir="rtl"] .font-baghdad { font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif; }
-.font-cochin { font-family: "Cochin", Georgia, serif; font-size: 1.06em; letter-spacing: 0.01em; unicode-bidi: isolate; direction: ltr; white-space: nowrap; }
+/* Latin words/numbers inside Arabic body copy: sized relative to the surrounding text */
+.font-cochin { font-family: "Cochin", Georgia, serif; font-size: 1.04em; line-height: 0.95; letter-spacing: 0.01em; unicode-bidi: isolate; direction: ltr; white-space: nowrap; }
 [dir="rtl"] .font-signature { font-family: "Cochin", "Baghdad", "Neo Sans Arabic", Tahoma, serif; }
 
 * { box-sizing: border-box; font-synthesis: none; }
@@ -228,28 +229,28 @@ body {
   }
 }
 .chairman-lead {
-  font-size: 0.95rem;
+  font-size: 1.08rem;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 [dir="rtl"] .chairman-lead {
   font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 [dir="rtl"] .chairman-body p {
-  font-size: 0.82rem;
-  line-height: 1.42;
+  font-size: 0.98rem;
+  line-height: 1.6;
   text-align: justify;
   text-align-last: right;
 }
 @media (max-width: 1099px) {
   [dir="rtl"] .chairman-lead {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.65;
   }
   [dir="rtl"] .chairman-body p {
-    font-size: 1.09375rem;
+    font-size: 1.125rem;
     line-height: 1.8;
     text-align: right;
   }
