@@ -6,7 +6,6 @@ export default function GroupCompaniesSection({ locale }: { locale: Locale }) {
   return (
     <section className={styles.section} lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <div className={styles.spread}>
-        <span aria-hidden className={styles.divider} />
         <p className={styles.count} dir="ltr">3 companies</p>
 
         <div className={styles.cards}>
