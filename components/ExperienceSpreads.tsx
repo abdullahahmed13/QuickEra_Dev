@@ -52,6 +52,9 @@ function Header({ dark }: { dark: boolean }) {
 }
 
 function KuwaitEraSection() {
+  const rightParagraphs = kuwaitEraSpread.rightParagraphs.slice(0, 2);
+  const leftParagraphs = kuwaitEraSpread.rightParagraphs.slice(2);
+
   return (
     <section className={`${styles.section} ${styles.dark}`} lang="ar" dir="rtl">
       <div className={styles.spread}>
@@ -69,28 +72,56 @@ function KuwaitEraSection() {
           />
         </div>
 
-        <p className={styles.caption}>
-          {kuwaitEraSpread.captionBefore}{" "}
-          <span className={styles.captionZarid}>{kuwaitEraSpread.captionLatin}</span>
-        </p>
-
         <h2 className={styles.rightEyebrow}>{kuwaitEraSpread.rightEyebrow}</h2>
+
         <div className={styles.rightBody}>
-          {kuwaitEraSpread.rightParagraphs.map((paragraph) => (
+          {rightParagraphs.map((paragraph) => (
             <p key={paragraph}>{withLatin(paragraph)}</p>
           ))}
         </div>
 
-        <figure className={styles.wave}>
+        <div className={styles.leftBody}>
+          {leftParagraphs.map((paragraph) => (
+            <p key={paragraph}>{withLatin(paragraph)}</p>
+          ))}
+        </div>
+
+        <figure className={styles.kuwaitPhoto}>
           <img
-            src="/images/experience/wave.jpg"
-            alt="تشكيلات صخرية رملية متموجة"
-            width={2136}
-            height={273}
-            className={styles.waveImg}
-            loading="eager"
+            src="/images/experience/construction.jpg"
+            alt="مبنى تحت الإنشاء"
+            width={2000}
+            height={1121}
+            className={styles.kuwaitPhotoImg}
+            loading="lazy"
           />
         </figure>
+
+        <figure className={styles.kuwaitStripRight}>
+          <img
+            src="/images/experience/construction.jpg"
+            alt=""
+            aria-hidden
+            width={2000}
+            height={1121}
+            className={styles.kuwaitStripImg}
+            loading="lazy"
+          />
+        </figure>
+        <figure className={styles.kuwaitStripLeft}>
+          <img
+            src="/images/experience/construction.jpg"
+            alt=""
+            aria-hidden
+            width={2000}
+            height={1121}
+            className={styles.kuwaitStripImg}
+            loading="lazy"
+          />
+        </figure>
+
+        <h3 className={styles.kuwaitBottomHeading}>{kuwaitEraSpread.bottomHeading}</h3>
+        <p className={styles.kuwaitBottomLine}>{kuwaitEraSpread.bottomLine}</p>
       </div>
     </section>
   );
