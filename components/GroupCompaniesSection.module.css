@@ -14,7 +14,13 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2cqw;
-  align-items: stretch;
+  align-items: start;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .card {
@@ -72,6 +78,44 @@
   transform: scale(1.06);
 }
 
+.caption {
+  margin-top: 1.25cqw;
+  padding-inline: 0.2cqw;
+  text-align: right;
+}
+
+.captionHead {
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+}
+
+.captionTitle {
+  flex: none;
+  max-width: 82%;
+  margin: 0;
+  color: #44120c;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1.08cqw;
+  line-height: 1.55;
+}
+
+.captionRule {
+  flex: 1;
+  min-width: 1.6cqw;
+  height: 1px;
+  background: #b6952f;
+}
+
+.captionBody {
+  margin: 0.35cqw 0 0;
+  color: #111;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-size: 0.98cqw;
+  line-height: 1.6;
+}
+
 @media (max-width: 1099px) {
   .section {
     padding: 0 20px 40px;
@@ -103,5 +147,30 @@
   .logoBox {
     width: 130px;
     height: 88px;
+  }
+
+  .caption {
+    margin-top: 12px;
+    padding-inline: 2px;
+  }
+
+  .captionHead {
+    gap: 12px;
+  }
+
+  .captionTitle {
+    max-width: 80%;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .captionRule {
+    min-width: 28px;
+  }
+
+  .captionBody {
+    margin-top: 5px;
+    font-size: 15.5px;
+    line-height: 1.65;
   }
 }

@@ -31,6 +31,8 @@ export type GroupCompany = {
   id: string;
   name: string;
   industry: string;
+  captionHeading: string;
+  captionBody: string;
   logo: string;
   logoAlt: string;
   width: number;
@@ -44,6 +46,8 @@ export const groupCompanies: GroupCompany[] = [
     id: "kuwait-era",
     name: "KUWAIT ERA",
     industry: "Construction & Industrial Services",
+    captionHeading: "خبرة فنية وتشغيلية عبر مراحل التنفيذ",
+    captionBody: "من الإنشاءات والخدمات الصناعية إلى إدارة المشروعات وتشغيل المرافق.",
     logo: "/images/group/kuwait-era-new-logo.webp",
     logoAlt: "KUWAIT ERA",
     width: 720,
@@ -54,6 +58,8 @@ export const groupCompanies: GroupCompany[] = [
     id: "hopes",
     name: "HOPES",
     industry: "Building & Finishing",
+    captionHeading: "من الإنشاء إلى التسليم",
+    captionBody: "خبرات متكاملة في تنفيذ المباني، والتشطيبات، وحماية المنشآت.",
     logo: "/images/group/hopes-international-cutout.webp",
     logoAlt: "HOPES",
     width: 640,
@@ -64,6 +70,8 @@ export const groupCompanies: GroupCompany[] = [
     id: "center-claimer",
     name: "CENTER CLAIMER",
     industry: "Contracts, Cost & Project Consultancy",
+    captionHeading: "إدارة الأبعاد الفنية والتجارية والتعاقدية للمشروعات",
+    captionBody: "استشارات متخصصة في العقود، والتكاليف، والمطالبات، وإدارة المشروعات.",
     logo: "/images/group/center-claimer-new-logo.webp",
     logoAlt: "CENTER CLAIMER",
     width: 639,
