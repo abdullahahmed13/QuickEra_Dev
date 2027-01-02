@@ -294,8 +294,6 @@ export default function ProjectDetailSpreads({
                   loadingLabel={dict.common.loadingMap}
                   fallbackHref={project.mapUrl}
                   className="aspect-[16/10] w-full"
-                  darkModeLabel={dict.common.mapDarkMode}
-                  lightModeLabel={dict.common.mapLightMode}
                   toggleLabel={dict.common.mapToggleLabel}
                 />
               </div>

@@ -131,8 +131,6 @@
     "viewMap": "View full map",
     "loadingMap": "Loading map…",
     "showMore": "Show more",
-    "mapDarkMode": "Dark mode",
-    "mapLightMode": "Light mode",
     "mapToggleLabel": "Toggle map theme"
   },
   "home": {

@@ -176,7 +176,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
           <div>
             <SectionHeading eyebrow={sections.location} title={project.location[locale]} body={dict.projects.locationIntro} />
             <div className="mt-8">
-              <GoogleMap lat={project.lat} lng={project.lng} zoom={15} label={`${project.name[locale]} — ${sections.location}`} loadingLabel={dict.common.loadingMap} fallbackHref={project.mapUrl} darkModeLabel={dict.common.mapDarkMode} lightModeLabel={dict.common.mapLightMode} toggleLabel={dict.common.mapToggleLabel} className="aspect-[16/10] w-full" />
+              <GoogleMap lat={project.lat} lng={project.lng} zoom={15} label={`${project.name[locale]} — ${sections.location}`} loadingLabel={dict.common.loadingMap} fallbackHref={project.mapUrl} toggleLabel={dict.common.mapToggleLabel} className="aspect-[16/10] w-full" />
               <a href={project.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-[0.75rem] font-medium text-ink/80 underline decoration-copper/70 underline-offset-4 hover:text-ink">
                 <Icon name="pin" className="h-4 w-4" />
                 {dict.common.openMap}

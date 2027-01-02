@@ -68,8 +68,6 @@ export default function GoogleMap({
   loadingLabel,
   fallbackHref,
   className = "aspect-[16/10] w-full",
-  darkModeLabel = "الوضع الداكن",
-  lightModeLabel = "الوضع الفاتح",
   toggleLabel = "تبديل مظهر الخريطة",
 }: {
   lat: number;
@@ -79,8 +77,6 @@ export default function GoogleMap({
   loadingLabel?: string;
   fallbackHref?: string;
   className?: string;
-  darkModeLabel?: string;
-  lightModeLabel?: string;
   toggleLabel?: string;
 }) {
   const container = useRef<HTMLDivElement>(null);
@@ -173,6 +169,7 @@ export default function GoogleMap({
   const themeButton = (
     <button
       type="button"
+      dir="ltr"
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -181,10 +178,23 @@ export default function GoogleMap({
       aria-label={toggleLabel}
       aria-pressed={dark}
       title={toggleLabel}
-      className="absolute end-3 top-3 z-30 inline-flex min-h-9 items-center gap-2 border border-ink/20 bg-beige/95 px-3 py-2 text-[0.76rem] font-medium text-ink shadow-sm transition-colors hover:bg-ink hover:text-beige"
+      className="absolute left-3 top-3 z-30 inline-flex h-10 w-[74px] items-center rounded-full border border-ink/20 bg-beige/95 p-1 shadow-sm transition-colors hover:border-ink/40"
     >
-      <span aria-hidden>{dark ? "☀" : "☾"}</span>
-      {dark ? lightModeLabel : darkModeLabel}
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute top-1 left-1 h-8 w-8 rounded-full bg-ink shadow-sm transition-transform duration-300 ease-out ${dark ? "translate-x-[34px]" : "translate-x-0"}`}
+      />
+      <span aria-hidden className={`relative z-10 flex h-8 w-8 items-center justify-center transition-colors ${dark ? "text-ink/50" : "text-beige"}`}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />
+        </svg>
+      </span>
+      <span aria-hidden className={`relative z-10 flex h-8 w-8 items-center justify-center transition-colors ${dark ? "text-beige" : "text-ink/50"}`}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M20.2 14.2A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.2 14.2Z" />
+        </svg>
+      </span>
     </button>
   );
 
