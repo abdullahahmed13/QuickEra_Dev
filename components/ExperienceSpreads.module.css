@@ -83,13 +83,13 @@
 .rightBody {
   position: absolute;
   top: 8.2cqw;
-  right: 13.2cqw;
+  right: 14.1cqw;
   z-index: 2;
-  width: 72cqw;
+  width: 58cqw;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.90cqw;
-  line-height: 1.17;
+  font-size: 0.88cqw;
+  line-height: 1.25;
   text-align: right;
   direction: rtl;
 }
@@ -99,14 +99,14 @@
 }
 
 .rightBody p + p {
-  margin-top: 0.93cqw;
+  margin-top: 0.75cqw;
 }
 
 .goldLogoWrap {
   position: absolute;
-  top: 5.2cqw;
+  top: 5.05cqw;
   right: 3.1cqw;
-  width: 8.1cqw;
+  width: 9.8cqw;
   z-index: 1;
 }
 
@@ -118,8 +118,8 @@
 
 .caption {
   position: absolute;
-  top: 18.85cqw;
-  right: 2.65cqw;
+  top: 14.4cqw;
+  right: 2.35cqw;
   z-index: 2;
   margin: 0;
   transform: translateY(-50%);
@@ -615,20 +615,20 @@
 
 .hopesBody {
   position: absolute;
-  top: 13.03cqw;
+  top: 12.7cqw;
   right: 57.23cqw;
-  width: 33.7cqw;
+  width: 34.5cqw;
   z-index: 2;
   color: #000;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.90cqw;
-  line-height: 1.17;
+  font-size: 0.84cqw;
+  line-height: 1.28;
   text-align: right;
   direction: rtl;
 }
 
 .hopesBody p { margin: 0; }
-.hopesBody p + p { margin-top: 0.93cqw; }
+.hopesBody p + p { margin-top: 0.68cqw; }
 
 .tagline { display: contents; }
 
@@ -671,10 +671,10 @@
 
 .hopesBadge {
   position: absolute;
-  left: 2.14cqw;
+  left: 0.8cqw;
   top: 25.3cqw;
-  width: 7.9cqw;
-  height: 7.9cqw;
+  width: 7.2cqw;
+  height: 7.2cqw;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
@@ -761,14 +761,14 @@
   z-index: 2;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.90cqw;
-  line-height: 1.17;
+  font-size: 0.88cqw;
+  line-height: 1.3;
   text-align: right;
   direction: rtl;
 }
 
 .centerBody p { margin: 0; }
-.centerBody p + p { margin-top: 0.93cqw; }
+.centerBody p + p { margin-top: 0.7cqw; }
 
 .centerLeftEyebrow {
   position: absolute;
@@ -792,18 +792,18 @@
   z-index: 2;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.89cqw;
-  line-height: 1.17;
+  font-size: 0.88cqw;
+  line-height: 1.3;
   text-align: right;
   direction: rtl;
 }
 
 .centerLeftBody p { margin: 0; }
-.centerLeftBody p + p { margin-top: 0.93cqw; }
+.centerLeftBody p + p { margin-top: 0.7cqw; }
 
-.centerAfter { margin-top: 0.93cqw !important; }
+.centerAfter { margin-top: 0.7cqw !important; }
 .centerAfter:first-child { margin-top: 0 !important; }
-.centerAfter + .centerAfter { margin-top: 0.93cqw !important; }
+.centerAfter + .centerAfter { margin-top: 0.7cqw !important; }
 
 .stripRow {
   display: contents;

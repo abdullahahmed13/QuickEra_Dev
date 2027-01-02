@@ -60,10 +60,10 @@ function KuwaitEraSection() {
 
         <div className={styles.goldLogoWrap}>
           <img
-            src="/images/brand/kuwait-era-gold.svg"
+            src="/images/group/kuwait-era-new-logo-light.webp"
             alt="KUWAIT ERA"
-            width={137}
-            height={140}
+            width={720}
+            height={520}
             className={styles.goldLogo}
             loading="eager"
           />
@@ -240,6 +240,7 @@ function CenterClaimerSection() {
         <h2 className={styles.centerLeftEyebrow}>{centerClaimerSpread.leftEyebrow}</h2>
 
         <div className={styles.centerLeftBody}>
+          <p className={styles.centerAfter}>{withLatin(centerClaimerSpread.leftOpening)}</p>
           <p className={styles.centerAfter}>{withLatin(centerClaimerSpread.afterIntro)}</p>
           <p className={styles.centerAfter}>{withLatin(centerClaimerSpread.afterSecond)}</p>
         </div>
