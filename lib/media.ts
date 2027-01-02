@@ -260,12 +260,12 @@ const articleList: Article[] = [
 
 const VISIBLE_ARTICLE_SLUGS = new Set(["quick-era-launches-queen-era-and-golden-era"]);
 
-export const articles = articleList
-  .filter((article) => VISIBLE_ARTICLE_SLUGS.has(article.slug))
-  .sort((a, b) => b.date.localeCompare(a.date));
+export const allArticles = [...articleList].sort((a, b) => b.date.localeCompare(a.date));
+
+export const articles = allArticles.filter((article) => VISIBLE_ARTICLE_SLUGS.has(article.slug));
 
 export const articleCategories = ["news", "press", "events", "gallery"] as const;
 
 export function getArticle(slug: string) {
-  return articles.find((a) => a.slug === slug);
+  return allArticles.find((a) => a.slug === slug);
 }

@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/format";
 import { config } from "@/lib/config";
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/locale";
-import { articles, type Article } from "@/lib/media";
+import { allArticles, articles, type Article } from "@/lib/media";
 import shared from "./ProjectSpreads.module.css";
 import styles from "./MediaSpreads.module.css";
 
@@ -100,7 +100,7 @@ export function MediaArticleSpreads({
   article: Article;
 }) {
   const base = `/${locale}`;
-  const related = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
+  const related = allArticles.filter((a) => a.slug !== article.slug).slice(0, 2);
 
   return (
     <div className={shared.page}>

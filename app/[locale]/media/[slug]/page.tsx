@@ -6,7 +6,7 @@ import { MediaArticleSpreads } from "@/components/MediaSpreads";
 import SiteImage from "@/components/SiteImage";
 import Reveal from "@/components/Reveal";
 import { formatDate } from "@/lib/format";
-import { articles, getArticle } from "@/lib/media";
+import { allArticles, getArticle } from "@/lib/media";
 import { localeParams, resolvePage } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 
@@ -27,7 +27,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
   if (!article) notFound();
   if (locale === "ar") return <MediaArticleSpreads locale={locale} dict={dict} article={article} />;
   const base = `/${locale}`;
-  const related = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
+  const related = allArticles.filter((a) => a.slug !== article.slug).slice(0, 2);
 
   return (
     <article>
