@@ -90,7 +90,7 @@ body {
 
 /* first section on Our Story fills the viewport below the sticky header */
 .story-hero {
-  --story-header-h: clamp(104px, 7.8vw, 128px);
+  --story-header-h: clamp(124px, 9.2vw, 154px);
   min-height: calc(100svh - 77px);
 }
 
@@ -119,7 +119,7 @@ body {
   color: #b6952f;
   font-family: "Neo Sans Arabic", Tahoma, sans-serif;
   font-weight: 400;
-  font-size: clamp(30px, 2.8vw, 44px);
+  font-size: clamp(38px, 3.55vw, 56px);
   line-height: 1.15;
 }
 
@@ -127,7 +127,7 @@ body {
   margin: 0;
   color: #000;
   font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
-  font-size: clamp(12px, 0.9vw, 15px);
+  font-size: clamp(14px, 1.05vw, 18px);
   line-height: 1.2;
   text-transform: uppercase;
   direction: ltr;
@@ -145,8 +145,8 @@ body {
   color: #b6952f;
   font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
   font-weight: 700;
-  font-size: clamp(15px, 1.22vw, 20px);
-  line-height: 1.55;
+  font-size: clamp(17px, 1.45vw, 24px);
+  line-height: 1.5;
 }
 
 @media (max-width: 1099px) {
@@ -156,7 +156,7 @@ body {
 
   .story-page-header {
     height: auto;
-    padding: 20px 0 16px;
+    padding: 24px 0 20px;
   }
 
   .story-page-header-inner {
@@ -167,11 +167,11 @@ body {
   }
 
   .story-page-header-title {
-    font-size: 34px;
+    font-size: 40px;
   }
 
   .story-page-header-brand {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .story-page-header-rule {
@@ -179,8 +179,8 @@ body {
   }
 
   .story-page-header-tagline {
-    font-size: 18px;
-    line-height: 1.65;
+    font-size: 20px;
+    line-height: 1.6;
   }
 }
 
@@ -542,7 +542,7 @@ select.field {
 
 /* Experience page header — scoped so it never affects the main site header. */
 .experience-page-header {
-  height: clamp(104px, 7.8vw, 128px);
+  height: clamp(124px, 9.2vw, 154px);
   border-bottom: 1px solid rgba(110, 110, 110, 0.35);
 }
 .experience-page-header-inner {
@@ -563,15 +563,15 @@ select.field {
   color: #b6952f;
   font-family: "Neo Sans Arabic", Tahoma, sans-serif;
   font-weight: 400;
-  font-size: clamp(30px, 2.8vw, 44px);
+  font-size: clamp(38px, 3.55vw, 56px);
   line-height: 1.15;
 }
 .experience-page-header-brand {
-  max-width: min(620px, 46vw);
+  max-width: min(700px, 50vw);
   margin: 0;
   color: #000;
   font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
-  font-size: clamp(12px, 0.9vw, 15px);
+  font-size: clamp(14px, 1.05vw, 18px);
   line-height: 1.4;
   text-align: right;
   white-space: normal;
@@ -588,13 +588,13 @@ select.field {
   color: #b6952f;
   font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
   font-weight: 700;
-  font-size: clamp(15px, 1.22vw, 20px);
-  line-height: 1.55;
+  font-size: clamp(17px, 1.45vw, 24px);
+  line-height: 1.5;
 }
 @media (max-width: 1099px) {
   .experience-page-header {
     height: auto;
-    padding: 20px 0 16px;
+    padding: 24px 0 20px;
   }
   .experience-page-header-inner {
     flex-direction: column;
@@ -603,22 +603,22 @@ select.field {
     height: auto;
   }
   .experience-page-header-title {
-    font-size: 34px;
+    font-size: 40px;
   }
   .experience-page-header-lead,
   .experience-page-header-brand {
     max-width: 100%;
   }
   .experience-page-header-brand {
-    font-size: 13px;
+    font-size: 15px;
     text-align: right;
   }
   .experience-page-header-rule {
     display: none;
   }
   .experience-page-header-tagline {
-    font-size: 18px;
-    line-height: 1.65;
+    font-size: 20px;
+    line-height: 1.6;
   }
 }
 
