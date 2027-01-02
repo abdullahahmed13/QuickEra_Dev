@@ -35,6 +35,16 @@ export default async function StoryPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <section className="story-hero relative bg-grey px-0 pb-0 pt-0">
+        <header className="story-page-header">
+          <div className="wrap story-page-header-inner">
+            <div className="story-page-header-lead">
+              <p className="story-page-header-title">من نحن</p>
+              <p className="story-page-header-brand" lang="en" dir="ltr">QUICK ERA DEVELOPMENTS</p>
+            </div>
+            <span aria-hidden className="story-page-header-rule" />
+            <p className="story-page-header-tagline">كل بداية تحمل إرثاً من الخبرة، وكل خطوة نحو المستقبل تبدأ برؤية واضحة.</p>
+          </div>
+        </header>
         <div className="wrap">
           <div className="founder-spread">
             <div className="founder-media">
