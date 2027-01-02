@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import ComingSoon from "@/components/ComingSoon";
+import ClosingCta from "@/components/ClosingCta";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -84,6 +85,7 @@ export default async function LocaleLayout({
         </a>
         <Header locale={locale} dict={dict} />
         <main id="main">{children}</main>
+        <ClosingCta locale={locale} dict={dict} />
         <Footer locale={locale} dict={dict} />
         <WhatsAppButton locale={locale} label={`${dict.common.whatsapp}: ${dict.meta.siteName}`} />
         <ScrollToTop />
