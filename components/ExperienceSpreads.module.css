@@ -95,7 +95,7 @@
 
 .goldLogoWrap {
   position: static;
-  width: 12cqw;
+  width: 13.4cqw;
   flex: none;
 }
 
@@ -124,7 +124,7 @@
   width: 100%;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.96cqw;
+  font-size: 1.02cqw;
   line-height: 1.22;
   text-align: right;
   direction: rtl;
@@ -138,7 +138,7 @@
   width: 100%;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.96cqw;
+  font-size: 1.02cqw;
   line-height: 1.22;
   text-align: right;
   direction: rtl;
@@ -152,7 +152,7 @@
   left: 82.3cqw;
   top: 4.3cqw;
   width: 15.7cqw;
-  height: 26.5cqw;
+  height: 28.95cqw;
   margin: 0;
   overflow: hidden;
   z-index: 1;

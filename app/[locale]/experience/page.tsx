@@ -24,7 +24,23 @@ export default async function ExperiencePage({ params }: { params: Promise<{ loc
 
   return (
     <>
-      {locale === "ar" && <ExperienceSpreads />}
+      {locale === "ar" && (
+        <>
+          <header className="experience-page-header" lang="ar" dir="rtl">
+            <div className="wrap experience-page-header-inner">
+              <div className="experience-page-header-lead">
+                <p className="experience-page-header-title">تجربة كويك إيرا</p>
+                <p className="experience-page-header-brand" lang="en" dir="ltr">
+                  A foundation of experience, built across specialist businesses and diverse industries.
+                </p>
+              </div>
+              <span aria-hidden className="experience-page-header-rule" />
+              <p className="experience-page-header-tagline">خبرات متنوعة، تشكّلت عبر شركات متخصصة ومجالات أعمال متعددة.</p>
+            </div>
+          </header>
+          <ExperienceSpreads />
+        </>
+      )}
 
       {locale !== "ar" && (
         <>

@@ -538,3 +538,85 @@ select.field {
     line-height: 1.42;
   }
 }
+
+/* Experience page header — scoped so it never affects the main site header. */
+.experience-page-header {
+  height: clamp(88px, 6.8vw, 104px);
+  border-bottom: 1px solid rgba(110, 110, 110, 0.35);
+}
+.experience-page-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  height: 100%;
+}
+.experience-page-header-lead {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+.experience-page-header-title {
+  margin: 0;
+  color: #b6952f;
+  font-family: "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: clamp(26px, 2.25vw, 34px);
+  line-height: 1.2;
+}
+.experience-page-header-brand {
+  max-width: min(460px, 40vw);
+  margin: 0;
+  color: rgba(39, 39, 38, 0.6);
+  font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  font-size: clamp(11px, 0.78vw, 13px);
+  line-height: 1.4;
+  text-align: right;
+  white-space: normal;
+  direction: ltr;
+}
+.experience-page-header-rule {
+  flex: 1;
+  height: 1px;
+  background: rgba(110, 110, 110, 0.45);
+}
+.experience-page-header-tagline {
+  flex: none;
+  margin: 0;
+  color: #b6952f;
+  font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: clamp(15px, 1.08vw, 18px);
+  line-height: 1.55;
+}
+@media (max-width: 1099px) {
+  .experience-page-header {
+    height: auto;
+    padding: 20px 0 16px;
+  }
+  .experience-page-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    height: auto;
+  }
+  .experience-page-header-title {
+    font-size: 30px;
+  }
+  .experience-page-header-lead,
+  .experience-page-header-brand {
+    max-width: 100%;
+  }
+  .experience-page-header-brand {
+    font-size: 12px;
+    text-align: right;
+  }
+  .experience-page-header-rule {
+    display: none;
+  }
+  .experience-page-header-tagline {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}
