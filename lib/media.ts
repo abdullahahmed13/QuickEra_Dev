@@ -62,10 +62,6 @@ const articleList: Article[] = [
     inlineMedia: [
       { afterParagraph: 0, src: "/images/media/besraha-launch/01.webp" },
       { afterParagraph: 0, src: "/images/media/besraha-launch/02.webp" },
-      { afterParagraph: 1, src: "/images/media/besraha-launch/03.webp" },
-      { afterParagraph: 2, src: "/images/media/besraha-launch/04.webp" },
-      { afterParagraph: 2, src: "/images/media/besraha-launch/05.webp" },
-      { afterParagraph: 2, src: "/images/media/besraha-launch/06.webp" },
       { afterParagraph: 3, src: "/images/media/besraha-launch/07.webp" },
       { afterParagraph: 3, src: "/images/media/besraha-launch/08.webp" },
       { afterParagraph: 4, src: "/images/media/besraha-launch/09.webp" },
@@ -262,7 +258,11 @@ const articleList: Article[] = [
   },
 ]
 
-export const articles = [...articleList].sort((a, b) => b.date.localeCompare(a.date));
+const VISIBLE_ARTICLE_SLUGS = new Set(["quick-era-launches-queen-era-and-golden-era"]);
+
+export const articles = articleList
+  .filter((article) => VISIBLE_ARTICLE_SLUGS.has(article.slug))
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 export const articleCategories = ["news", "press", "events", "gallery"] as const;
 

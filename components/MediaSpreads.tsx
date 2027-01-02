@@ -141,7 +141,7 @@ export function MediaArticleSpreads({
       {/* Article body + related spread */}
       <section className={`${shared.section} ${shared.light}`} lang="ar" dir="rtl">
         <div className={`${shared.spread} ${shared.spreadInner}`}>
-          <div className={styles.storyLayout}>
+          <div className={`${styles.storyLayout} ${related.length === 0 ? styles.storyLayoutSingle : ""}`}>
             <div className={styles.articleMain}>
               <p className={styles.articleLead}>{article.excerpt[locale]}</p>
               <span aria-hidden className={styles.articleRule} />
@@ -164,28 +164,30 @@ export function MediaArticleSpreads({
                 ))}
               </div>
             </div>
-            <aside className={styles.relatedAside}>
-              <h2 className={styles.relatedTitle}>{dict.media.relatedTitle}</h2>
-              <ul className={styles.relatedList}>
-                {related.map((item) => (
-                  <li key={item.slug}>
-                    <Link href={`${base}/media/${item.slug}`} className={styles.relatedCard}>
-                      <figure className={styles.relatedPhoto}>
-                        <img
-                          src={item.image}
-                          alt={item.imageLabel[locale]}
-                          width={800}
-                          height={500}
-                          loading="lazy"
-                        />
-                      </figure>
-                      <p className={styles.relatedMeta}>{dict.media.filters[item.category]}</p>
-                      <p className={styles.relatedTitleText}>{item.title[locale]}</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            {related.length > 0 && (
+              <aside className={styles.relatedAside}>
+                <h2 className={styles.relatedTitle}>{dict.media.relatedTitle}</h2>
+                <ul className={styles.relatedList}>
+                  {related.map((item) => (
+                    <li key={item.slug}>
+                      <Link href={`${base}/media/${item.slug}`} className={styles.relatedCard}>
+                        <figure className={styles.relatedPhoto}>
+                          <img
+                            src={item.image}
+                            alt={item.imageLabel[locale]}
+                            width={800}
+                            height={500}
+                            loading="lazy"
+                          />
+                        </figure>
+                        <p className={styles.relatedMeta}>{dict.media.filters[item.category]}</p>
+                        <p className={styles.relatedTitleText}>{item.title[locale]}</p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )}
           </div>
         </div>
       </section>

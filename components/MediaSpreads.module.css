@@ -242,6 +242,10 @@
   align-items: start;
 }
 
+.storyLayoutSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .articleMain {
   min-width: 0;
 }

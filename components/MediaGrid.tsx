@@ -24,7 +24,7 @@ export default function MediaGrid({
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const list = useMemo(() => filter === "all" ? articles : articles.filter((a) => a.category === filter), [filter, articles]);
-  const filters: Filter[] = ["all", ...articleCategories];
+  const filters: Filter[] = ["all", ...articleCategories.filter((category) => articles.some((article) => article.category === category))];
 
   if (variant === "spread") {
     return (
