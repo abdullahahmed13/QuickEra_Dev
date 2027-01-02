@@ -714,14 +714,14 @@
   z-index: 2;
   color: #000;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.84cqw;
-  line-height: 1.28;
+  font-size: 0.86cqw;
+  line-height: 1.22;
   text-align: right;
   direction: rtl;
 }
 
 .hopesBody p { margin: 0; }
-.hopesBody p + p { margin-top: 0.68cqw; }
+.hopesBody p + p { margin-top: 0.65cqw; }
 
 .tagline { display: contents; }
 

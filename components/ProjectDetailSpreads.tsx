@@ -6,6 +6,7 @@ import GoogleMap from "./GoogleMap";
 import Icon from "./Icon";
 import LeadForm from "./LeadForm";
 import MapViewer from "./MapViewer";
+import MobileProjectBar from "./MobileProjectBar";
 import ProjectPricing from "./ProjectPricing";
 import TrackedLink from "./TrackedLink";
 import UnitTable from "./UnitTable";
@@ -366,20 +367,7 @@ export default function ProjectDetailSpreads({
       </section>
 
       {/* Mobile sticky actions */}
-      <div className={styles.mobileBar}>
-        <div className={styles.mobileBarInner}>
-          <TrackedLink
-            href={config.phoneHref}
-            event="call_click"
-            project={project.slug}
-            locale={locale}
-            className={styles.mobileCall}
-          >
-            {dict.common.call}
-          </TrackedLink>
-          <a href="#enquire" className={styles.mobileEnquire}>{dict.projects.subnavEnquire}</a>
-        </div>
-      </div>
+      <MobileProjectBar locale={locale} dict={dict} projectSlug={project.slug} />
     </div>
   );
 }

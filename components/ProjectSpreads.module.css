@@ -772,7 +772,7 @@
 .priceUnit {
   color: rgba(68, 18, 12, 0.68);
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.9cqw;
+  font-size: 0.98cqw;
   line-height: 1.5;
   white-space: nowrap;
 }
@@ -856,7 +856,7 @@
   margin: 0;
   color: rgba(0, 0, 0, 0.6);
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.88cqw;
+  font-size: 0.95cqw;
   line-height: 1.5;
 }
 
@@ -1044,6 +1044,12 @@
   padding: 10px 12px;
   border-top: 1px solid rgba(224, 222, 220, 0.18);
   background: rgba(39, 39, 38, 0.97);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.mobileBarHidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(110%);
 }
 
 .mobileBarInner {

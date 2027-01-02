@@ -28,7 +28,7 @@ export default function MapViewer({ src, alt, label, closeLabel }: { src: string
         aria-label={label}
       >
         <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 900px, 100vw" className="object-contain" unoptimized quality={100} />
-        <span className="absolute bottom-3 end-3 inline-flex items-center gap-2 border border-beige/30 bg-ink/90 px-3 py-2 text-[0.68rem] font-medium text-beige transition-colors group-hover:bg-beige group-hover:text-ink">
+        <span className="absolute bottom-3 end-3 inline-flex items-center gap-2 border border-beige/30 bg-ink/90 px-3 py-2 text-[0.78rem] font-medium text-beige transition-colors group-hover:bg-beige group-hover:text-ink">
           {label}
           <span aria-hidden className="rtl-flip-inline">↗</span>
         </span>

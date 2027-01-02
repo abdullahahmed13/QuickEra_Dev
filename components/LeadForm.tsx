@@ -201,7 +201,7 @@ export default function LeadForm({
       </div>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className={`max-w-md text-[0.75rem] leading-relaxed ${muted}`}>{t.consent}</p>
+        <p className={`max-w-md text-[0.8125rem] leading-relaxed ${muted}`}>{t.consent}</p>
         <button type="submit" disabled={state === "sending"} className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 bg-gold px-6 py-3 text-[0.8125rem] font-medium text-ink transition-colors hover:bg-ink hover:text-beige disabled:opacity-60 sm:w-auto">
           {state === "sending" ? t.submitting : t.submit}
           <span aria-hidden className="rtl-flip-inline">→</span>

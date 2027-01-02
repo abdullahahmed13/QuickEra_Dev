@@ -28,7 +28,7 @@
   color: rgba(68, 18, 12, 0.75);
   font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
   font-weight: 700;
-  font-size: 0.86cqw;
+  font-size: 0.96cqw;
   line-height: 1.4;
   cursor: pointer;
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
@@ -99,7 +99,7 @@
   color: #44120c;
   font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
   font-weight: 700;
-  font-size: 0.86cqw;
+  font-size: 0.94cqw;
   line-height: 1.5;
 }
 
@@ -342,7 +342,7 @@
   color: #44120c;
   font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
   font-weight: 700;
-  font-size: 0.82cqw;
+  font-size: 0.94cqw;
   line-height: 1.5;
 }
 

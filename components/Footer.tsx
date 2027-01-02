@@ -24,8 +24,8 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
   return (
     <footer className="footer-bold section-dark bg-[#272727] pt-16 text-white sm:pt-20">
       <div className="wrap">
-        <div className="grid gap-x-5 gap-y-12 md:grid-cols-2 xl:grid-cols-[1.2fr_0.7fr_0.8fr_1.5fr_1.15fr]">
-          <div>
+        <div className="footer-grid grid gap-x-5 gap-y-12 md:grid-cols-2 xl:grid-cols-[1.2fr_0.7fr_0.8fr_1.5fr_1.15fr]">
+          <div className="footer-brand">
             <Link href={mainHref} className="inline-flex" aria-label={`${config.brand.short.en} — ${mainLabel}`}>
               <Image
                 src="/images/brand/quick-era-logo-light.png"
@@ -45,7 +45,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
                   rel={link.external ? "noopener noreferrer" : undefined}
                   aria-label={link.label[locale]}
                   title={link.label[locale]}
-                  className="flex h-11 items-center gap-2 border border-white/25 px-3 text-[0.68rem] font-medium text-white/70 transition-colors hover:border-white hover:text-white"
+                  className="flex h-11 items-center gap-2 border border-white/25 px-3 text-[0.76rem] font-medium text-white/75 transition-colors hover:border-white hover:text-white"
                 >
                   <Icon name={link.icon} className="h-4 w-4" />
                   <span>{link.short[locale]}</span>
@@ -69,7 +69,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             </div>
           </div>
 
-          <nav aria-label={dict.common.footer.quickLinks}>
+          <nav className="footer-col footer-quick" aria-label={dict.common.footer.quickLinks}>
             <h2 className="eyebrow text-white/55">{dict.common.footer.quickLinks}</h2>
             <ul className="mt-5 space-y-2.5 text-[0.9rem] text-white/75">
               {config.homeEnabled && <li><Link className="hover:text-white" href={base}>{dict.nav.home}</Link></li>}
@@ -78,7 +78,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             </ul>
           </nav>
 
-          <nav aria-label={dict.common.footer.ourProjects}>
+          <nav className="footer-col footer-projects" aria-label={dict.common.footer.ourProjects}>
             <h2 className="eyebrow text-white/55">{dict.common.footer.ourProjects}</h2>
             <ul className="mt-5 space-y-2.5 text-[0.9rem] text-white/75">
               {projects.map((p) => (
@@ -88,7 +88,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             </ul>
           </nav>
 
-          <div>
+          <div className="footer-col footer-offices">
             <h2 className="eyebrow text-white/55">{dict.common.footer.offices}</h2>
             <ul className="mt-5 space-y-5 text-[0.9rem] text-white/75">
               {config.offices.map((office) => (
@@ -107,7 +107,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             </ul>
           </div>
 
-          <div>
+          <div className="footer-col footer-contact">
             <h2 className="eyebrow text-white/55">{dict.common.footer.contact}</h2>
             <ul className="mt-5 space-y-3 text-[0.9rem] text-white/75">
               <li className="flex gap-2.5"><Icon name="phone" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-white" /><TrackedLink href={config.phoneHref} event="call_click" locale={locale} className="hover:text-white">{ltrIsolate(config.phone)}</TrackedLink></li>
@@ -119,7 +119,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
 
       </div>
       <div className="mt-14 border-t border-white/15 bg-[#272727] py-6">
-        <div className="wrap flex flex-col gap-4 text-[0.8rem] text-white/60 md:flex-row md:items-center md:justify-between">
+        <div className="footer-bottom wrap flex flex-col gap-4 text-[0.85rem] text-white/60 md:flex-row md:items-center md:justify-between">
           <p>
             {dict.common.footer.groupLine}{" "}
             <a href={config.group.url} target="_blank" rel="noopener noreferrer" className="link-underline text-white/85">{dict.common.footer.groupLink}</a>

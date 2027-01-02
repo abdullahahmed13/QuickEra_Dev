@@ -37,7 +37,7 @@ export default function UnitTable({
     ? `divide-y md:hidden ${dark ? "divide-beige/15 border-y border-beige/15" : "divide-ink/15 border-y border-ink/20"}`
     : "divide-y divide-ink/15 border-y border-ink/15 md:hidden";
   const itemPadding = spread ? "py-5" : "py-4";
-  const statusBadge = dark ? "border border-beige/30 px-2 py-1 text-[0.62rem] text-beige/70" : "border border-ink/20 px-2 py-1 text-[0.62rem] text-ink/75";
+  const statusBadge = dark ? "border border-beige/30 px-2 py-1 text-[0.72rem] text-beige/70" : "border border-ink/20 px-2 py-1 text-[0.72rem] text-ink/75";
 
   return (
     <>
