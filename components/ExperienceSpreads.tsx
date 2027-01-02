@@ -244,10 +244,10 @@ function CenterClaimerSection() {
         <span aria-hidden className={styles.gutter} />
 
         <img
-          src="/images/group/center-claimer-light.png"
+          src="/images/group/center-claimer-new-logo-light.webp"
           alt="CENTER CLAIMER"
-          width={137}
-          height={95}
+          width={639}
+          height={640}
           className={styles.centerLogo}
           loading="lazy"
         />

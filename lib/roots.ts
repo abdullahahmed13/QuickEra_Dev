@@ -64,10 +64,10 @@ export const groupCompanies: GroupCompany[] = [
     id: "center-claimer",
     name: "CENTER CLAIMER",
     industry: "Contracts, Cost & Project Consultancy",
-    logo: "/images/group/center-claimer-dark-crisp.png",
+    logo: "/images/group/center-claimer-new-logo.webp",
     logoAlt: "CENTER CLAIMER",
-    width: 318,
-    height: 246,
+    width: 639,
+    height: 640,
     href: "/experience#center-claimer",
   },
 ];

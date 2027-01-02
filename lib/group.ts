@@ -49,7 +49,7 @@ export const groupCompanies: GroupCompany[] = [
       "تتخصص في الاستشارات الهندسية والتعاقدية للمشروعات الإنشائية، بما يشمل العقود والتكاليف والمطالبات والتغييرات وتقييم التأخير ودعم النزاعات. وتمتد خبراتها إلى دعم العملاء أمام الإدارة العامة للخبراء بوزارة العدل الكويتية.",
       "Center Claimer specialises in engineering and contractual consultancy for construction projects, covering contracts, costs, claims, variations, delay assessment and dispute support. Its specialists also support clients before the Experts Department at Kuwait's Ministry of Justice.",
     ),
-    logo: "/images/group/cclaimer-white.png",
+    logo: "/images/group/center-claimer-new-logo-light.webp",
     url: "https://centerclaimer.org",
     image: "/images/experience/planning.jpg",
   },

@@ -797,9 +797,9 @@
 .centerLogo {
   position: absolute;
   left: 52.16cqw;
-  top: 4.36cqw;
-  width: 8cqw;
-  height: 5.5cqw;
+  top: 4.1cqw;
+  width: 7cqw;
+  height: 7cqw;
   object-fit: contain;
 }
 
@@ -1056,8 +1056,8 @@
   .centerLogo {
     position: static;
     order: 2;
-    width: 96px;
-    height: 66px;
+    width: 88px;
+    height: 88px;
     margin: 24px 0 0 auto;
   }
 
