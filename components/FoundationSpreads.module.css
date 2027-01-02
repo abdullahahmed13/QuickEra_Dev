@@ -53,8 +53,8 @@
   z-index: 2;
   color: #000;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.93cqw;
-  line-height: 1.17;
+  font-size: 0.98cqw;
+  line-height: 1.15;
   text-align: right;
   direction: rtl;
 }
@@ -103,8 +103,8 @@
   z-index: 2;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.93cqw;
-  line-height: 1.17;
+  font-size: 0.98cqw;
+  line-height: 1.15;
   text-align: right;
   direction: rtl;
 }
@@ -164,8 +164,8 @@
   z-index: 2;
   color: #000;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.9cqw;
-  line-height: 1.17;
+  font-size: 0.98cqw;
+  line-height: 1.15;
   text-align: right;
   direction: rtl;
 }
@@ -185,7 +185,7 @@
   display: flex;
   align-items: flex-start;
   gap: 1.2cqw;
-  margin-bottom: 1.1cqw;
+  margin-bottom: 0.75cqw;
 }
 
 .valueTitle {
@@ -212,8 +212,8 @@
   margin: 0;
   color: #000;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.93cqw;
-  line-height: 1.17;
+  font-size: 0.98cqw;
+  line-height: 1.15;
   text-align: right;
 }
 
@@ -285,7 +285,7 @@
     position: static;
     width: auto;
     margin-top: 20px;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.75;
   }
 
@@ -315,7 +315,7 @@
 
   .valueTitle { font-size: 17px; }
   .valueRule { width: 60px; margin: 2px 0; }
-  .valueBody { font-size: 16.5px; line-height: 1.7; }
+  .valueBody { font-size: 17px; line-height: 1.7; }
 }
 
 .latin {

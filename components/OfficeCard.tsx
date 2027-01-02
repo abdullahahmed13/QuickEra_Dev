@@ -12,7 +12,7 @@ export default function OfficeCard({ office, locale, dict }: { office: Office; l
   return (
     <article className="overflow-hidden border border-ink/15 bg-beige/70">
       <div>
-        <GoogleMap lat={office.lat} lng={office.lng} zoom={16} label={office.name[locale]} loadingLabel={dict.common.loadingMap} fallbackHref={office.mapUrl} className="aspect-[16/9] w-full border-0 border-b border-ink/15" />
+        <GoogleMap lat={office.lat} lng={office.lng} zoom={16} label={office.name[locale]} loadingLabel={dict.common.loadingMap} fallbackHref={office.mapUrl} darkModeLabel={dict.common.mapDarkMode} lightModeLabel={dict.common.mapLightMode} toggleLabel={dict.common.mapToggleLabel} className="aspect-[16/9] w-full border-0 border-b border-ink/15" />
         <a href={office.mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 border-b border-ink/15 bg-grey px-4 py-2.5 text-[0.7rem] font-medium text-ink/75 transition-colors hover:bg-ink hover:text-beige">
           {dict.common.openMap}
           <span aria-hidden className="rtl-flip-inline">↗</span>

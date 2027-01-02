@@ -135,7 +135,7 @@
   width: 35.2cqw;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.94cqw;
+  font-size: 0.98cqw;
   line-height: 1.15;
   text-align: right;
   direction: rtl;
@@ -274,7 +274,7 @@
     position: static;
     width: auto;
     margin-top: 28px;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.75;
   }
 

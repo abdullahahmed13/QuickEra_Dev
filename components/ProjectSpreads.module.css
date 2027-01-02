@@ -145,7 +145,7 @@
 .bodyText {
   margin: 0;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.95cqw;
+  font-size: 0.98cqw;
   line-height: 1.4;
   text-align: right;
   direction: rtl;
@@ -1160,7 +1160,7 @@
   }
 
   .bodyText {
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.75;
   }
 
@@ -1208,7 +1208,7 @@
   .cardTagline,
   .heroTagline {
     margin-top: 16px;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.75;
   }
 
@@ -1495,7 +1495,7 @@
   .advantageItem {
     gap: 10px;
     padding: 13px 0;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.7;
   }
 
@@ -1517,7 +1517,7 @@
 
   .enquiryMain .bodyText {
     margin-top: 16px;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.75;
   }
 

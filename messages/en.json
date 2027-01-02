@@ -130,7 +130,10 @@
     "openMap": "Open in Google Maps",
     "viewMap": "View full map",
     "loadingMap": "Loading map…",
-    "showMore": "Show more"
+    "showMore": "Show more",
+    "mapDarkMode": "Dark mode",
+    "mapLightMode": "Light mode",
+    "mapToggleLabel": "Toggle map theme"
   },
   "home": {
     "hero": {

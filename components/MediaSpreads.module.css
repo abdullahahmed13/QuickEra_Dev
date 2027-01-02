@@ -250,7 +250,7 @@
   margin: 0;
   color: #44120c;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 1.22cqw;
+  font-size: 1.08cqw;
   line-height: 1.65;
 }
 
@@ -265,7 +265,7 @@
 .articleCopy {
   color: #111;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 1.05cqw;
+  font-size: 0.98cqw;
   line-height: 1.75;
 }
 
@@ -403,7 +403,7 @@
 
   .articleExcerpt {
     margin-top: 8px;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.7;
   }
 
@@ -474,7 +474,7 @@
   }
 
   .articleCopy {
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.8;
   }
 

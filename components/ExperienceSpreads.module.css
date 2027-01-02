@@ -124,7 +124,7 @@
   width: 100%;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 1.02cqw;
+  font-size: 0.98cqw;
   line-height: 1.22;
   text-align: right;
   direction: rtl;
@@ -138,7 +138,7 @@
   width: 100%;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 1.02cqw;
+  font-size: 0.98cqw;
   line-height: 1.22;
   text-align: right;
   direction: rtl;
@@ -497,7 +497,7 @@
 
   .rightEyebrow {
     position: static;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.5;
     white-space: normal;
     order: 3;
@@ -509,7 +509,7 @@
     position: static;
     width: auto;
     margin-top: 16px;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.75;
   }
 
@@ -518,7 +518,7 @@
     position: static;
     width: auto;
     margin-top: 16px;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.75;
   }
 
@@ -680,7 +680,7 @@
 .hopesTitle {
   position: absolute;
   top: 6.155cqw;
-  right: 56.55cqw;
+  right: 51.4cqw;
   z-index: 2;
   margin: 0;
   color: #44120c;
@@ -695,7 +695,7 @@
 .hopesSubhead {
   position: absolute;
   top: 10.2775cqw;
-  right: 57.23cqw;
+  right: 51.4cqw;
   z-index: 2;
   margin: 0;
   color: #44120c;
@@ -708,27 +708,27 @@
 
 .hopesBody {
   position: absolute;
-  top: 12.7cqw;
-  right: 57.23cqw;
-  width: 34.5cqw;
+  top: 12.3cqw;
+  right: 51.4cqw;
+  width: 40cqw;
   z-index: 2;
   color: #000;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.86cqw;
-  line-height: 1.22;
+  font-size: 0.98cqw;
+  line-height: 1.18;
   text-align: right;
   direction: rtl;
 }
 
 .hopesBody p { margin: 0; }
-.hopesBody p + p { margin-top: 0.65cqw; }
+.hopesBody p + p { margin-top: 0.55cqw; }
 
 .tagline { display: contents; }
 
 .tagHeading {
   position: absolute;
   top: 30.0075cqw;
-  right: 57.23cqw;
+  right: 51.4cqw;
   z-index: 2;
   margin: 0;
   color: #44120c;
@@ -742,7 +742,7 @@
 .tagRule {
   position: absolute;
   top: 30.9cqw;
-  left: 29.1cqw;
+  left: 34.93cqw;
   width: 5.2cqw;
   height: 1px;
   background: #b6952f;
@@ -751,7 +751,7 @@
 .tagDescription {
   position: absolute;
   top: 30.263cqw;
-  right: 71.5cqw;
+  right: 65.7cqw;
   z-index: 2;
   margin: 0;
   color: #000;
@@ -854,14 +854,14 @@
   z-index: 2;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.88cqw;
-  line-height: 1.3;
+  font-size: 0.98cqw;
+  line-height: 1.18;
   text-align: right;
   direction: rtl;
 }
 
 .centerBody p { margin: 0; }
-.centerBody p + p { margin-top: 0.7cqw; }
+.centerBody p + p { margin-top: 0.55cqw; }
 
 .centerLeftEyebrow {
   position: absolute;
@@ -885,18 +885,18 @@
   z-index: 2;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.88cqw;
-  line-height: 1.3;
+  font-size: 0.98cqw;
+  line-height: 1.22;
   text-align: right;
   direction: rtl;
 }
 
 .centerLeftBody p { margin: 0; }
-.centerLeftBody p + p { margin-top: 0.7cqw; }
+.centerLeftBody p + p { margin-top: 0.6cqw; }
 
-.centerAfter { margin-top: 0.7cqw !important; }
+.centerAfter { margin-top: 0.6cqw !important; }
 .centerAfter:first-child { margin-top: 0 !important; }
-.centerAfter + .centerAfter { margin-top: 0.7cqw !important; }
+.centerAfter + .centerAfter { margin-top: 0.6cqw !important; }
 
 .stripRow {
   display: contents;
@@ -977,7 +977,7 @@
     position: static;
     order: 3;
     margin-top: 20px;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.5;
     white-space: normal;
   }
@@ -988,7 +988,7 @@
     order: 5;
     width: auto;
     margin-top: 20px;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.75;
   }
 
@@ -1070,7 +1070,7 @@
     order: 7;
     width: auto;
     margin-top: 16px;
-    font-size: 17.5px;
+    font-size: 17px;
     line-height: 1.75;
   }
 
