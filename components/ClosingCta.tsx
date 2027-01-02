@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 import LeadForm from "./LeadForm";
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/locale";
@@ -13,9 +14,11 @@ export default function ClosingCta({
   locale: Locale;
   dict: Dictionary;
 }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const buttonLabel = locale === "ar" ? "تواصل معنا" : "Contact us";
+  const isContactPage = pathname === `/${locale}/contact` || pathname.startsWith(`/${locale}/contact/`);
 
   useEffect(() => {
     setMounted(true);
@@ -33,6 +36,8 @@ export default function ClosingCta({
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
+
+  if (isContactPage) return null;
 
   return (
     <>
