@@ -56,7 +56,7 @@ function KuwaitEraSection() {
   const leftParagraphs = kuwaitEraSpread.rightParagraphs.slice(2);
 
   return (
-    <section className={`${styles.section} ${styles.dark}`} lang="ar" dir="rtl">
+    <section id="kuwait-era" className={`${styles.section} ${styles.dark} ${styles.anchor}`} lang="ar" dir="rtl">
       <div className={styles.spread}>
         <Header dark />
         <span aria-hidden className={styles.gutter} />
@@ -196,7 +196,7 @@ function ProjectsSection() {
 
 function HopesSection() {
   return (
-    <section className={`${styles.section} ${styles.light}`} lang="ar" dir="rtl">
+    <section id="hopes" className={`${styles.section} ${styles.light} ${styles.anchor}`} lang="ar" dir="rtl">
       <div className={styles.spread}>
         <Header dark={false} />
         <span aria-hidden className={styles.gutter} />
@@ -238,7 +238,7 @@ function HopesSection() {
 
 function CenterClaimerSection() {
   return (
-    <section className={`${styles.section} ${styles.dark}`} lang="ar" dir="rtl">
+    <section id="center-claimer" className={`${styles.section} ${styles.dark} ${styles.anchor}`} lang="ar" dir="rtl">
       <div className={styles.spread}>
         <Header dark />
         <span aria-hidden className={styles.gutter} />

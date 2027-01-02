@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { groupCompanies } from "@/lib/roots";
 import type { Locale } from "@/lib/locale";
 import styles from "./GroupCompaniesSection.module.css";
@@ -8,9 +9,9 @@ export default function GroupCompaniesSection({ locale }: { locale: Locale }) {
       <div className={styles.spread}>
         <div className={styles.cards}>
           {groupCompanies.map((company) => (
-            <a
+            <Link
               key={company.id}
-              href={company.href}
+              href={`/${locale}${company.href}`}
               className={styles.card}
               data-company={company.id}
               lang="en"
@@ -27,7 +28,7 @@ export default function GroupCompaniesSection({ locale }: { locale: Locale }) {
                   loading="eager"
                 />
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

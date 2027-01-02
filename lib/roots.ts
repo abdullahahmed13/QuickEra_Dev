@@ -35,7 +35,7 @@ export type GroupCompany = {
   logoAlt: string;
   width: number;
   height: number;
-  /** Placeholder until the company website links are supplied. */
+  /** Experience page anchor for the company section. */
   href: string;
 };
 
@@ -48,7 +48,7 @@ export const groupCompanies: GroupCompany[] = [
     logoAlt: "KUWAIT ERA",
     width: 720,
     height: 520,
-    href: "#",
+    href: "/experience#kuwait-era",
   },
   {
     id: "hopes",
@@ -58,7 +58,7 @@ export const groupCompanies: GroupCompany[] = [
     logoAlt: "HOPES",
     width: 640,
     height: 640,
-    href: "#",
+    href: "/experience#hopes",
   },
   {
     id: "center-claimer",
@@ -68,6 +68,6 @@ export const groupCompanies: GroupCompany[] = [
     logoAlt: "CENTER CLAIMER",
     width: 318,
     height: 246,
-    href: "#",
+    href: "/experience#center-claimer",
   },
 ];
