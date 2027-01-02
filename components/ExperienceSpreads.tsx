@@ -61,29 +61,34 @@ function KuwaitEraSection() {
         <Header dark />
         <span aria-hidden className={styles.gutter} />
 
-        <div className={styles.goldLogoWrap}>
-          <img
-            src="/images/group/kuwait-era-new-logo-light.webp"
-            alt="KUWAIT ERA"
-            width={720}
-            height={520}
-            className={styles.goldLogo}
-            loading="eager"
-          />
-        </div>
-
         <h2 className={styles.rightEyebrow}>{kuwaitEraSpread.rightEyebrow}</h2>
 
-        <div className={styles.rightBody}>
-          {rightParagraphs.map((paragraph) => (
-            <p key={paragraph}>{withLatin(paragraph)}</p>
-          ))}
+        <div className={styles.kuwaitRightColumn}>
+          <div className={styles.goldLogoWrap}>
+            <img
+              src="/images/group/kuwait-era-new-logo-light.webp"
+              alt="KUWAIT ERA"
+              width={720}
+              height={520}
+              className={styles.goldLogo}
+              loading="eager"
+            />
+          </div>
+          <div className={styles.rightBody}>
+            {rightParagraphs.map((paragraph) => (
+              <p key={paragraph}>{withLatin(paragraph)}</p>
+            ))}
+          </div>
         </div>
 
-        <div className={styles.leftBody}>
-          {leftParagraphs.map((paragraph) => (
-            <p key={paragraph}>{withLatin(paragraph)}</p>
-          ))}
+        <div className={styles.kuwaitLeftColumn}>
+          <div className={styles.leftBody}>
+            {leftParagraphs.map((paragraph) => (
+              <p key={paragraph}>{withLatin(paragraph)}</p>
+            ))}
+          </div>
+          <h3 className={styles.kuwaitBottomHeading}>{kuwaitEraSpread.bottomHeading}</h3>
+          <p className={styles.kuwaitBottomLine}>{kuwaitEraSpread.bottomLine}</p>
         </div>
 
         <figure className={styles.kuwaitPhoto}>
@@ -120,8 +125,6 @@ function KuwaitEraSection() {
           />
         </figure>
 
-        <h3 className={styles.kuwaitBottomHeading}>{kuwaitEraSpread.bottomHeading}</h3>
-        <p className={styles.kuwaitBottomLine}>{kuwaitEraSpread.bottomLine}</p>
       </div>
     </section>
   );

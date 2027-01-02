@@ -66,12 +66,37 @@
 .light .gutter { background: rgba(110, 110, 110, 0.6); }
 
 /* ---------- section 1: KUWAIT ERA ---------- */
-.goldLogoWrap {
+.kuwaitRightColumn {
   position: absolute;
-  top: 4.3cqw;
+  top: 0;
+  bottom: 0;
   right: 19.96cqw;
+  width: 24.5cqw;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1cqw;
+}
+
+.kuwaitLeftColumn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 66.53cqw;
+  width: 30.5cqw;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.goldLogoWrap {
+  position: static;
   width: 12cqw;
-  z-index: 1;
+  flex: none;
 }
 
 .goldLogo {
@@ -95,38 +120,32 @@
 }
 
 .rightBody {
-  position: absolute;
-  top: 14.2cqw;
-  right: 19.96cqw;
-  z-index: 2;
-  width: 24.5cqw;
+  position: static;
+  width: 100%;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.88cqw;
-  line-height: 1.2;
+  font-size: 0.96cqw;
+  line-height: 1.22;
   text-align: right;
   direction: rtl;
 }
 
 .rightBody p { margin: 0; }
-.rightBody p + p { margin-top: 0.55cqw; }
+.rightBody p + p { margin-top: 0.58cqw; }
 
 .leftBody {
-  position: absolute;
-  top: 10cqw;
-  right: 66.53cqw;
-  z-index: 2;
-  width: 30.5cqw;
+  position: static;
+  width: 100%;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
-  font-size: 0.88cqw;
-  line-height: 1.2;
+  font-size: 0.96cqw;
+  line-height: 1.22;
   text-align: right;
   direction: rtl;
 }
 
 .leftBody p { margin: 0; }
-.leftBody p + p { margin-top: 0.55cqw; }
+.leftBody p + p { margin-top: 0.58cqw; }
 
 .kuwaitPhoto {
   position: absolute;
@@ -182,11 +201,8 @@
 .kuwaitStripLeft .kuwaitStripImg { object-position: 72% 55%; }
 
 .kuwaitBottomHeading {
-  position: absolute;
-  top: 30.7cqw;
-  right: 66.53cqw;
-  z-index: 2;
-  margin: 0;
+  position: static;
+  margin: 0.85cqw 0 0;
   color: #eaddb8;
   font-family: "Abdo Joody", "Neo Sans Arabic", Tahoma, sans-serif;
   font-weight: 700;
@@ -196,11 +212,8 @@
 }
 
 .kuwaitBottomLine {
-  position: absolute;
-  top: 32.5cqw;
-  right: 66.53cqw;
-  z-index: 2;
-  margin: 0;
+  position: static;
+  margin: 0.15cqw 0 0;
   color: #e0dedc;
   font-family: "Times New Roman", Times, "Liberation Serif", "Baghdad", "Neo Sans Arabic", Tahoma, sans-serif;
   font-size: 0.95cqw;
@@ -470,6 +483,11 @@
   }
 
   /* section 1 */
+  .kuwaitLeftColumn,
+  .kuwaitRightColumn {
+    display: contents;
+  }
+
   .goldLogoWrap {
     order: 2;
     position: static;
